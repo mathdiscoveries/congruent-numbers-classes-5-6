@@ -1,0 +1,50 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Congruent Numbers in Classes 5 (mod 8) and 6 (mod 16) on (20,000,000, 25,000,000): Kernel Triangle Certification and Algebraic Foundations",
+  "description": "Lean 4 + Mathlib formalization (congruent-numbers-classes-5-6; 1 of 2 main results and 8 of 14 companion-paper claims fully verified in the pure Lean 4 kernel, plus the real-arithmetic error-propagation algebra of Lemmas 14 and 15; 26 compared theorems: 24 unconditional including the 1,406-curve certificate and 2 conditional on explicit analytic interfaces; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "congruent numbers",
+    "elliptic curves",
+    "Fermat descent"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/congruent-numbers-classes-5-6",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1090/S0894-0347-01-00370-8",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01388809",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/3-540-45455-1_20",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.5802/jtnb.653",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

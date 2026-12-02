@@ -1,0 +1,3626 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": false,
+  "verify_file": "CongruentNumbers/Verify.lean",
+  "declarations_verified": 170,
+  "axioms_stdout_sha256": "322a19cd0d6fa2d93961ab9959cb9ff5cffc44cdf1cd5671b3f38c6c5c98e7aa",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 112,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.AnalyticSlopeCert",
+      "snippet": "L n = 0 ∧ ∃ L'_approx B : ℝ, 0 ≤ B ∧ |L' n - L'_approx| ≤ B ∧ 4 * B < |L'_approx|",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CongruentNumbers.InT9aClass",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 49,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.IsCongruent",
+      "snippet": "∃ a b c : ℚ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a * b / 2 = (n : ℚ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 62,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.IsThreeSquaresAP",
+      "snippet": "∃ r s t : ℚ, 0 < r ∧ 0 < s ∧ 0 < t ∧ s ^ 2 - r ^ 2 = (n : ℚ) ∧ t ^ 2 - s ^ 2 = (n : ℚ)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 53,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.OnCurve",
+      "snippet": "y ^ 2 = x ^ 3 - (n : ℚ) ^ 2 * x",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 125,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.e1Eps",
+      "snippet": "noncomputable def e1Eps : ℝ := ((4 : ℕ) : ℝ) / ((10 : ℕ) : ℝ) ^ 14",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 122,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.e1HalfStep",
+      "snippet": "noncomputable def e1HalfStep : ℝ := 1 / 256 + 1 / (2 : ℝ) ^ 47",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 144,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.e1SevenPartBudget",
+      "snippet": "e1HalfStep ^ 5 / (5 * 120) +",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 119,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.highamGamma",
+      "snippet": "(j : ℝ) * u / (1 - (j : ℝ) * u)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 119,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.highamGamma",
+      "snippet": "(j : ℝ) * u / (1 - (j : ℝ) * u)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 406,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.higham_prod_error_bound",
+      "snippet": "|∏ i ∈ Finset.range j, (1 + δ i) - 1| ≤ highamGamma u j",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 414,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.higham_seq_sum_error_bound",
+      "snippet": "(hstep : ∀ i, 1 ≤ i → i ≤ n → |s (i + 1) - (s i + x i)| ≤ u * |s i + x i|) :",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 424,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.horner4_rounding_bound",
+      "snippet": "|horner4Rounded t d δ - poly4 t d| ≤",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 474,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.lem_eone_budget_le_eps",
+      "snippet": "(htab : b_table ≤ 1076 / (10 : ℝ) ^ 18)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 442,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.lem_eone_propagation_under_48",
+      "snippet": "(hdx_err : |dx_hat - (x_hat - x_g)| ≤ 1 / (2 : ℝ) ^ 61)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 442,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.lem_eone_propagation_under_48",
+      "snippet": "(hdx_err : |dx_hat - (x_hat - x_g)| ≤ 1 / (2 : ℝ) ^ 61)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 468,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.lem_eone_tail_arg_bound",
+      "snippet": "48 * (1 - 6 * unitRoundoff) ≤ x_ex ∧ (4799 / 100 : ℝ) < x_ex",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 468,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.lem_eone_tail_arg_bound",
+      "snippet": "48 * (1 - 6 * unitRoundoff) ≤ x_ex ∧ (4799 / 100 : ℝ) < x_ex",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 536,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.lem_round_of_e1_bound",
+      "snippet": "(hprint : |l1 - d| ≤ (1 / (10 : ℝ) ^ 16) * |l1|) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 531,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.lem_round_of_e1_bound",
+      "snippet": "(hv : ∀ k ∈ I, |v k - E k| ≤ ε)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 513,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.lem_round_propagation",
+      "snippet": "(hprint : |l1 - d| ≤ (1 / (10 : ℝ) ^ 16) * |l1|) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 508,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.lem_round_propagation",
+      "snippet": "(hv : ∀ k ∈ I, |v k - E k| ≤ ε)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CongruentNumbers.rootNumberSign",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 96,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.rootNumberSign",
+      "snippet": "if n % 8 = 5 ∨ n % 8 = 6 ∨ n % 8 = 7 then -1 else 1",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 161,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.roundBound",
+      "snippet": "(1 / ((10 : ℕ) : ℝ) ^ 16 + u * (1 + 1 / ((10 : ℕ) : ℝ) ^ 16)) * |l1|",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 382,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.t9a_congruent_of_inT9aClass_slope",
+      "snippet": "(herr : |L' n - L'_approx| ≤ B)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 488,
+      "kind": "nat_truncating_sub",
+      "declaration": "CongruentNumbers.two_level_block_sum_error_bound",
+      "snippet": "(hinner : ∀ b ∈ B, |S_blk b - E_blk b| ≤ γ_in * M_blk b)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 115,
+      "kind": "division_operator",
+      "declaration": "CongruentNumbers.unitRoundoff",
+      "snippet": "noncomputable def unitRoundoff : ℝ := 1 / (2 : ℝ) ^ 53",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 31,
+    "exact_lean_claims": 26,
+    "lean_coverage_pct": 83.9,
+    "counts_by_fidelity": {
+      "exact": 26,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 5
+    },
+    "g11_summary": "26 of 31 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": [],
+    "unformalized_claims": [
+      {
+        "claim_id": "thm_main",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_literature_not_in_mathlib",
+        "outside_lean_barrier": "Irreducible external barriers: modularity (Breuil-Conrad-Diamond-Taylor 2001), the Birch-Stephens root-number formula, the functional equation, Gross-Zagier (1986) and the Cremona / Rubin-Silverberg series are not in Mathlib; the 758,517-curve run (9,825.7 s on 32 cores, at most 87.34 core-hours, C binary64/x87 under Hypothesis (H)) is run-scale computation outside the kernel. The Lean side supplies the 1,406-integer certificate, the partition and slope-bridge assembly, and the Lemma 14/15 real-inequality propagation."
+      },
+      {
+        "claim_id": "prop_chain",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_literature_not_in_mathlib",
+        "outside_lean_barrier": "Irreducible external barrier: modularity, the Birch-Stephens root number w(E_n) = -1 for squarefree n = 5, 6, 7 (mod 8), root-number vanishing, and Gross-Zagier (1986) are not in Mathlib; carried in Lean only through the explicit RootNumberVanishing and GZKHypothesis interfaces."
+      },
+      {
+        "claim_id": "prop_series",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_literature_not_in_mathlib",
+        "outside_lean_barrier": "Irreducible external barrier: modularity of E_n, Cremona (1997) eq. (2.8.6) and Prop. 2.13.1, and Rubin-Silverberg (2009) Thm 5.6 are not in Mathlib."
+      },
+      {
+        "claim_id": "lem_eone",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "Irreducible external machine/binary/grid barrier: ELF disassembly of the compiled binary, Hypothesis (H)(a) that libm log is within 1 ulp, Hypothesis (H)(b) that the startup Ein table matches the 6,145-node grid-fma.tsv, and the 6,145 x 5 reference-table audit. Also unformalized (non-main hardening debt, not an irreducible barrier): elementary real-analysis inputs (a) E_1 = Ein - gamma - log, (b) the degree-4 Taylor remainder for Ein, (c) |Ein'| <= 1, (d) |x E_1'(x)| <= 1 mean-value bound, (e) E_1(x) <= 3e-23 for x > 47.99 (BARRIERS.md section 4). The real-inequality propagation itself is proved in Lean (lem_eone_propagation_under_48, lem_eone_tail_arg_bound, lem_eone_budget_le_eps)."
+      },
+      {
+        "claim_id": "lem_round",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "Irreducible external binary/run-scale barrier: ELF disassembly (SSE2 binary64 blocks, x87 outer accumulation), Hypothesis (H), and the C summation over all 759,923 curves. Also unformalized (non-main hardening debt, not an irreducible barrier): input (f) 0 <= E_1(ck) <= mu + e^-1, the Lemma 14 inputs (a)-(e), and the lattice-point weight bound W* shared with lem_tail (BARRIERS.md sections 5-6). The rounding, block-summation, cast/printing and R# algebra is proved in Lean (two_level_block_sum_error_bound, lem_round_propagation, lem_round_of_e1_bound)."
+      }
+    ]
+  },
+  "fidelity_evidence_sha256": "b856aebe5818e8cfc51455646a27fcdc3eac72f4cc2457d2efb3bb26cbea7fa3",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "CongruentNumbers.t9a_partition_counts": "And (Eq (instHAdd.hAdd 506620 253303) 759923)   (And (Eq (instHAdd.hAdd 505862 252655) 758517)     (And (Eq (instHAdd.hAdd 758 648) 1406)       (And (Eq (instHAdd.hAdd 505862 758) 506620)         (And (Eq (instHAdd.hAdd 252655 648) 253303)           (And (Eq (instHAdd.hAdd 758517 1406) 759923)             (And (Eq (instHAdd.hAdd 73866 38520) 112386)               (And (Eq (instHSub.hSub 759923 112386) 647537)                 (And (Eq (instHAdd.hAdd 646131 112386) 758517)                   (And (Eq (instHAdd.hAdd 646131 1406) 647537)                     (Eq (instHAdd.hAdd (instHAdd.hAdd 1342 59) 5) 1406))))))))))",
+      "CongruentNumbers.smallList_eq_certs_fst": "Eq CongruentNumbers.smallList (List.map Prod.fst CongruentNumbers.smallCerts)",
+      "CongruentNumbers.smallList_length": "Eq CongruentNumbers.smallList.length 1406",
+      "CongruentNumbers.Sanity.congruent_iff_elliptic_point_nonvacuous": "Exists fun n => Exists fun x => True",
+      "CongruentNumbers.Sanity.congruent_iff_three_squares_ap_nonvacuous": "Exists fun n => Exists fun x => True",
+      "CongruentNumbers.Sanity.isCongruent_mul_sq_iff_nonvacuous": "Exists fun _n => Exists fun k => Exists fun x => True",
+      "CongruentNumbers.Sanity.rootNumberSign_5_pos": "Eq (CongruentNumbers.rootNumberSign 5) (-1)",
+      "CongruentNumbers.Sanity.rootNumberSign_5_ne_one_neg": "Ne (CongruentNumbers.rootNumberSign 5) 1",
+      "CongruentNumbers.not_isCongruent_zero": "Not (CongruentNumbers.IsCongruent 0)",
+      "CongruentNumbers.rat_sq_ne_two": "∀ (q : Rat), Ne (instHPow.hPow q 2) 2",
+      "CongruentNumbers.rat_pythagorean_legs_ne": "∀ {a b c : Rat},   Rat.instLT.lt 0 a →     Rat.instLT.lt 0 b → Eq (instHAdd.hAdd (instHPow.hPow a 2) (instHPow.hPow b 2)) (instHPow.hPow c 2) → Ne a b",
+      "CongruentNumbers.congruent_iff_three_squares_ap": "∀ {n : Nat}, instLENat.le 1 n → Iff (CongruentNumbers.IsCongruent n) (CongruentNumbers.IsThreeSquaresAP n)",
+      "CongruentNumbers.triangleToDoublingPoint_onCurve": "∀ {n : Nat} {a b c : Rat},   Rat.instLT.lt 0 a →     Rat.instLT.lt 0 b →       Rat.instLT.lt 0 c →         Eq (instHAdd.hAdd (instHPow.hPow a 2) (instHPow.hPow b 2)) (instHPow.hPow c 2) →           Eq (instHDiv.hDiv (instHMul.hMul a b) 2) n.cast →             And               (CongruentNumbers.OnCurve n (CongruentNumbers.triangleToDoublingPoint a b c).fst                 (CongruentNumbers.triangleToDoublingPoint a b c).snd)               (Ne (CongruentNumbers.triangleToDoublingPoint a b c).snd 0)",
+      "CongruentNumbers.triangleToCurvePoint_onCurve": "∀ {n : Nat},   instLENat.le 1 n →     ∀ {a b c : Rat},       Rat.instLT.lt 0 a →         Rat.instLT.lt 0 b →           Rat.instLT.lt 0 c →             Eq (instHAdd.hAdd (instHPow.hPow a 2) (instHPow.hPow b 2)) (instHPow.hPow c 2) →               Eq (instHDiv.hDiv (instHMul.hMul a b) 2) n.cast →                 And                   (CongruentNumbers.OnCurve n (CongruentNumbers.triangleToCurvePoint n a b c).fst                     (CongruentNumbers.triangleToCurvePoint n a b c).snd)                   (Ne (CongruentNumbers.triangleToCurvePoint n a b c).snd 0)",
+      "CongruentNumbers.curvePointToTriangle_valid": "∀ {n : Nat},   instLENat.le 1 n →     ∀ {x y : Rat},       CongruentNumbers.OnCurve n x y →         Ne y 0 →           have t := CongruentNumbers.curvePointToTriangle n x y;           And (Rat.instLT.lt 0 t.fst)             (And (Rat.instLT.lt 0 t.snd.fst)               (And (Rat.instLT.lt 0 t.snd.snd)                 (And                   (Eq (instHAdd.hAdd (instHPow.hPow t.fst 2) (instHPow.hPow t.snd.fst 2)) (instHPow.hPow t.snd.snd 2))                   (Eq (instHDiv.hDiv (instHMul.hMul t.fst t.snd.fst) 2) n.cast))))",
+      "CongruentNumbers.congruent_iff_elliptic_point": "∀ {n : Nat}, instLENat.le 1 n → Iff (CongruentNumbers.IsCongruent n) (CongruentNumbers.HasNonTwoTorsionPoint n)",
+      "CongruentNumbers.two_torsion_classification": "∀ {n : Nat},   instLENat.le 1 n →     ∀ (x y : Rat),       CongruentNumbers.OnCurve n x y → Iff (Eq y 0) (Or (Eq x 0) (Or (Eq x n.cast) (Eq x (Rat.instNeg.neg n.cast))))",
+      "CongruentNumbers.isCongruent_mul_sq_iff": "∀ (n : Nat) {k : Nat},   instLENat.le 1 k →     Iff (CongruentNumbers.IsCongruent (instHMul.hMul n (instHPow.hPow k 2))) (CongruentNumbers.IsCongruent n)",
+      "CongruentNumbers.not_isCongruent_one": "Not (CongruentNumbers.IsCongruent 1)",
+      "CongruentNumbers.not_isCongruent_two": "Not (CongruentNumbers.IsCongruent 2)",
+      "CongruentNumbers.checkTriangleCert_sides_valid": "∀ {n : Nat} {cert : CongruentNumbers.TriangleCert},   Eq (CongruentNumbers.checkTriangleCert n cert) Bool.true →     And (instLENat.le 1 n)       (And (Rat.instLT.lt 0 cert.toSides.fst)         (And (Rat.instLT.lt 0 cert.toSides.snd.fst)           (And (Rat.instLT.lt 0 cert.toSides.snd.snd)             (And               (Eq (instHAdd.hAdd (instHPow.hPow cert.toSides.fst 2) (instHPow.hPow cert.toSides.snd.fst 2))                 (instHPow.hPow cert.toSides.snd.snd 2))               (Eq (instHDiv.hDiv (instHMul.hMul cert.toSides.fst cert.toSides.snd.fst) 2) n.cast)))))",
+      "CongruentNumbers.checkTriangleCert_sound": "∀ {n : Nat} {cert : CongruentNumbers.TriangleCert},   Eq (CongruentNumbers.checkTriangleCert n cert) Bool.true → CongruentNumbers.IsCongruent n",
+      "CongruentNumbers.checkTriangleCert_curvePoint": "∀ {n : Nat} {cert : CongruentNumbers.TriangleCert},   Eq (CongruentNumbers.checkTriangleCert n cert) Bool.true →     And       (CongruentNumbers.OnCurve n (CongruentNumbers.TriangleCert.toCurvePoint n cert).fst         (CongruentNumbers.TriangleCert.toCurvePoint n cert).snd)       (Ne (CongruentNumbers.TriangleCert.toCurvePoint n cert).snd 0)",
+      "CongruentNumbers.checkTriangleCert_elliptic": "∀ {n : Nat} {cert : CongruentNumbers.TriangleCert},   Eq (CongruentNumbers.checkTriangleCert n cert) Bool.true → CongruentNumbers.HasNonTwoTorsionPoint n",
+      "CongruentNumbers.checkTriangleCert_threeSquaresAP": "∀ {n : Nat} {cert : CongruentNumbers.TriangleCert},   Eq (CongruentNumbers.checkTriangleCert n cert) Bool.true → CongruentNumbers.IsThreeSquaresAP n",
+      "CongruentNumbers.checkTriangleCertList_sound": "∀ {certs : List (Prod Nat CongruentNumbers.TriangleCert)},   Eq (CongruentNumbers.checkTriangleCertList certs) Bool.true →     ∀ (entry : Prod Nat CongruentNumbers.TriangleCert),       List.instMembership.mem certs entry → CongruentNumbers.IsCongruent entry.fst",
+      "CongruentNumbers.checkTriangleCertList_elliptic": "∀ {certs : List (Prod Nat CongruentNumbers.TriangleCert)},   Eq (CongruentNumbers.checkTriangleCertList certs) Bool.true →     ∀ (entry : Prod Nat CongruentNumbers.TriangleCert),       List.instMembership.mem certs entry → CongruentNumbers.HasNonTwoTorsionPoint entry.fst",
+      "CongruentNumbers.modPowAux_eq": "∀ (k acc base exp m : Nat),   instLTNat.lt exp (instHPow.hPow 2 k) →     Eq (CongruentNumbers.modPowAux k (instHMod.hMod acc m) base exp m)       (instHMod.hMod (instHMul.hMul acc (instHPow.hPow base exp)) m)",
+      "CongruentNumbers.modPowFuel_eq": "∀ (fuel a e m : Nat),   instLTNat.lt e (instHPow.hPow 2 fuel) →     Eq (CongruentNumbers.modPowFuel fuel a e m) (instHMod.hMod (instHPow.hPow a e) m)",
+      "CongruentNumbers.modPow_eq": "∀ (a e m : Nat), Eq (CongruentNumbers.modPow a e m) (instHMod.hMod (instHPow.hPow a e) m)",
+      "CongruentNumbers.prime_of_pratt": "∀ (p a : Nat) (pairs : List (Prod Nat Nat)),   instLENat.le 2 p →     Eq (List.map (fun pe => instHPow.hPow pe.fst pe.snd) pairs).prod (instHSub.hSub p 1) →       (∀ (pe : Prod Nat Nat), List.instMembership.mem pairs pe → Nat.Prime pe.fst) →         Eq (CongruentNumbers.modPow a (instHSub.hSub p 1) p) 1 →           (∀ (pe : Prod Nat Nat),               List.instMembership.mem pairs pe →                 Ne (CongruentNumbers.modPow a (instHDiv.hDiv (instHSub.hSub p 1) pe.fst) p) 1) →             Nat.Prime p",
+      "CongruentNumbers.squarefree_of_distinct_prime_list": "∀ {n : Nat} (ps : List Nat),   Eq ps.prod n → (∀ (p : Nat), List.instMembership.mem ps p → Nat.Prime p) → ps.Nodup → Squarefree n",
+      "CongruentNumbers.isCongruent_5": "CongruentNumbers.IsCongruent 5",
+      "CongruentNumbers.isCongruent_6": "CongruentNumbers.IsCongruent 6",
+      "CongruentNumbers.isCongruent_7": "CongruentNumbers.IsCongruent 7",
+      "CongruentNumbers.verify_point_E6": "And (Eq (CongruentNumbers.TriangleCert.toCurvePoint 6 CongruentNumbers.cert6) { fst := 12, snd := 36 })   (And (CongruentNumbers.OnCurve 6 12 36) (Ne 36 0))",
+      "CongruentNumbers.verify_point_E5": "And (Eq (CongruentNumbers.TriangleCert.toCurvePoint 5 CongruentNumbers.cert5) { fst := 25 / 4, snd := 75 / 8 })   (And (CongruentNumbers.OnCurve 5 (25 / 4) (75 / 8)) (Ne (75 / 8) 0))",
+      "CongruentNumbers.inT9aClass_20000005": "CongruentNumbers.InT9aClass 20000005",
+      "CongruentNumbers.inT9aClass_20000006": "CongruentNumbers.InT9aClass 20000006",
+      "CongruentNumbers.not_squarefree_20000004": "Not (Squarefree 20000004)",
+      "CongruentNumbers.not_inT9aClass_20000004": "Not (CongruentNumbers.InT9aClass 20000004)",
+      "CongruentNumbers.witness_20002710": "And (CongruentNumbers.InT9aClass 20002710)   (And (CongruentNumbers.IsCongruent 20002710)     (And (CongruentNumbers.HasNonTwoTorsionPoint 20002710)       (And         (Eq (CongruentNumbers.TriangleCert.toCurvePoint 20002710 CongruentNumbers.cert20002710)           { fst := 20392554, snd := 17920348992 })         (CongruentNumbers.OnCurve 20002710 20392554 17920348992))))",
+      "CongruentNumbers.witness_20450390": "And (CongruentNumbers.InT9aClass 20450390)   (And (CongruentNumbers.IsCongruent 20450390)     (And (CongruentNumbers.HasNonTwoTorsionPoint 20450390)       (And         (Eq (CongruentNumbers.TriangleCert.toCurvePoint 20450390 CongruentNumbers.cert20450390)           { fst := 25888810, snd := 80773087200 })         (CongruentNumbers.OnCurve 20450390 25888810 80773087200))))",
+      "CongruentNumbers.witness_20863254": "And (CongruentNumbers.InT9aClass 20863254)   (And (CongruentNumbers.IsCongruent 20863254) (CongruentNumbers.HasNonTwoTorsionPoint 20863254))",
+      "CongruentNumbers.witness_20300694": "And (CongruentNumbers.InT9aClass 20300694)   (And (CongruentNumbers.IsCongruent 20300694) (CongruentNumbers.HasNonTwoTorsionPoint 20300694))",
+      "CongruentNumbers.witness_20723701": "And (CongruentNumbers.InT9aClass 20723701)   (And (CongruentNumbers.IsCongruent 20723701) (CongruentNumbers.HasNonTwoTorsionPoint 20723701))",
+      "CongruentNumbers.witness_21209893": "And (CongruentNumbers.InT9aClass 21209893)   (And (CongruentNumbers.IsCongruent 21209893) (CongruentNumbers.HasNonTwoTorsionPoint 21209893))",
+      "CongruentNumbers.witness_22330205": "And (CongruentNumbers.InT9aClass 22330205)   (And (CongruentNumbers.IsCongruent 22330205) (CongruentNumbers.HasNonTwoTorsionPoint 22330205))",
+      "CongruentNumbers.witness_24424646": "And (CongruentNumbers.InT9aClass 24424646)   (And (CongruentNumbers.IsCongruent 24424646) (CongruentNumbers.HasNonTwoTorsionPoint 24424646))",
+      "CongruentNumbers.left3_all_five_certified": "And (Eq (CongruentNumbers.checkTriangleCertList CongruentNumbers.left3Certs) Bool.true)   (∀ (n : Nat),     List.instMembership.mem         (List.cons 20300694           (List.cons 20723701 (List.cons 21209893 (List.cons 22330205 (List.cons 24424646 List.nil)))))         n →       And (CongruentNumbers.InT9aClass n)         (And (CongruentNumbers.IsCongruent n) (CongruentNumbers.HasNonTwoTorsionPoint n)))",
+      "CongruentNumbers.t9a_record_witnesses_certified": "∀ (n : Nat),   List.instMembership.mem       (List.cons 20002710         (List.cons 20450390           (List.cons 20863254             (List.cons 20300694               (List.cons 20723701 (List.cons 21209893 (List.cons 22330205 (List.cons 24424646 List.nil))))))))       n →     And (CongruentNumbers.InT9aClass n)       (And (CongruentNumbers.IsCongruent n) (CongruentNumbers.HasNonTwoTorsionPoint n))",
+      "CongruentNumbers.conductor_t9a_class5": "∀ {n : Nat}, Eq (instHMod.hMod n 8) 5 → Eq (CongruentNumbers.conductor n) (instHMul.hMul 32 (instHPow.hPow n 2))",
+      "CongruentNumbers.conductor_t9a_class6": "∀ {n : Nat}, Eq (instHMod.hMod n 16) 6 → Eq (CongruentNumbers.conductor n) (instHMul.hMul 16 (instHPow.hPow n 2))",
+      "CongruentNumbers.t9a_classes_disjoint": "∀ (n : Nat), Not (And (Eq (instHMod.hMod n 8) 5) (Eq (instHMod.hMod n 16) 6))",
+      "CongruentNumbers.mod_eight_of_inT9aClass": "∀ {n : Nat}, CongruentNumbers.InT9aClass n → Or (Eq (instHMod.hMod n 8) 5) (Eq (instHMod.hMod n 8) 6)",
+      "CongruentNumbers.rootNumberSign_eq_neg_one_of_inT9aClass": "∀ {n : Nat}, CongruentNumbers.InT9aClass n → Eq (CongruentNumbers.rootNumberSign n) (-1)",
+      "CongruentNumbers.conductor_pos_of_inT9aClass": "∀ {n : Nat}, CongruentNumbers.InT9aClass n → instLTNat.lt 0 (CongruentNumbers.conductor n)",
+      "CongruentNumbers.mod_four_ne_zero_of_inT9aClass": "∀ {n : Nat}, CongruentNumbers.InT9aClass n → Ne (instHMod.hMod n 4) 0",
+      "CongruentNumbers.lprime_flag_threshold_sound": "∀ {L'_true L'_approx B : Real},   Real.instLE.le 0 B →     Real.instLE.le (abs (instHSub.hSub L'_true L'_approx)) B →       Real.instLT.lt (instHMul.hMul 4 B) (abs L'_approx) →         And (Ne L'_true 0) (Real.instLT.lt (instHMul.hMul 3 B) (abs L'_true))",
+      "CongruentNumbers.lprime_ne_zero_of_gap": "∀ {L'_true L'_approx B_trunc B_e1 B_log : Real},   Real.instLE.le 0 B_trunc →     Real.instLE.le 0 B_e1 →       Real.instLE.le 0 B_log →         Real.instLE.le (abs (instHSub.hSub L'_true L'_approx)) (instHAdd.hAdd (instHAdd.hAdd B_trunc B_e1) B_log) →           Real.instLT.lt (instHMul.hMul 4 (instHAdd.hAdd (instHAdd.hAdd B_trunc B_e1) B_log)) (abs L'_approx) →             And (Ne L'_true 0)               (Real.instLT.lt (instHMul.hMul 3 (instHAdd.hAdd (instHAdd.hAdd B_trunc B_e1) B_log)) (abs L'_true))",
+      "CongruentNumbers.lprime_lower_bound_of_ratio": "∀ {L'_true L'_approx B c : Real},   Real.instLT.lt 0 B →     Real.instLT.lt 1 c →       Real.instLE.le (abs (instHSub.hSub L'_true L'_approx)) B →         Real.instLE.le (instHMul.hMul c B) (abs L'_approx) →           And (Real.instLE.le (instHMul.hMul (instHSub.hSub c 1) B) (abs L'_true)) (Ne L'_true 0)",
+      "CongruentNumbers.lprime_range3_gap": "∀ {L'_true L'_approx B : Real},   Real.instLT.lt 0 B →     Real.instLE.le (abs (instHSub.hSub L'_true L'_approx)) B →       Real.instLE.le (instHMul.hMul 19013 B) (abs L'_approx) →         And (Real.instLE.le (instHMul.hMul 19012 B) (abs L'_true)) (Ne L'_true 0)",
+      "CongruentNumbers.t9a_congruent_of_hybrid_cert": "∀ {L L' : Nat → Real} {n : Nat},   instLENat.le 1 n →     CongruentNumbers.GZKHypothesis L L' →       CongruentNumbers.ClassicalTheoremsAB → CongruentNumbers.HybridCert L L' n → CongruentNumbers.IsCongruent n",
+      "CongruentNumbers.t9a_congruent_of_inT9aClass_slope": "∀ {L L' : Nat → Real} {n : Nat},   CongruentNumbers.InT9aClass n →     CongruentNumbers.RootNumberVanishing L →       CongruentNumbers.GZKHypothesis L L' →         ∀ {L'_approx B : Real},           Real.instLE.le 0 B →             Real.instLE.le (abs (instHSub.hSub (L' n) L'_approx)) B →               Real.instLT.lt (instHMul.hMul 4 B) (abs L'_approx) →                 And (CongruentNumbers.IsCongruent n) (CongruentNumbers.HasNonTwoTorsionPoint n)",
+      "CongruentNumbers.t9a_finset_congruent_of_partition": "∀ {L L' : Nat → Real} {S S_nonzero S_small : Finset Nat},   (∀ (n : Nat), SetLike.instMembership.mem S n → instLENat.le 1 n) →     Finset.instPartialOrder.le S (Finset.instUnion.union S_nonzero S_small) →       CongruentNumbers.GZKHypothesis L L' →         (∀ (n : Nat), SetLike.instMembership.mem S_nonzero n → CongruentNumbers.AnalyticSlopeCert L L' n) →           (∀ (n : Nat),               SetLike.instMembership.mem S_small n →                 Exists fun cert => Eq (CongruentNumbers.checkTriangleCert n cert) Bool.true) →             ∀ (n : Nat),               SetLike.instMembership.mem S n →                 And (CongruentNumbers.IsCongruent n) (CongruentNumbers.HasNonTwoTorsionPoint n)",
+      "CongruentNumbers.t9a_finset_congruent_of_hybrid_cover": "∀ {L L' : Nat → Real} {S : Finset Nat},   (∀ (n : Nat), SetLike.instMembership.mem S n → instLENat.le 1 n) →     CongruentNumbers.GZKHypothesis L L' →       CongruentNumbers.ClassicalTheoremsAB →         (∀ (n : Nat), SetLike.instMembership.mem S n → CongruentNumbers.HybridCert L L' n) →           ∀ (n : Nat),             SetLike.instMembership.mem S n →               And (CongruentNumbers.IsCongruent n) (CongruentNumbers.HasNonTwoTorsionPoint n)",
+      "CongruentNumbers.highamGamma_zero": "∀ (u : Real), Eq (CongruentNumbers.highamGamma u 0) 0",
+      "CongruentNumbers.highamGamma_nonneg": "∀ {u : Real} {j : Nat},   Real.instLE.le 0 u → Real.instLT.lt (instHMul.hMul j.cast u) 1 → Real.instLE.le 0 (CongruentNumbers.highamGamma u j)",
+      "CongruentNumbers.highamGamma_mono": "∀ {u : Real} {j k : Nat},   Real.instLE.le 0 u →     instLENat.le j k →       Real.instLT.lt (instHMul.hMul k.cast u) 1 →         Real.instLE.le (CongruentNumbers.highamGamma u j) (CongruentNumbers.highamGamma u k)",
+      "CongruentNumbers.highamGamma_step": "∀ {u : Real} {j : Nat},   Real.instLE.le 0 u →     Real.instLT.lt (instHMul.hMul (instHAdd.hAdd j 1).cast u) 1 →       Real.instLE.le (instHAdd.hAdd (instHMul.hMul (CongruentNumbers.highamGamma u j) (instHAdd.hAdd 1 u)) u)         (CongruentNumbers.highamGamma u (instHAdd.hAdd j 1))",
+      "CongruentNumbers.one_add_highamGamma_eq": "∀ {u : Real} {j : Nat},   Real.instLT.lt (instHMul.hMul j.cast u) 1 →     Eq (instHAdd.hAdd 1 (CongruentNumbers.highamGamma u j)) (instHDiv.hDiv 1 (instHSub.hSub 1 (instHMul.hMul j.cast u)))",
+      "CongruentNumbers.higham_prod_step": "∀ {u P δ : Real} {j : Nat},   Real.instLE.le 0 u →     Real.instLT.lt (instHMul.hMul (instHAdd.hAdd j 1).cast u) 1 →       Real.instLE.le (abs (instHSub.hSub P 1)) (CongruentNumbers.highamGamma u j) →         Real.instLE.le (abs δ) u →           Real.instLE.le (abs (instHSub.hSub (instHMul.hMul P (instHAdd.hAdd 1 δ)) 1))             (CongruentNumbers.highamGamma u (instHAdd.hAdd j 1))",
+      "CongruentNumbers.higham_prod_error_bound": "∀ {j : Nat} {u : Real} {δ : Nat → Real},   Real.instLE.le 0 u →     Real.instLT.lt (instHMul.hMul j.cast u) 1 →       (∀ (i : Nat), SetLike.instMembership.mem (Finset.range j) i → Real.instLE.le (abs (δ i)) u) →         Real.instLE.le (abs (instHSub.hSub ((Finset.range j).prod fun i => instHAdd.hAdd 1 (δ i)) 1))           (CongruentNumbers.highamGamma u j)",
+      "CongruentNumbers.higham_prod_lower_bound": "∀ {j : Nat} {u : Real} {δ : Nat → Real},   Real.instLE.le 0 u →     Real.instLT.lt (instHMul.hMul j.cast u) 1 →       (∀ (i : Nat), SetLike.instMembership.mem (Finset.range j) i → Real.instLE.le (abs (δ i)) u) →         Real.instLE.le (instHSub.hSub 1 (instHMul.hMul j.cast u)) ((Finset.range j).prod fun i => instHAdd.hAdd 1 (δ i))",
+      "CongruentNumbers.higham_seq_sum_error_bound": "∀ {n : Nat} {u : Real} {x s : Nat → Real},   Real.instLE.le 0 u →     Real.instLT.lt (instHMul.hMul n.cast u) 1 →       Eq (s 1) (x 0) →         (∀ (i : Nat),             instLENat.le 1 i →               instLENat.le i n →                 Real.instLE.le (abs (instHSub.hSub (s (instHAdd.hAdd i 1)) (instHAdd.hAdd (s i) (x i))))                   (instHMul.hMul u (abs (instHAdd.hAdd (s i) (x i))))) →           Real.instLE.le             (abs (instHSub.hSub (s (instHAdd.hAdd n 1)) ((Finset.range (instHAdd.hAdd n 1)).sum fun i => x i)))             (instHMul.hMul (CongruentNumbers.highamGamma u n)               ((Finset.range (instHAdd.hAdd n 1)).sum fun i => abs (x i)))",
+      "CongruentNumbers.horner4_rounding_bound": "∀ {u d : Real} {t : Fin 5 → Real} {δ : Fin 8 → Real},   Real.instLE.le 0 u →     Real.instLT.lt (instHMul.hMul 8 u) 1 →       (∀ (i : Fin 8), Real.instLE.le (abs (δ i)) u) →         Real.instLE.le (abs (instHSub.hSub (CongruentNumbers.horner4Rounded t d δ) (CongruentNumbers.poly4 t d)))           (instHMul.hMul (CongruentNumbers.highamGamma u 8)             (Finset.univ.sum fun j => instHMul.hMul (abs (t j)) (instHPow.hPow (abs d) j.val)))",
+      "CongruentNumbers.lem_eone_propagation_under_48": "∀ {x_ex x_hat x_g dx_hat : Real} {δx : Nat → Real} {t c_tay : Fin 5 → Real} {δh : Fin 8 → Real}   {b_table S_horner b_tail Ein_eval Ein_xhat E1_xhat E1_xex gamma_ex gamma_hat log_c_hat log_k log_xhat fl_log_c     fl_log_k g0 L_hat : Real},   Real.instLT.lt 0 x_ex →     Eq x_hat (instHMul.hMul x_ex ((Finset.range 5).prod fun i => instHAdd.hAdd 1 (δx i))) →       (∀ (i : Nat),           SetLike.instMembership.mem (Finset.range 5) i → Real.instLE.le (abs (δx i)) CongruentNumbers.unitRoundoff) →         Real.instLE.le (abs dx_hat) CongruentNumbers.e1HalfStep →           Real.instLE.le (abs (instHSub.hSub dx_hat (instHSub.hSub x_hat x_g))) (instHDiv.hDiv 1 (instHPow.hPow 2 61)) →             (∀ (i : Fin 8), Real.instLE.le (abs (δh i)) CongruentNumbers.unitRoundoff) →               Real.instLE.le                   (Finset.univ.sum fun j =>                     instHMul.hMul (abs (instHSub.hSub (t j) (c_tay j)))                       (instHPow.hPow CongruentNumbers.e1HalfStep j.val))                   b_table →                 Real.instLE.le                     (Finset.univ.sum fun j =>                       instHMul.hMul (abs (t j)) (instHPow.hPow CongruentNumbers.e1HalfStep j.val))                     S_horner →                   Real.instLE.le 0 b_tail →                     Eq E1_xhat (instHSub.hSub Ein_xhat (instHAdd.hAdd gamma_ex log_xhat)) →                       Real.instLE.le (abs (instHSub.hSub (CongruentNumbers.poly4 c_tay dx_hat) Ein_eval))                           (instHDiv.hDiv (instHPow.hPow (abs dx_hat) 5) (instHMul.hMul 5 120)) →                         Real.instLE.le (abs (instHSub.hSub Ein_eval Ein_xhat))                             (abs (instHSub.hSub dx_hat (instHSub.hSub x_hat x_g))) →                           Real.instLE.le (abs (instHSub.hSub E1_xhat E1_xex))                               (instHDiv.hDiv (abs (instHSub.hSub x_hat x_ex)) (Real.instMin.min x_ex x_hat)) →                             Real.instLE.le (abs (instHSub.hSub log_xhat (instHAdd.hAdd log_c_hat log_k)))                                 CongruentNumbers.unitRoundoff →                               Real.instLE.le (abs (instHSub.hSub fl_log_c log_c_hat))                                   (instHDiv.hDiv 1 (instHPow.hPow 2 48)) →                                 Real.instLE.le (abs (instHSub.hSub gamma_hat gamma_ex))                                     (instHMul.hMul (58 / 100) CongruentNumbers.unitRoundoff) →                                   Real.instLE.le (abs (instHSub.hSub g0 (instHAdd.hAdd gamma_hat fl_log_c)))                                       (instHDiv.hDiv 1 (instHPow.hPow 2 49)) →                                     Real.instLE.le (abs (instHSub.hSub fl_log_k log_k))                                         (instHDiv.hDiv 1 (instHPow.hPow 2 48)) →                                       Real.instLE.le (abs (instHSub.hSub L_hat (instHAdd.hAdd g0 fl_log_k)))                                           (instHDiv.hDiv 1 (instHPow.hPow 2 49)) →                                         Real.instLE.le                                           (abs                                             (instHSub.hSub                                               (instHSub.hSub (CongruentNumbers.horner4Rounded t dx_hat δh) L_hat)                                               E1_xex))                                           (CongruentNumbers.e1SevenPartBudget b_table S_horner b_tail)",
+      "CongruentNumbers.lem_eone_tail_arg_bound": "∀ {x_ex x_hat : Real} {δx : Nat → Real},   Real.instLT.lt 0 x_ex →     Eq x_hat (instHMul.hMul x_ex ((Finset.range 5).prod fun i => instHAdd.hAdd 1 (δx i))) →       (∀ (i : Nat),           SetLike.instMembership.mem (Finset.range 5) i → Real.instLE.le (abs (δx i)) CongruentNumbers.unitRoundoff) →         Real.instLE.le 48 x_hat →           And (Real.instLE.le (instHMul.hMul 48 (instHSub.hSub 1 (instHMul.hMul 6 CongruentNumbers.unitRoundoff))) x_ex)             (Real.instLT.lt (4799 / 100) x_ex)",
+      "CongruentNumbers.lem_eone_budget_le_eps": "∀ {b_table S_horner b_tail : Real},   Real.instLE.le b_table (instHDiv.hDiv 1076 (instHPow.hPow 10 18)) →     Real.instLE.le S_horner (44485 / 10000) →       Real.instLE.le b_tail (instHDiv.hDiv 3 (instHPow.hPow 10 23)) →         And           (Real.instLE.le (CongruentNumbers.e1SevenPartBudget b_table S_horner b_tail)             (instHDiv.hDiv 1794 (instHPow.hPow 10 17)))           (Real.instLE.le (CongruentNumbers.e1SevenPartBudget b_table S_horner b_tail) CongruentNumbers.e1Eps)",
+      "CongruentNumbers.two_level_block_sum_error_bound": "∀ {B : Finset Nat} {E_blk M_blk S_blk : Nat → Real} {S γ_in γ_out : Real},   Real.instLE.le 0 γ_out →     (∀ (b : Nat), SetLike.instMembership.mem B b → Real.instLE.le (abs (E_blk b)) (M_blk b)) →       (∀ (b : Nat),           SetLike.instMembership.mem B b →             Real.instLE.le (abs (instHSub.hSub (S_blk b) (E_blk b))) (instHMul.hMul γ_in (M_blk b))) →         Real.instLE.le (abs (instHSub.hSub S (B.sum fun b => S_blk b)))             (instHMul.hMul γ_out (B.sum fun b => abs (S_blk b))) →           Real.instLE.le (abs (instHSub.hSub S (B.sum fun b => E_blk b)))             (instHMul.hMul (instHAdd.hAdd (instHMul.hMul γ_out (instHAdd.hAdd 1 γ_in)) γ_in) (B.sum fun b => M_blk b))",
+      "CongruentNumbers.cast_and_print_error_bound": "∀ {u S d l1 : Real},   Real.instLE.le 0 u →     Real.instLE.le (abs (instHSub.hSub d (instHMul.hMul 2 S))) (instHMul.hMul u (abs d)) →       Real.instLE.le (abs (instHSub.hSub l1 d)) (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 10 16)) (abs l1)) →         Real.instLE.le (abs (instHSub.hSub l1 (instHMul.hMul 2 S)))           (instHMul.hMul             (instHAdd.hAdd (instHDiv.hDiv 1 (instHPow.hPow 10 16))               (instHMul.hMul u (instHAdd.hAdd 1 (instHDiv.hDiv 1 (instHPow.hPow 10 16)))))             (abs l1))",
+      "CongruentNumbers.lem_round_propagation": "∀ {I : Finset Nat} {β : Nat} {u ε W_star A_star S d l1 : Real} {χ w E v θ t : Nat → Real},   Real.instLE.le 0 u →     Real.instLT.lt (instHMul.hMul 1023 u) 1 →       Real.instLT.lt (instHMul.hMul (instHAdd.hAdd β 1).cast u) 1 →         Real.instLE.le 0 ε →           (∀ (k : Nat), SetLike.instMembership.mem I k → Real.instLE.le (abs (χ k)) 1) →             (∀ (k : Nat), SetLike.instMembership.mem I k → Real.instLE.le 0 (E k)) →               Real.instLE.le (I.sum fun k => abs (w k)) W_star →                 Real.instLE.le (I.sum fun k => instHMul.hMul (abs (w k)) (E k)) A_star →                   (∀ (k : Nat), SetLike.instMembership.mem I k → Real.instLE.le (abs (instHSub.hSub (v k) (E k))) ε) →                     (∀ (k : Nat),                         SetLike.instMembership.mem I k →                           Real.instLE.le (abs (θ k)) (CongruentNumbers.highamGamma u 3)) →                       (∀ (k : Nat),                           SetLike.instMembership.mem I k →                             Eq (t k)                               (instHMul.hMul (instHMul.hMul (instHMul.hMul (χ k) (w k)) (v k))                                 (instHAdd.hAdd 1 (θ k)))) →                         Real.instLE.le (abs (instHSub.hSub S (I.sum fun k => t k)))                             (instHMul.hMul (CongruentNumbers.roundRho u β) (I.sum fun k => abs (t k))) →                           Real.instLE.le (abs (instHSub.hSub d (instHMul.hMul 2 S))) (instHMul.hMul u (abs d)) →                             Real.instLE.le (abs (instHSub.hSub l1 d))                                 (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 10 16)) (abs l1)) →                               Real.instLE.le                                 (abs                                   (instHSub.hSub l1                                     (instHMul.hMul 2 (I.sum fun k => instHMul.hMul (instHMul.hMul (χ k) (w k)) (E k)))))                                 (CongruentNumbers.roundBound u ε W_star A_star l1 β)",
+      "CongruentNumbers.lem_round_of_e1_bound": "∀ {I : Finset Nat} {β : Nat} {u ε W_star E_max S d l1 : Real} {χ w E v t : Nat → Real} {δ : Nat → Nat → Real},   Real.instLE.le 0 u →     Real.instLT.lt (instHMul.hMul 1023 u) 1 →       Real.instLT.lt (instHMul.hMul (instHAdd.hAdd β 1).cast u) 1 →         Real.instLE.le 0 ε →           Real.instLE.le 0 E_max →             (∀ (k : Nat), SetLike.instMembership.mem I k → Real.instLE.le (abs (χ k)) 1) →               (∀ (k : Nat),                   SetLike.instMembership.mem I k → And (Real.instLE.le 0 (E k)) (Real.instLE.le (E k) E_max)) →                 Real.instLE.le (I.sum fun k => abs (w k)) W_star →                   (∀ (k : Nat), SetLike.instMembership.mem I k → Real.instLE.le (abs (instHSub.hSub (v k) (E k))) ε) →                     (∀ (k : Nat),                         SetLike.instMembership.mem I k →                           ∀ (i : Nat), SetLike.instMembership.mem (Finset.range 3) i → Real.instLE.le (abs (δ k i)) u) →                       (∀ (k : Nat),                           SetLike.instMembership.mem I k →                             Eq (t k)                               (instHMul.hMul (instHMul.hMul (instHMul.hMul (χ k) (w k)) (v k))                                 ((Finset.range 3).prod fun i => instHAdd.hAdd 1 (δ k i)))) →                         Real.instLE.le (abs (instHSub.hSub S (I.sum fun k => t k)))                             (instHMul.hMul (CongruentNumbers.roundRho u β) (I.sum fun k => abs (t k))) →                           Real.instLE.le (abs (instHSub.hSub d (instHMul.hMul 2 S))) (instHMul.hMul u (abs d)) →                             Real.instLE.le (abs (instHSub.hSub l1 d))                                 (instHMul.hMul (instHDiv.hDiv 1 (instHPow.hPow 10 16)) (abs l1)) →                               Real.instLE.le                                 (abs                                   (instHSub.hSub l1                                     (instHMul.hMul 2 (I.sum fun k => instHMul.hMul (instHMul.hMul (χ k) (w k)) (E k)))))                                 (CongruentNumbers.roundBound u ε W_star (instHMul.hMul E_max W_star) l1 β)",
+      "CongruentNumbers.lem_round_tail_flag_sound": "∀ {L' S_trunc l1 T_bound R_bound : Real},   Real.instLE.le 0 T_bound →     Real.instLE.le 0 R_bound →       Real.instLE.le (abs (instHSub.hSub L' S_trunc)) T_bound →         Real.instLE.le (abs (instHSub.hSub l1 S_trunc)) R_bound →           Real.instLT.lt (instHMul.hMul 4 (instHAdd.hAdd T_bound R_bound)) (abs l1) →             And (Ne L' 0) (Real.instLT.lt (instHMul.hMul 3 (instHAdd.hAdd T_bound R_bound)) (abs L'))",
+      "CongruentNumbers.sqfOddAux_sound": "∀ (k d n : Nat),   Eq (CongruentNumbers.sqfOddAux k d n) Bool.true →     Eq (instHMod.hMod d 2) 1 →       ∀ (m : Nat),         instLENat.le d m →           Eq (instHMod.hMod m 2) 1 → instLENat.le (instHMul.hMul m m) n → Ne (instHMod.hMod n (instHMul.hMul m m)) 0",
+      "CongruentNumbers.sqfCheck_sound": "∀ {n : Nat}, Eq (CongruentNumbers.sqfCheck n) Bool.true → Squarefree n",
+      "CongruentNumbers.t9aCheck_sound": "∀ {n : Nat}, Eq (CongruentNumbers.t9aCheck n) Bool.true → CongruentNumbers.InT9aClass n",
+      "CongruentNumbers.smallEntryOK_sound": "∀ {e : Prod Nat CongruentNumbers.TriangleCert},   Eq (CongruentNumbers.smallEntryOK e) Bool.true →     And (CongruentNumbers.InT9aClass e.fst)       (And (CongruentNumbers.IsCongruent e.fst) (CongruentNumbers.HasNonTwoTorsionPoint e.fst))",
+      "CongruentNumbers.smallChunkOK_sound": "∀ {l : List (Prod Nat CongruentNumbers.TriangleCert)},   Eq (CongruentNumbers.smallChunkOK l) Bool.true →     ∀ (e : Prod Nat CongruentNumbers.TriangleCert),       List.instMembership.mem l e →         And (CongruentNumbers.InT9aClass e.fst)           (And (CongruentNumbers.IsCongruent e.fst) (CongruentNumbers.HasNonTwoTorsionPoint e.fst))",
+      "CongruentNumbers.smallChunkOK_append": "∀ {l₁ l₂ : List (Prod Nat CongruentNumbers.TriangleCert)},   Eq (CongruentNumbers.smallChunkOK l₁) Bool.true →     Eq (CongruentNumbers.smallChunkOK l₂) Bool.true →       Eq (CongruentNumbers.smallChunkOK (instHAppendOfAppend.hAppend l₁ l₂)) Bool.true",
+      "CongruentNumbers.strictlyIncreasing_pairwise": "∀ (l : List Nat),   Eq (CongruentNumbers.strictlyIncreasing l) Bool.true → List.Pairwise (fun x1 x2 => instLTNat.lt x1 x2) l",
+      "CongruentNumbers.strictlyIncreasing_nodup": "∀ {l : List Nat}, Eq (CongruentNumbers.strictlyIncreasing l) Bool.true → l.Nodup",
+      "CongruentNumbers.smallChunk00_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk00) Bool.true",
+      "CongruentNumbers.smallChunk01_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk01) Bool.true",
+      "CongruentNumbers.smallChunk02_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk02) Bool.true",
+      "CongruentNumbers.smallChunk03_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk03) Bool.true",
+      "CongruentNumbers.smallChunk04_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk04) Bool.true",
+      "CongruentNumbers.smallChunk05_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk05) Bool.true",
+      "CongruentNumbers.smallChunk06_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk06) Bool.true",
+      "CongruentNumbers.smallChunk07_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk07) Bool.true",
+      "CongruentNumbers.smallChunk08_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk08) Bool.true",
+      "CongruentNumbers.smallChunk09_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk09) Bool.true",
+      "CongruentNumbers.smallChunk10_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk10) Bool.true",
+      "CongruentNumbers.smallChunk11_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk11) Bool.true",
+      "CongruentNumbers.smallChunk12_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk12) Bool.true",
+      "CongruentNumbers.smallChunk13_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk13) Bool.true",
+      "CongruentNumbers.smallChunk14_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallChunk14) Bool.true",
+      "CongruentNumbers.smallCerts_ok": "Eq (CongruentNumbers.smallChunkOK CongruentNumbers.smallCerts) Bool.true",
+      "CongruentNumbers.small_set_certified": "∀ (n : Nat),   List.instMembership.mem CongruentNumbers.smallList n →     And (CongruentNumbers.InT9aClass n)       (And (CongruentNumbers.IsCongruent n) (CongruentNumbers.HasNonTwoTorsionPoint n))",
+      "CongruentNumbers.smallList_sorted": "List.Pairwise (fun x1 x2 => instLTNat.lt x1 x2) CongruentNumbers.smallList",
+      "CongruentNumbers.smallList_nodup": "CongruentNumbers.smallList.Nodup",
+      "CongruentNumbers.Sanity.small_set_certified_nonvacuous": "Exists fun n => Exists fun x => True",
+      "CongruentNumbers.Sanity.two_torsion_classification_nonvacuous": "Exists fun n => Exists fun x => Exists fun x => Exists fun y => Exists fun x => True",
+      "CongruentNumbers.Sanity.rootNumberSign_eq_neg_one_of_inT9aClass_nonvacuous": "Exists fun n => Exists fun x => True",
+      "CongruentNumbers.Sanity.lprime_flag_threshold_sound_nonvacuous": "Exists fun L'_true => Exists fun L'_approx => Exists fun B => Exists fun x => Exists fun x => Exists fun x => True",
+      "CongruentNumbers.Sanity.t9a_finset_congruent_of_partition_nonvacuous": "Exists fun L =>   Exists fun L' =>     Exists fun S =>       Exists fun S_nonzero =>         Exists fun S_small =>           Exists fun x =>             Exists fun x => Exists fun x => Exists fun x => Exists fun x => Exists fun n => Exists fun x => True",
+      "CongruentNumbers.Sanity.t9a_congruent_of_inT9aClass_slope_nonvacuous": "Exists fun L =>   Exists fun L' =>     Exists fun n =>       Exists fun x =>         Exists fun x =>           Exists fun x => Exists fun L'_approx => Exists fun B => Exists fun x => Exists fun x => Exists fun x => True",
+      "CongruentNumbers.Sanity.checkTriangleCert_sound_nonvacuous": "Exists fun n => Exists fun cert => Exists fun x => True",
+      "CongruentNumbers.Sanity.checkTriangleCert_elliptic_nonvacuous": "Exists fun n => Exists fun cert => Exists fun x => True",
+      "CongruentNumbers.Sanity.t9a_record_witnesses_certified_nonvacuous": "Exists fun n => Exists fun x => True",
+      "CongruentNumbers.Sanity.higham_prod_error_bound_nonvacuous": "Exists fun j => Exists fun u => Exists fun δ => Exists fun x => Exists fun x => Exists fun x => True",
+      "CongruentNumbers.Sanity.higham_seq_sum_error_bound_nonvacuous": "Exists fun n =>   Exists fun u =>     Exists fun x => Exists fun s => Exists fun x_1 => Exists fun x_2 => Exists fun x_3 => Exists fun x => True",
+      "CongruentNumbers.Sanity.horner4_rounding_bound_nonvacuous": "Exists fun u => Exists fun _d => Exists fun _t => Exists fun δ => Exists fun x => Exists fun x => Exists fun x => True",
+      "CongruentNumbers.Sanity.lem_eone_propagation_under_48_nonvacuous": "Exists fun x_ex =>   Exists fun x_hat =>     Exists fun x_g =>       Exists fun dx_hat =>         Exists fun δx =>           Exists fun t =>             Exists fun c_tay =>               Exists fun δh =>                 Exists fun b_table =>                   Exists fun S_horner =>                     Exists fun b_tail =>                       Exists fun Ein_eval =>                         Exists fun Ein_xhat =>                           Exists fun E1_xhat =>                             Exists fun E1_xex =>                               Exists fun gamma_ex =>                                 Exists fun gamma_hat =>                                   Exists fun log_c_hat =>                                     Exists fun log_k =>                                       Exists fun log_xhat =>                                         Exists fun fl_log_c =>                                           Exists fun fl_log_k =>                                             Exists fun g0 => Exists fun L_hat => Exists fun x => Exists ⋯",
+      "CongruentNumbers.Sanity.lem_eone_tail_arg_bound_nonvacuous": "Exists fun x_ex =>   Exists fun x_hat => Exists fun δx => Exists fun x => Exists fun x => Exists fun x => Exists fun x => True",
+      "CongruentNumbers.Sanity.lem_eone_budget_le_eps_nonvacuous": "Exists fun b_table => Exists fun S_horner => Exists fun b_tail => Exists fun x => Exists fun x => Exists fun x => True",
+      "CongruentNumbers.Sanity.two_level_block_sum_error_bound_nonvacuous": "Exists fun B =>   Exists fun E_blk =>     Exists fun M_blk =>       Exists fun S_blk =>         Exists fun S =>           Exists fun γ_in => Exists fun γ_out => Exists fun x => Exists fun x => Exists fun x => Exists fun x => True",
+      "CongruentNumbers.Sanity.lem_round_propagation_nonvacuous": "Exists fun I =>   Exists fun β =>     Exists fun u =>       Exists fun ε =>         Exists fun W_star =>           Exists fun A_star =>             Exists fun S =>               Exists fun d =>                 Exists fun l1 =>                   Exists fun χ =>                     Exists fun w =>                       Exists fun E =>                         Exists fun v =>                           Exists fun θ =>                             Exists fun t =>                               Exists fun x =>                                 Exists fun x =>                                   Exists fun x =>                                     Exists fun x =>                                       Exists fun x =>                                         Exists fun x =>                                           Exists fun x => Exists fun x => Exists fun x => Exists fun x => Exists ⋯",
+      "CongruentNumbers.Sanity.lem_round_of_e1_bound_nonvacuous": "Exists fun I =>   Exists fun β =>     Exists fun u =>       Exists fun ε =>         Exists fun W_star =>           Exists fun E_max =>             Exists fun S =>               Exists fun d =>                 Exists fun l1 =>                   Exists fun χ =>                     Exists fun w =>                       Exists fun E =>                         Exists fun v =>                           Exists fun t =>                             Exists fun δ =>                               Exists fun x =>                                 Exists fun x =>                                   Exists fun x =>                                     Exists fun x =>                                       Exists fun x =>                                         Exists fun x =>                                           Exists fun x => Exists fun x => Exists fun x => Exists fun x => Exists ⋯",
+      "CongruentNumbers.Sanity.isCongruent_6_pos": "CongruentNumbers.IsCongruent 6",
+      "CongruentNumbers.Sanity.not_isCongruent_zero_neg": "Not (CongruentNumbers.IsCongruent 0)",
+      "CongruentNumbers.Sanity.onCurve_6_12_36_pos": "CongruentNumbers.OnCurve 6 12 36",
+      "CongruentNumbers.Sanity.not_onCurve_6_1_1_neg": "Not (CongruentNumbers.OnCurve 6 1 1)",
+      "CongruentNumbers.Sanity.hasNonTwoTorsionPoint_6_pos": "CongruentNumbers.HasNonTwoTorsionPoint 6",
+      "CongruentNumbers.Sanity.not_hasNonTwoTorsionPoint_1_neg": "Not (CongruentNumbers.HasNonTwoTorsionPoint 1)",
+      "CongruentNumbers.Sanity.isThreeSquaresAP_6_pos": "CongruentNumbers.IsThreeSquaresAP 6",
+      "CongruentNumbers.Sanity.not_isThreeSquaresAP_1_neg": "Not (CongruentNumbers.IsThreeSquaresAP 1)",
+      "CongruentNumbers.Sanity.inT9aClass_20000005_pos": "CongruentNumbers.InT9aClass 20000005",
+      "CongruentNumbers.Sanity.not_inT9aClass_20000004_neg": "Not (CongruentNumbers.InT9aClass 20000004)",
+      "CongruentNumbers.Sanity.not_inT9aClass_5_neg": "Not (CongruentNumbers.InT9aClass 5)",
+      "CongruentNumbers.Sanity.checkTriangleCert_6_pos": "Eq (CongruentNumbers.checkTriangleCert 6 { pa := 3, qa := 1, pb := 4, qb := 1, pc := 5, qc := 1 }) Bool.true",
+      "CongruentNumbers.Sanity.checkTriangleCert_6_bad_hyp_neg": "Ne (CongruentNumbers.checkTriangleCert 6 { pa := 3, qa := 1, pb := 4, qb := 1, pc := 6, qc := 1 }) Bool.true",
+      "CongruentNumbers.Sanity.checkTriangleCert_5_wrong_area_neg": "Ne (CongruentNumbers.checkTriangleCert 5 { pa := 3, qa := 1, pb := 4, qb := 1, pc := 5, qc := 1 }) Bool.true",
+      "CongruentNumbers.Sanity.gzkHypothesis_trivial_pos": "CongruentNumbers.GZKHypothesis (fun x => 1) fun x => 0",
+      "CongruentNumbers.Sanity.not_gzkHypothesis_constant_neg": "Not (CongruentNumbers.GZKHypothesis (fun x => 0) fun x => 1)",
+      "CongruentNumbers.Sanity.rootNumberVanishing_zero_pos": "CongruentNumbers.RootNumberVanishing fun x => 0",
+      "CongruentNumbers.Sanity.not_rootNumberVanishing_one_neg": "Not (CongruentNumbers.RootNumberVanishing fun x => 1)",
+      "CongruentNumbers.Sanity.analyticSlopeCert_6_pos": "CongruentNumbers.AnalyticSlopeCert (fun x => 0) (fun x => 1) 6",
+      "CongruentNumbers.Sanity.not_analyticSlopeCert_zero_neg": "Not (CongruentNumbers.AnalyticSlopeCert (fun x => 0) (fun x => 0) 6)",
+      "CongruentNumbers.Sanity.smallList_head_pos": "List.instMembership.mem CongruentNumbers.smallList 20002710",
+      "CongruentNumbers.Sanity.smallList_not_mem_zero_neg": "Not (List.instMembership.mem CongruentNumbers.smallList 0)",
+      "CongruentNumbers.Sanity.smallList_not_mem_20000005_neg": "Not (List.instMembership.mem CongruentNumbers.smallList 20000005)",
+      "CongruentNumbers.Sanity.unitRoundoff_pos": "Real.instLT.lt 0 CongruentNumbers.unitRoundoff",
+      "CongruentNumbers.Sanity.unitRoundoff_ne_zero_neg": "Ne CongruentNumbers.unitRoundoff 0",
+      "CongruentNumbers.Sanity.highamGamma_zero_pos": "Eq (CongruentNumbers.highamGamma CongruentNumbers.unitRoundoff 0) 0",
+      "CongruentNumbers.Sanity.highamGamma_one_ne_zero_neg": "Ne (CongruentNumbers.highamGamma CongruentNumbers.unitRoundoff 1) 0",
+      "CongruentNumbers.Sanity.e1HalfStep_pos": "Real.instLT.lt (1 / 256) CongruentNumbers.e1HalfStep",
+      "CongruentNumbers.Sanity.e1HalfStep_ne_half_neg": "Ne CongruentNumbers.e1HalfStep (1 / 256)",
+      "CongruentNumbers.Sanity.e1Eps_pos": "Real.instLT.lt 0 CongruentNumbers.e1Eps",
+      "CongruentNumbers.Sanity.e1Eps_ne_zero_neg": "Ne CongruentNumbers.e1Eps 0",
+      "CongruentNumbers.Sanity.poly4_const_pos": "Eq (CongruentNumbers.poly4 (fun x => 1) 0) 1",
+      "CongruentNumbers.Sanity.poly4_const_ne_zero_neg": "Ne (CongruentNumbers.poly4 (fun x => 1) 0) 0",
+      "CongruentNumbers.Sanity.horner4Rounded_exact_pos": "Eq (CongruentNumbers.horner4Rounded (fun x => 1) 0 fun x => 0) 1",
+      "CongruentNumbers.Sanity.horner4Rounded_exact_ne_zero_neg": "Ne (CongruentNumbers.horner4Rounded (fun x => 1) 0 fun x => 0) 0",
+      "CongruentNumbers.Sanity.e1SevenPartBudget_grid_pos": "Real.instLE.le   (CongruentNumbers.e1SevenPartBudget (instHDiv.hDiv 1076 (instHPow.hPow 10 18)) (44485 / 10000)     (instHDiv.hDiv 3 (instHPow.hPow 10 23)))   CongruentNumbers.e1Eps",
+      "CongruentNumbers.Sanity.e1SevenPartBudget_overflow_neg": "Not (Real.instLE.le (CongruentNumbers.e1SevenPartBudget 1 0 0) CongruentNumbers.e1Eps)",
+      "CongruentNumbers.Sanity.roundRho_zero_pos": "Eq (CongruentNumbers.roundRho 0 0) 0",
+      "CongruentNumbers.Sanity.roundRho_pos_ne_zero_neg": "Ne (CongruentNumbers.roundRho (1 / 2048) 0) 0",
+      "CongruentNumbers.Sanity.roundBound_zero_pos": "Eq (CongruentNumbers.roundBound 0 0 0 0 0 0) 0",
+      "CongruentNumbers.Sanity.roundBound_l1_ne_zero_neg": "Ne (CongruentNumbers.roundBound 0 0 0 0 1 0) 0"
+    },
+    "trusted_definition_surface": [
+      "CongruentNumbers.AnalyticSlopeCert (CongruentNumbers.AnalyticBridge)",
+      "CongruentNumbers.AnalyticSlopeCert._proof_1 (CongruentNumbers.AnalyticBridge)",
+      "CongruentNumbers.ClassicalTheoremsAB (CongruentNumbers.AnalyticBridge)",
+      "CongruentNumbers.GZKHypothesis (CongruentNumbers.AnalyticBridge)",
+      "CongruentNumbers.HasNonTwoTorsionPoint (CongruentNumbers.Defs)",
+      "CongruentNumbers.HybridCert (CongruentNumbers.AnalyticBridge)",
+      "CongruentNumbers.InT9aClass (CongruentNumbers.Defs)",
+      "CongruentNumbers.IsCongruent (CongruentNumbers.Defs)",
+      "CongruentNumbers.IsThreeSquaresAP (CongruentNumbers.Defs)",
+      "CongruentNumbers.OnCurve (CongruentNumbers.Defs)",
+      "CongruentNumbers.RootNumberVanishing (CongruentNumbers.AnalyticBridge)",
+      "CongruentNumbers.TriangleCert (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.TriangleCert.mk (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.TriangleCert.pa (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.TriangleCert.pb (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.TriangleCert.pc (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.TriangleCert.qa (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.TriangleCert.qb (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.TriangleCert.qc (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.TriangleCert.toCurvePoint (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.TriangleCert.toSides (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.cert20002710 (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.cert20300694 (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.cert20450390 (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.cert20723701 (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.cert21209893 (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.cert22330205 (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.cert24424646 (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.cert5 (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.cert6 (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.checkTriangleCert (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.checkTriangleCertList (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.conductor (CongruentNumbers.AnalyticBridge)",
+      "CongruentNumbers.curvePointToTriangle (CongruentNumbers.Defs)",
+      "CongruentNumbers.e1Eps (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.e1HalfStep (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.e1HalfStep._proof_1 (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.e1SevenPartBudget (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.e1SevenPartBudget._proof_1 (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.e1SevenPartBudget._proof_2 (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.e1SevenPartBudget._proof_3 (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.e1SevenPartBudget._proof_4 (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.e1SevenPartBudget._proof_5 (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.highamGamma (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.horner4Rounded (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.horner4Rounded._proof_1 (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.horner4Rounded._proof_2 (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.left3Certs (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.modPow (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.modPowAux (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.modPowAux._f (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.modPowAux.match_1 (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.modPowFuel (CongruentNumbers.CertChecker)",
+      "CongruentNumbers.poly4 (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.rootNumberSign (CongruentNumbers.AnalyticBridge)",
+      "CongruentNumbers.roundBound (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.roundRho (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.smallCerts (CongruentNumbers.SmallSet)",
+      "CongruentNumbers.smallChunk00 (CongruentNumbers.Small.Chunk00)",
+      "CongruentNumbers.smallChunk01 (CongruentNumbers.Small.Chunk01)",
+      "CongruentNumbers.smallChunk02 (CongruentNumbers.Small.Chunk02)",
+      "CongruentNumbers.smallChunk03 (CongruentNumbers.Small.Chunk03)",
+      "CongruentNumbers.smallChunk04 (CongruentNumbers.Small.Chunk04)",
+      "CongruentNumbers.smallChunk05 (CongruentNumbers.Small.Chunk05)",
+      "CongruentNumbers.smallChunk06 (CongruentNumbers.Small.Chunk06)",
+      "CongruentNumbers.smallChunk07 (CongruentNumbers.Small.Chunk07)",
+      "CongruentNumbers.smallChunk08 (CongruentNumbers.Small.Chunk08)",
+      "CongruentNumbers.smallChunk09 (CongruentNumbers.Small.Chunk09)",
+      "CongruentNumbers.smallChunk10 (CongruentNumbers.Small.Chunk10)",
+      "CongruentNumbers.smallChunk11 (CongruentNumbers.Small.Chunk11)",
+      "CongruentNumbers.smallChunk12 (CongruentNumbers.Small.Chunk12)",
+      "CongruentNumbers.smallChunk13 (CongruentNumbers.Small.Chunk13)",
+      "CongruentNumbers.smallChunk14 (CongruentNumbers.Small.Chunk14)",
+      "CongruentNumbers.smallChunkOK (CongruentNumbers.SmallChecker)",
+      "CongruentNumbers.smallEntryOK (CongruentNumbers.SmallChecker)",
+      "CongruentNumbers.smallList (CongruentNumbers.SmallSet)",
+      "CongruentNumbers.sqfCheck (CongruentNumbers.SmallChecker)",
+      "CongruentNumbers.sqfOddAux (CongruentNumbers.SmallChecker)",
+      "CongruentNumbers.sqfOddAux._f (CongruentNumbers.SmallChecker)",
+      "CongruentNumbers.sqfOddAux.match_1 (CongruentNumbers.SmallChecker)",
+      "CongruentNumbers.strictlyIncreasing (CongruentNumbers.SmallChecker)",
+      "CongruentNumbers.strictlyIncreasing._f (CongruentNumbers.SmallChecker)",
+      "CongruentNumbers.strictlyIncreasing._sparseCasesOn_1 (CongruentNumbers.SmallChecker)",
+      "CongruentNumbers.strictlyIncreasing.match_1 (CongruentNumbers.SmallChecker)",
+      "CongruentNumbers.t9aCheck (CongruentNumbers.SmallChecker)",
+      "CongruentNumbers.triangleToCurvePoint (CongruentNumbers.Defs)",
+      "CongruentNumbers.triangleToDoublingPoint (CongruentNumbers.Defs)",
+      "CongruentNumbers.unitRoundoff (CongruentNumbers.RoundingBounds)",
+      "CongruentNumbers.unitRoundoff._proof_1 (CongruentNumbers.RoundingBounds)"
+    ],
+    "custom_definition_count": 89,
+    "spec_comparator_checked": 64,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "CongruentNumbers.small_set_certified": "∀ n ∈ CongruentNumbers.smallList, CongruentNumbers.InT9aClass n ∧ CongruentNumbers.IsCongruent n ∧ CongruentNumbers.HasNonTwoTorsionPoint n",
+      "CongruentNumbers.smallList_length": "CongruentNumbers.smallList.length = 1406",
+      "CongruentNumbers.smallList_sorted": "List.Pairwise (fun (x1 x2 : ℕ) => x1 < x2) CongruentNumbers.smallList",
+      "CongruentNumbers.smallList_nodup": "CongruentNumbers.smallList.Nodup",
+      "CongruentNumbers.congruent_iff_elliptic_point": "∀ {n : ℕ}, 1 ≤ n → (CongruentNumbers.IsCongruent n ↔ CongruentNumbers.HasNonTwoTorsionPoint n)",
+      "CongruentNumbers.congruent_iff_three_squares_ap": "∀ {n : ℕ}, 1 ≤ n → (CongruentNumbers.IsCongruent n ↔ CongruentNumbers.IsThreeSquaresAP n)",
+      "CongruentNumbers.two_torsion_classification": "∀ {n : ℕ}, 1 ≤ n → ∀ (x y : ℚ), CongruentNumbers.OnCurve n x y → (y = 0 ↔ x = 0 ∨ x = ↑n ∨ x = -↑n)",
+      "CongruentNumbers.isCongruent_mul_sq_iff": "∀ (n : ℕ) {k : ℕ}, 1 ≤ k → (CongruentNumbers.IsCongruent (n * k ^ 2) ↔ CongruentNumbers.IsCongruent n)",
+      "CongruentNumbers.not_isCongruent_one": "¬CongruentNumbers.IsCongruent 1",
+      "CongruentNumbers.not_isCongruent_two": "¬CongruentNumbers.IsCongruent 2",
+      "CongruentNumbers.rootNumberSign_eq_neg_one_of_inT9aClass": "∀ {n : ℕ}, CongruentNumbers.InT9aClass n → CongruentNumbers.rootNumberSign n = -1",
+      "CongruentNumbers.lprime_flag_threshold_sound": "∀ {L'_true L'_approx B : ℝ}, 0 ≤ B → |L'_true - L'_approx| ≤ B → 4 * B < |L'_approx| → L'_true ≠ 0 ∧ 3 * B < |L'_true|",
+      "CongruentNumbers.t9a_finset_congruent_of_partition": "∀ {L L' : ℕ → ℝ} {S S_nonzero S_small : Finset ℕ}, (∀ n ∈ S, 1 ≤ n) → S ⊆ S_nonzero ∪ S_small → CongruentNumbers.GZKHypothesis L L' → (∀ n ∈ S_nonzero, CongruentNumbers.AnalyticSlopeCert L L' n) → (∀ n ∈ S_small, ∃ (cert : CongruentNumbers.TriangleCert), CongruentNumbers.checkTriangleCert n cert = true) → ∀ n ∈ S, CongruentNumbers.IsCongruent n ∧ CongruentNumbers.HasNonTwoTorsionPoint n",
+      "CongruentNumbers.t9a_congruent_of_inT9aClass_slope": "∀ {L L' : ℕ → ℝ} {n : ℕ}, CongruentNumbers.InT9aClass n → CongruentNumbers.RootNumberVanishing L → CongruentNumbers.GZKHypothesis L L' → ∀ {L'_approx B : ℝ}, 0 ≤ B → |L' n - L'_approx| ≤ B → 4 * B < |L'_approx| → CongruentNumbers.IsCongruent n ∧ CongruentNumbers.HasNonTwoTorsionPoint n",
+      "CongruentNumbers.checkTriangleCert_sound": "∀ {n : ℕ} {cert : CongruentNumbers.TriangleCert}, CongruentNumbers.checkTriangleCert n cert = true → CongruentNumbers.IsCongruent n",
+      "CongruentNumbers.checkTriangleCert_elliptic": "∀ {n : ℕ} {cert : CongruentNumbers.TriangleCert}, CongruentNumbers.checkTriangleCert n cert = true → CongruentNumbers.HasNonTwoTorsionPoint n",
+      "CongruentNumbers.t9a_record_witnesses_certified": "∀ n ∈ [20002710, 20450390, 20863254, 20300694, 20723701, 21209893, 22330205, 24424646], CongruentNumbers.InT9aClass n ∧ CongruentNumbers.IsCongruent n ∧ CongruentNumbers.HasNonTwoTorsionPoint n",
+      "CongruentNumbers.higham_prod_error_bound": "∀ {j : ℕ} {u : ℝ} {δ : ℕ → ℝ}, 0 ≤ u → ↑j * u < 1 → (∀ i ∈ Finset.range j, |δ i| ≤ u) → |∏ i ∈ Finset.range j, (1 + δ i) - 1| ≤ CongruentNumbers.highamGamma u j",
+      "CongruentNumbers.higham_seq_sum_error_bound": "∀ {n : ℕ} {u : ℝ} {x s : ℕ → ℝ}, 0 ≤ u → ↑n * u < 1 → s 1 = x 0 → (∀ (i : ℕ), 1 ≤ i → i ≤ n → |s (i + 1) - (s i + x i)| ≤ u * |s i + x i|) → |s (n + 1) - ∑ i ∈ Finset.range (n + 1), x i| ≤ CongruentNumbers.highamGamma u n * ∑ i ∈ Finset.range (n + 1), |x i|",
+      "CongruentNumbers.horner4_rounding_bound": "∀ {u d : ℝ} {t : Fin 5 → ℝ} {δ : Fin 8 → ℝ}, 0 ≤ u → 8 * u < 1 → (∀ (i : Fin 8), |δ i| ≤ u) → |CongruentNumbers.horner4Rounded t d δ - CongruentNumbers.poly4 t d| ≤ CongruentNumbers.highamGamma u 8 * ∑ j : Fin 5, |t j| * |d| ^ ↑j",
+      "CongruentNumbers.lem_eone_propagation_under_48": "∀ {x_ex x_hat x_g dx_hat : ℝ} {δx : ℕ → ℝ} {t c_tay : Fin 5 → ℝ} {δh : Fin 8 → ℝ} {b_table S_horner b_tail Ein_eval Ein_xhat E1_xhat E1_xex gamma_ex gamma_hat log_c_hat log_k log_xhat fl_log_c fl_log_k g0 L_hat : ℝ}, 0 < x_ex → x_hat = x_ex * ∏ i ∈ Finset.range 5, (1 + δx i) → (∀ i ∈ Finset.range 5, |δx i| ≤ CongruentNumbers.unitRoundoff) → |dx_hat| ≤ CongruentNumbers.e1HalfStep → |dx_hat - (x_hat - x_g)| ≤ 1 / 2 ^ 61 → (∀ (i : Fin 8), |δh i| ≤ CongruentNumbers.unitRoundoff) → ∑ j : Fin 5, |t j - c_tay j| * CongruentNumbers.e1HalfStep ^ ↑j ≤ b_table → ∑ j : Fin 5, |t j| * CongruentNumbers.e1HalfStep ^ ↑j ≤ S_horner → 0 ≤ b_tail → E1_xhat = Ein_xhat - (gamma_ex + log_xhat) → |CongruentNumbers.poly4 c_tay dx_hat - Ein_eval| ≤ |dx_hat| ^ 5 / (5 * 120) → |Ein_eval - Ein_xhat| ≤ |dx_hat - (x_hat - x_g)| → |E1_xhat - E1_xex| ≤ |x_hat - x_ex| / min x_ex x_hat → |log_xhat - (log_c_hat + log_k)| ≤ CongruentNumbers.unitRoundoff → |fl_log_c - log_c_hat| ≤ 1 / 2 ^ 48 → |gamma_hat - gamma_ex| ≤ 58 / 100 * CongruentNumbers.unitRoundoff → |g0 - (gamma_hat + fl_log_c)| ≤ 1 / 2 ^ 49 → |fl_log_k - log_k| ≤ 1 / 2 ^ 48 → |L_hat - (g0 + fl_log_k)| ≤ 1 / 2 ^ 49 → |CongruentNumbers.horner4Rounded t dx_hat δh - L_hat - E1_xex| ≤ CongruentNumbers.e1SevenPartBudget b_table S_horner b_tail",
+      "CongruentNumbers.lem_eone_tail_arg_bound": "∀ {x_ex x_hat : ℝ} {δx : ℕ → ℝ}, 0 < x_ex → x_hat = x_ex * ∏ i ∈ Finset.range 5, (1 + δx i) → (∀ i ∈ Finset.range 5, |δx i| ≤ CongruentNumbers.unitRoundoff) → 48 ≤ x_hat → 48 * (1 - 6 * CongruentNumbers.unitRoundoff) ≤ x_ex ∧ 4799 / 100 < x_ex",
+      "CongruentNumbers.lem_eone_budget_le_eps": "∀ {b_table S_horner b_tail : ℝ}, b_table ≤ 1076 / 10 ^ 18 → S_horner ≤ 44485 / 10000 → b_tail ≤ 3 / 10 ^ 23 → CongruentNumbers.e1SevenPartBudget b_table S_horner b_tail ≤ 1794 / 10 ^ 17 ∧ CongruentNumbers.e1SevenPartBudget b_table S_horner b_tail ≤ CongruentNumbers.e1Eps",
+      "CongruentNumbers.two_level_block_sum_error_bound": "∀ {B : Finset ℕ} {E_blk M_blk S_blk : ℕ → ℝ} {S γ_in γ_out : ℝ}, 0 ≤ γ_out → (∀ b ∈ B, |E_blk b| ≤ M_blk b) → (∀ b ∈ B, |S_blk b - E_blk b| ≤ γ_in * M_blk b) → |S - ∑ b ∈ B, S_blk b| ≤ γ_out * ∑ b ∈ B, |S_blk b| → |S - ∑ b ∈ B, E_blk b| ≤ (γ_out * (1 + γ_in) + γ_in) * ∑ b ∈ B, M_blk b",
+      "CongruentNumbers.lem_round_propagation": "∀ {I : Finset ℕ} {β : ℕ} {u ε W_star A_star S d l1 : ℝ} {χ w E v θ t : ℕ → ℝ}, 0 ≤ u → 1023 * u < 1 → ↑(β + 1) * u < 1 → 0 ≤ ε → (∀ k ∈ I, |χ k| ≤ 1) → (∀ k ∈ I, 0 ≤ E k) → ∑ k ∈ I, |w k| ≤ W_star → ∑ k ∈ I, |w k| * E k ≤ A_star → (∀ k ∈ I, |v k - E k| ≤ ε) → (∀ k ∈ I, |θ k| ≤ CongruentNumbers.highamGamma u 3) → (∀ k ∈ I, t k = χ k * w k * v k * (1 + θ k)) → |S - ∑ k ∈ I, t k| ≤ CongruentNumbers.roundRho u β * ∑ k ∈ I, |t k| → |d - 2 * S| ≤ u * |d| → |l1 - d| ≤ 1 / 10 ^ 16 * |l1| → |l1 - 2 * ∑ k ∈ I, χ k * w k * E k| ≤ CongruentNumbers.roundBound u ε W_star A_star l1 β",
+      "CongruentNumbers.lem_round_of_e1_bound": "∀ {I : Finset ℕ} {β : ℕ} {u ε W_star E_max S d l1 : ℝ} {χ w E v t : ℕ → ℝ} {δ : ℕ → ℕ → ℝ}, 0 ≤ u → 1023 * u < 1 → ↑(β + 1) * u < 1 → 0 ≤ ε → 0 ≤ E_max → (∀ k ∈ I, |χ k| ≤ 1) → (∀ k ∈ I, 0 ≤ E k ∧ E k ≤ E_max) → ∑ k ∈ I, |w k| ≤ W_star → (∀ k ∈ I, |v k - E k| ≤ ε) → (∀ k ∈ I, ∀ i ∈ Finset.range 3, |δ k i| ≤ u) → (∀ k ∈ I, t k = χ k * w k * v k * ∏ i ∈ Finset.range 3, (1 + δ k i)) → |S - ∑ k ∈ I, t k| ≤ CongruentNumbers.roundRho u β * ∑ k ∈ I, |t k| → |d - 2 * S| ≤ u * |d| → |l1 - d| ≤ 1 / 10 ^ 16 * |l1| → |l1 - 2 * ∑ k ∈ I, χ k * w k * E k| ≤ CongruentNumbers.roundBound u ε W_star (E_max * W_star) l1 β"
+    },
+    "statement_sha256": {
+      "CongruentNumbers.small_set_certified": "cecbfad483df9d3895194e6489398f2797ba94db3f8a37e1eea26b9f4060a106",
+      "CongruentNumbers.smallList_length": "83c11d87e029c4be4190e437921429553346f0d9694cc10dfc09c5beaf0fe90e",
+      "CongruentNumbers.smallList_sorted": "dc46a3b7e837e70cfdc753ffe2c62ebf4a24e7e2357731f503403b03de6d70cb",
+      "CongruentNumbers.smallList_nodup": "cd40833f295732de8adef628c11995c3652d6935ebe53754d827870ec5f5b3c5",
+      "CongruentNumbers.congruent_iff_elliptic_point": "ff6c26a27e8810f2840eef1b4b7bf92516afa5fe8e11b392a264886e43128204",
+      "CongruentNumbers.congruent_iff_three_squares_ap": "6a99d7805f07656ce3ba12791c74beab2276e35a7d58b64ad3c9248934f7a282",
+      "CongruentNumbers.two_torsion_classification": "14aad0b33017e165cf96f41eb670ac9fd88fd1ef3bce4d953c94e666903ca51a",
+      "CongruentNumbers.isCongruent_mul_sq_iff": "73c60ae6be2bb9c0af76db7a2105ef7e25a84305fa987ba5c3c6e3de970cf751",
+      "CongruentNumbers.not_isCongruent_one": "e69d47f9544b718582a4fc6c0b6791f3be50d808e1f8fdb5488b186e2e689bfb",
+      "CongruentNumbers.not_isCongruent_two": "a7e2f72116248c450be9d03ccb4dc7ca806aab32645e0d24369ec0a5a33ffd8a",
+      "CongruentNumbers.rootNumberSign_eq_neg_one_of_inT9aClass": "4613ac7371b4c0a37a917b61d1d5c4d6b6186c1088103241cd7e892da7bfd2ad",
+      "CongruentNumbers.lprime_flag_threshold_sound": "d53e4d16ed3f9815ea123f557cfdb3e3653aede31a362266cf00af5d55100b18",
+      "CongruentNumbers.t9a_finset_congruent_of_partition": "ccbb62bea6abca53e6c6719a0f03790a020c16d5f5533936a9b0968ed91bc656",
+      "CongruentNumbers.t9a_congruent_of_inT9aClass_slope": "bd4bb9761659611e7e66a8501dae8f14d6b3da049c8940e0811cc9c9cadc145b",
+      "CongruentNumbers.checkTriangleCert_sound": "9ffb9c503c1247b86a42b7d85f24394b5ff53bd6be63ef6e9a7b8cdb51e06b80",
+      "CongruentNumbers.checkTriangleCert_elliptic": "b9deb359100ad397609a58d0944e467ae0cb190f9cb125e591e17af578809c1d",
+      "CongruentNumbers.t9a_record_witnesses_certified": "c142875b57c4d687222ee8b7e7b124907496c5970e3195b51f4a26e43d3fc45e",
+      "CongruentNumbers.higham_prod_error_bound": "d8e28dfb539a76203a83a2df167efce199148f6ed9ac1ae2281644c387fe0c92",
+      "CongruentNumbers.higham_seq_sum_error_bound": "3f45986eac2e49c21bac7287c3209e3692d717d2cd481fec317d6a22c62d4d5b",
+      "CongruentNumbers.horner4_rounding_bound": "1df40222c28bfd8c258eb9091f8f1ce7a4682da4b9bc2c25d6ceea67be38f436",
+      "CongruentNumbers.lem_eone_propagation_under_48": "a63119c4c3bf678b79e671521574e800f032c0118b183403a1941fcc4fad71f4",
+      "CongruentNumbers.lem_eone_tail_arg_bound": "bccebaf9219ce733c4cd82bf7025d5b5632470e6911b513ec0132e48f76a6f59",
+      "CongruentNumbers.lem_eone_budget_le_eps": "8729dff0653e372ec85fbe3942a811635e3aa2e18127c5dbbd6bb3e0bf27ed5d",
+      "CongruentNumbers.two_level_block_sum_error_bound": "191d5e32c30a21667b6f34f711a00f7ec2f4c0e1cda66bdbb81c59d4ae354847",
+      "CongruentNumbers.lem_round_propagation": "a1edbf7c06a8db34dc749f068898ee166fe99c964b16afa46fbe464ab849fa34",
+      "CongruentNumbers.lem_round_of_e1_bound": "0f091c204b621650c3aa2251a4044d259dc243917bbfc7f41df897cd78702adb"
+    },
+    "binders": {
+      "CongruentNumbers.small_set_certified": 2,
+      "CongruentNumbers.smallList_length": 0,
+      "CongruentNumbers.smallList_sorted": 0,
+      "CongruentNumbers.smallList_nodup": 0,
+      "CongruentNumbers.congruent_iff_elliptic_point": 2,
+      "CongruentNumbers.congruent_iff_three_squares_ap": 2,
+      "CongruentNumbers.two_torsion_classification": 5,
+      "CongruentNumbers.isCongruent_mul_sq_iff": 3,
+      "CongruentNumbers.not_isCongruent_one": 0,
+      "CongruentNumbers.not_isCongruent_two": 0,
+      "CongruentNumbers.rootNumberSign_eq_neg_one_of_inT9aClass": 2,
+      "CongruentNumbers.lprime_flag_threshold_sound": 6,
+      "CongruentNumbers.t9a_finset_congruent_of_partition": 12,
+      "CongruentNumbers.t9a_congruent_of_inT9aClass_slope": 11,
+      "CongruentNumbers.checkTriangleCert_sound": 3,
+      "CongruentNumbers.checkTriangleCert_elliptic": 3,
+      "CongruentNumbers.t9a_record_witnesses_certified": 2,
+      "CongruentNumbers.higham_prod_error_bound": 6,
+      "CongruentNumbers.higham_seq_sum_error_bound": 8,
+      "CongruentNumbers.horner4_rounding_bound": 7,
+      "CongruentNumbers.lem_eone_propagation_under_48": 43,
+      "CongruentNumbers.lem_eone_tail_arg_bound": 7,
+      "CongruentNumbers.lem_eone_budget_le_eps": 6,
+      "CongruentNumbers.two_level_block_sum_error_bound": 11,
+      "CongruentNumbers.lem_round_propagation": 29,
+      "CongruentNumbers.lem_round_of_e1_bound": 29
+    },
+    "nonvacuity": {
+      "CongruentNumbers.small_set_certified": "∃ (n : ℕ) (_ : n ∈ CongruentNumbers.smallList), True",
+      "CongruentNumbers.smallList_length": "True",
+      "CongruentNumbers.smallList_sorted": "True",
+      "CongruentNumbers.smallList_nodup": "True",
+      "CongruentNumbers.congruent_iff_elliptic_point": "∃ (n : ℕ) (_ : 1 ≤ n), True",
+      "CongruentNumbers.congruent_iff_three_squares_ap": "∃ (n : ℕ) (_ : 1 ≤ n), True",
+      "CongruentNumbers.two_torsion_classification": "∃ (n : ℕ) (_ : 1 ≤ n) (x : ℚ) (y : ℚ) (_ : CongruentNumbers.OnCurve n x y), True",
+      "CongruentNumbers.isCongruent_mul_sq_iff": "∃ (n : ℕ) (k : ℕ) (_ : 1 ≤ k), True",
+      "CongruentNumbers.not_isCongruent_one": "True",
+      "CongruentNumbers.not_isCongruent_two": "True",
+      "CongruentNumbers.rootNumberSign_eq_neg_one_of_inT9aClass": "∃ (n : ℕ) (_ : CongruentNumbers.InT9aClass n), True",
+      "CongruentNumbers.lprime_flag_threshold_sound": "∃ (L'_true : ℝ) (L'_approx : ℝ) (B : ℝ) (_ : 0 ≤ B) (_ : |L'_true - L'_approx| ≤ B) (_ : 4 * B < |L'_approx|), True",
+      "CongruentNumbers.t9a_finset_congruent_of_partition": "∃ (L : ℕ → ℝ) (L' : ℕ → ℝ) (S : Finset ℕ) (S_nonzero : Finset ℕ) (S_small : Finset ℕ) (_ : ∀ n ∈ S, 1 ≤ n) (_ : S ⊆ S_nonzero ∪ S_small) (_ : CongruentNumbers.GZKHypothesis L L') (_ : ∀ n ∈ S_nonzero, CongruentNumbers.AnalyticSlopeCert L L' n) (_ : ∀ n ∈ S_small, ∃ (cert : CongruentNumbers.TriangleCert), CongruentNumbers.checkTriangleCert n cert = true) (n : ℕ) (_ : n ∈ S), True",
+      "CongruentNumbers.t9a_congruent_of_inT9aClass_slope": "∃ (L : ℕ → ℝ) (L' : ℕ → ℝ) (n : ℕ) (_ : CongruentNumbers.InT9aClass n) (_ : CongruentNumbers.RootNumberVanishing L) (_ : CongruentNumbers.GZKHypothesis L L') (L'_approx : ℝ) (B : ℝ) (_ : 0 ≤ B) (_ : |L' n - L'_approx| ≤ B) (_ : 4 * B < |L'_approx|), True",
+      "CongruentNumbers.checkTriangleCert_sound": "∃ (n : ℕ) (cert : CongruentNumbers.TriangleCert) (_ : CongruentNumbers.checkTriangleCert n cert = true), True",
+      "CongruentNumbers.checkTriangleCert_elliptic": "∃ (n : ℕ) (cert : CongruentNumbers.TriangleCert) (_ : CongruentNumbers.checkTriangleCert n cert = true), True",
+      "CongruentNumbers.t9a_record_witnesses_certified": "∃ (n : ℕ) (_ : n ∈ [20002710, 20450390, 20863254, 20300694, 20723701, 21209893, 22330205, 24424646]), True",
+      "CongruentNumbers.higham_prod_error_bound": "∃ (j : ℕ) (u : ℝ) (δ : ℕ → ℝ) (_ : 0 ≤ u) (_ : ↑j * u < 1) (_ : ∀ i ∈ Finset.range j, |δ i| ≤ u), True",
+      "CongruentNumbers.higham_seq_sum_error_bound": "∃ (n : ℕ) (u : ℝ) (x : ℕ → ℝ) (s : ℕ → ℝ) (_ : 0 ≤ u) (_ : ↑n * u < 1) (_ : s 1 = x 0) (_ : ∀ (i : ℕ), 1 ≤ i → i ≤ n → |s (i + 1) - (s i + x i)| ≤ u * |s i + x i|), True",
+      "CongruentNumbers.horner4_rounding_bound": "∃ (u : ℝ) (d : ℝ) (t : Fin 5 → ℝ) (δ : Fin 8 → ℝ) (_ : 0 ≤ u) (_ : 8 * u < 1) (_ : ∀ (i : Fin 8), |δ i| ≤ u), True",
+      "CongruentNumbers.lem_eone_propagation_under_48": "∃ (x_ex : ℝ) (x_hat : ℝ) (x_g : ℝ) (dx_hat : ℝ) (δx : ℕ → ℝ) (t : Fin 5 → ℝ) (c_tay : Fin 5 → ℝ) (δh : Fin 8 → ℝ) (b_table : ℝ) (S_horner : ℝ) (b_tail : ℝ) (Ein_eval : ℝ) (Ein_xhat : ℝ) (E1_xhat : ℝ) (E1_xex : ℝ) (gamma_ex : ℝ) (gamma_hat : ℝ) (log_c_hat : ℝ) (log_k : ℝ) (log_xhat : ℝ) (fl_log_c : ℝ) (fl_log_k : ℝ) (g0 : ℝ) (L_hat : ℝ) (_ : 0 < x_ex) (_ : x_hat = x_ex * ∏ i ∈ Finset.range 5, (1 + δx i)) (_ : ∀ i ∈ Finset.range 5, |δx i| ≤ CongruentNumbers.unitRoundoff) (_ : |dx_hat| ≤ CongruentNumbers.e1HalfStep) (_ : |dx_hat - (x_hat - x_g)| ≤ 1 / 2 ^ 61) (_ : ∀ (i : Fin 8), |δh i| ≤ CongruentNumbers.unitRoundoff) (_ : ∑ j : Fin 5, |t j - c_tay j| * CongruentNumbers.e1HalfStep ^ ↑j ≤ b_table) (_ : ∑ j : Fin 5, |t j| * CongruentNumbers.e1HalfStep ^ ↑j ≤ S_horner) (_ : 0 ≤ b_tail) (_ : E1_xhat = Ein_xhat - (gamma_ex + log_xhat)) (_ : |CongruentNumbers.poly4 c_tay dx_hat - Ein_eval| ≤ |dx_hat| ^ 5 / (5 * 120)) (_ : |Ein_eval - Ein_xhat| ≤ |dx_hat - (x_hat - x_g)|) (_ : |E1_xhat - E1_xex| ≤ |x_hat - x_ex| / min x_ex x_hat) (_ : |log_xhat - (log_c_hat + log_k)| ≤ CongruentNumbers.unitRoundoff) (_ : |fl_log_c - log_c_hat| ≤ 1 / 2 ^ 48) (_ : |gamma_hat - gamma_ex| ≤ 58 / 100 * CongruentNumbers.unitRoundoff) (_ : |g0 - (gamma_hat + fl_log_c)| ≤ 1 / 2 ^ 49) (_ : |fl_log_k - log_k| ≤ 1 / 2 ^ 48) (_ : |L_hat - (g0 + fl_log_k)| ≤ 1 / 2 ^ 49), True",
+      "CongruentNumbers.lem_eone_tail_arg_bound": "∃ (x_ex : ℝ) (x_hat : ℝ) (δx : ℕ → ℝ) (_ : 0 < x_ex) (_ : x_hat = x_ex * ∏ i ∈ Finset.range 5, (1 + δx i)) (_ : ∀ i ∈ Finset.range 5, |δx i| ≤ CongruentNumbers.unitRoundoff) (_ : 48 ≤ x_hat), True",
+      "CongruentNumbers.lem_eone_budget_le_eps": "∃ (b_table : ℝ) (S_horner : ℝ) (b_tail : ℝ) (_ : b_table ≤ 1076 / 10 ^ 18) (_ : S_horner ≤ 44485 / 10000) (_ : b_tail ≤ 3 / 10 ^ 23), True",
+      "CongruentNumbers.two_level_block_sum_error_bound": "∃ (B : Finset ℕ) (E_blk : ℕ → ℝ) (M_blk : ℕ → ℝ) (S_blk : ℕ → ℝ) (S : ℝ) (γ_in : ℝ) (γ_out : ℝ) (_ : 0 ≤ γ_out) (_ : ∀ b ∈ B, |E_blk b| ≤ M_blk b) (_ : ∀ b ∈ B, |S_blk b - E_blk b| ≤ γ_in * M_blk b) (_ : |S - ∑ b ∈ B, S_blk b| ≤ γ_out * ∑ b ∈ B, |S_blk b|), True",
+      "CongruentNumbers.lem_round_propagation": "∃ (I : Finset ℕ) (β : ℕ) (u : ℝ) (ε : ℝ) (W_star : ℝ) (A_star : ℝ) (S : ℝ) (d : ℝ) (l1 : ℝ) (χ : ℕ → ℝ) (w : ℕ → ℝ) (E : ℕ → ℝ) (v : ℕ → ℝ) (θ : ℕ → ℝ) (t : ℕ → ℝ) (_ : 0 ≤ u) (_ : 1023 * u < 1) (_ : ↑(β + 1) * u < 1) (_ : 0 ≤ ε) (_ : ∀ k ∈ I, |χ k| ≤ 1) (_ : ∀ k ∈ I, 0 ≤ E k) (_ : ∑ k ∈ I, |w k| ≤ W_star) (_ : ∑ k ∈ I, |w k| * E k ≤ A_star) (_ : ∀ k ∈ I, |v k - E k| ≤ ε) (_ : ∀ k ∈ I, |θ k| ≤ CongruentNumbers.highamGamma u 3) (_ : ∀ k ∈ I, t k = χ k * w k * v k * (1 + θ k)) (_ : |S - ∑ k ∈ I, t k| ≤ CongruentNumbers.roundRho u β * ∑ k ∈ I, |t k|) (_ : |d - 2 * S| ≤ u * |d|) (_ : |l1 - d| ≤ 1 / 10 ^ 16 * |l1|), True",
+      "CongruentNumbers.lem_round_of_e1_bound": "∃ (I : Finset ℕ) (β : ℕ) (u : ℝ) (ε : ℝ) (W_star : ℝ) (E_max : ℝ) (S : ℝ) (d : ℝ) (l1 : ℝ) (χ : ℕ → ℝ) (w : ℕ → ℝ) (E : ℕ → ℝ) (v : ℕ → ℝ) (t : ℕ → ℝ) (δ : ℕ → ℕ → ℝ) (_ : 0 ≤ u) (_ : 1023 * u < 1) (_ : ↑(β + 1) * u < 1) (_ : 0 ≤ ε) (_ : 0 ≤ E_max) (_ : ∀ k ∈ I, |χ k| ≤ 1) (_ : ∀ k ∈ I, 0 ≤ E k ∧ E k ≤ E_max) (_ : ∑ k ∈ I, |w k| ≤ W_star) (_ : ∀ k ∈ I, |v k - E k| ≤ ε) (_ : ∀ k ∈ I, ∀ i ∈ Finset.range 3, |δ k i| ≤ u) (_ : ∀ k ∈ I, t k = χ k * w k * v k * ∏ i ∈ Finset.range 3, (1 + δ k i)) (_ : |S - ∑ k ∈ I, t k| ≤ CongruentNumbers.roundRho u β * ∑ k ∈ I, |t k|) (_ : |d - 2 * S| ≤ u * |d|) (_ : |l1 - d| ≤ 1 / 10 ^ 16 * |l1|), True"
+    },
+    "witnesses": {
+      "CongruentNumbers.checkTriangleCert_elliptic": [
+        "CongruentNumbers.Sanity.checkTriangleCert_elliptic_nonvacuous",
+        "CongruentNumbers.Sanity.checkTriangleCert_sound_nonvacuous"
+      ],
+      "CongruentNumbers.checkTriangleCert_sound": [
+        "CongruentNumbers.Sanity.checkTriangleCert_elliptic_nonvacuous",
+        "CongruentNumbers.Sanity.checkTriangleCert_sound_nonvacuous"
+      ],
+      "CongruentNumbers.congruent_iff_elliptic_point": [
+        "CongruentNumbers.Sanity.congruent_iff_elliptic_point_nonvacuous",
+        "CongruentNumbers.Sanity.congruent_iff_three_squares_ap_nonvacuous"
+      ],
+      "CongruentNumbers.congruent_iff_three_squares_ap": [
+        "CongruentNumbers.Sanity.congruent_iff_elliptic_point_nonvacuous",
+        "CongruentNumbers.Sanity.congruent_iff_three_squares_ap_nonvacuous"
+      ],
+      "CongruentNumbers.higham_prod_error_bound": [
+        "CongruentNumbers.Sanity.higham_prod_error_bound_nonvacuous"
+      ],
+      "CongruentNumbers.higham_seq_sum_error_bound": [
+        "CongruentNumbers.Sanity.higham_seq_sum_error_bound_nonvacuous"
+      ],
+      "CongruentNumbers.horner4_rounding_bound": [
+        "CongruentNumbers.Sanity.horner4_rounding_bound_nonvacuous"
+      ],
+      "CongruentNumbers.isCongruent_mul_sq_iff": [
+        "CongruentNumbers.Sanity.isCongruent_mul_sq_iff_nonvacuous"
+      ],
+      "CongruentNumbers.lem_eone_budget_le_eps": [
+        "CongruentNumbers.Sanity.lem_eone_budget_le_eps_nonvacuous"
+      ],
+      "CongruentNumbers.lem_eone_propagation_under_48": [
+        "CongruentNumbers.Sanity.lem_eone_propagation_under_48_nonvacuous"
+      ],
+      "CongruentNumbers.lem_eone_tail_arg_bound": [
+        "CongruentNumbers.Sanity.lem_eone_tail_arg_bound_nonvacuous"
+      ],
+      "CongruentNumbers.lem_round_of_e1_bound": [
+        "CongruentNumbers.Sanity.lem_round_of_e1_bound_nonvacuous"
+      ],
+      "CongruentNumbers.lem_round_propagation": [
+        "CongruentNumbers.Sanity.lem_round_propagation_nonvacuous"
+      ],
+      "CongruentNumbers.lprime_flag_threshold_sound": [
+        "CongruentNumbers.Sanity.lprime_flag_threshold_sound_nonvacuous"
+      ],
+      "CongruentNumbers.not_isCongruent_one": [],
+      "CongruentNumbers.not_isCongruent_two": [],
+      "CongruentNumbers.rootNumberSign_eq_neg_one_of_inT9aClass": [
+        "CongruentNumbers.Sanity.rootNumberSign_eq_neg_one_of_inT9aClass_nonvacuous"
+      ],
+      "CongruentNumbers.smallList_length": [],
+      "CongruentNumbers.smallList_nodup": [],
+      "CongruentNumbers.smallList_sorted": [],
+      "CongruentNumbers.small_set_certified": [
+        "CongruentNumbers.Sanity.small_set_certified_nonvacuous"
+      ],
+      "CongruentNumbers.t9a_congruent_of_inT9aClass_slope": [
+        "CongruentNumbers.Sanity.t9a_congruent_of_inT9aClass_slope_nonvacuous"
+      ],
+      "CongruentNumbers.t9a_finset_congruent_of_partition": [
+        "CongruentNumbers.Sanity.t9a_finset_congruent_of_partition_nonvacuous"
+      ],
+      "CongruentNumbers.t9a_record_witnesses_certified": [
+        "CongruentNumbers.Sanity.t9a_record_witnesses_certified_nonvacuous"
+      ],
+      "CongruentNumbers.two_level_block_sum_error_bound": [
+        "CongruentNumbers.Sanity.two_level_block_sum_error_bound_nonvacuous"
+      ],
+      "CongruentNumbers.two_torsion_classification": [
+        "CongruentNumbers.Sanity.two_torsion_classification_nonvacuous"
+      ]
+    },
+    "surface": [
+      "CongruentNumbers.HasNonTwoTorsionPoint",
+      "CongruentNumbers.OnCurve",
+      "CongruentNumbers.IsCongruent",
+      "CongruentNumbers.InT9aClass",
+      "CongruentNumbers.smallList",
+      "CongruentNumbers.IsThreeSquaresAP",
+      "CongruentNumbers.rootNumberSign",
+      "CongruentNumbers.checkTriangleCert",
+      "CongruentNumbers.TriangleCert",
+      "CongruentNumbers.TriangleCert.mk",
+      "CongruentNumbers.AnalyticSlopeCert",
+      "CongruentNumbers.GZKHypothesis",
+      "CongruentNumbers.RootNumberVanishing",
+      "CongruentNumbers.highamGamma",
+      "CongruentNumbers.poly4",
+      "CongruentNumbers.horner4Rounded",
+      "CongruentNumbers.e1SevenPartBudget",
+      "CongruentNumbers.unitRoundoff",
+      "CongruentNumbers.e1HalfStep",
+      "CongruentNumbers.e1Eps",
+      "CongruentNumbers.roundBound",
+      "CongruentNumbers.roundRho"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CongruentNumbers.InT9aClass",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.IsCongruent",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.e1Eps",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.e1HalfStep",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.e1SevenPartBudget",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.highamGamma",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.lem_eone_budget_le_eps",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.lem_eone_propagation_under_48",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.lem_eone_tail_arg_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.lem_round_of_e1_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.lem_round_propagation",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CongruentNumbers.rootNumberSign",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.roundBound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CongruentNumbers.unitRoundoff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.highamGamma",
+          "CongruentNumbers.unitRoundoff"
+        ],
+        "name": "CongruentNumbers.Sanity.highamGamma_one_ne_zero_neg",
+        "statement": "CongruentNumbers.highamGamma CongruentNumbers.unitRoundoff 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.InT9aClass"
+        ],
+        "name": "CongruentNumbers.Sanity.rootNumberSign_eq_neg_one_of_inT9aClass_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : CongruentNumbers.InT9aClass n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CongruentNumbers.Sanity.lem_eone_budget_le_eps_nonvacuous",
+        "statement": "∃ (b_table : ℝ) (S_horner : ℝ) (b_tail : ℝ) (_ : b_table ≤ 1076 / 10 ^ 18) (_ : S_horner ≤ 44485 / 10000) (_ : b_tail ≤ 3 / 10 ^ 23), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.rootNumberSign"
+        ],
+        "name": "CongruentNumbers.Sanity.rootNumberSign_5_pos",
+        "statement": "CongruentNumbers.rootNumberSign 5 = -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.OnCurve"
+        ],
+        "name": "CongruentNumbers.Sanity.not_onCurve_6_1_1_neg",
+        "statement": "¬CongruentNumbers.OnCurve 6 1 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.IsCongruent"
+        ],
+        "name": "CongruentNumbers.Sanity.not_isCongruent_zero_neg",
+        "statement": "¬CongruentNumbers.IsCongruent 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.unitRoundoff"
+        ],
+        "name": "CongruentNumbers.Sanity.lem_eone_tail_arg_bound_nonvacuous",
+        "statement": "∃ (x_ex : ℝ) (x_hat : ℝ) (δx : ℕ → ℝ) (_ : 0 < x_ex) (_ : x_hat = x_ex * ∏ i ∈ Finset.range 5, (1 + δx i)) (_ : ∀ i ∈ Finset.range 5, |δx i| ≤ CongruentNumbers.unitRoundoff) (_ : 48 ≤ x_hat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.GZKHypothesis",
+          "CongruentNumbers.AnalyticSlopeCert",
+          "CongruentNumbers.TriangleCert",
+          "CongruentNumbers.checkTriangleCert"
+        ],
+        "name": "CongruentNumbers.Sanity.t9a_finset_congruent_of_partition_nonvacuous",
+        "statement": "∃ (L : ℕ → ℝ) (L' : ℕ → ℝ) (S : Finset ℕ) (S_nonzero : Finset ℕ) (S_small : Finset ℕ) (_ : ∀ n ∈ S, 1 ≤ n) (_ : S ⊆ S_nonzero ∪ S_small) (_ : CongruentNumbers.GZKHypothesis L L') (_ : ∀ n ∈ S_nonzero, CongruentNumbers.AnalyticSlopeCert L L' n) (_ : ∀ n ∈ S_small, ∃ (cert : CongruentNumbers.TriangleCert), CongruentNumbers.checkTriangleCert n cert = true) (n : ℕ) (_ : n ∈ S), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.roundBound"
+        ],
+        "name": "CongruentNumbers.Sanity.roundBound_zero_pos",
+        "statement": "CongruentNumbers.roundBound 0 0 0 0 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CongruentNumbers.Sanity.higham_seq_sum_error_bound_nonvacuous",
+        "statement": "∃ (n : ℕ) (u : ℝ) (x : ℕ → ℝ) (s : ℕ → ℝ) (_ : 0 ≤ u) (_ : ↑n * u < 1) (_ : s 1 = x 0) (_ : ∀ (i : ℕ), 1 ≤ i → i ≤ n → |s (i + 1) - (s i + x i)| ≤ u * |s i + x i|), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.poly4"
+        ],
+        "name": "CongruentNumbers.Sanity.poly4_const_pos",
+        "statement": "CongruentNumbers.poly4 (fun (x : Fin 5) => 1) 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.TriangleCert",
+          "CongruentNumbers.checkTriangleCert"
+        ],
+        "name": "CongruentNumbers.Sanity.checkTriangleCert_sound_nonvacuous",
+        "statement": "∃ (n : ℕ) (cert : CongruentNumbers.TriangleCert) (_ : CongruentNumbers.checkTriangleCert n cert = true), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.InT9aClass"
+        ],
+        "name": "CongruentNumbers.Sanity.not_inT9aClass_20000004_neg",
+        "statement": "¬CongruentNumbers.InT9aClass 20000004"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.rootNumberSign"
+        ],
+        "name": "CongruentNumbers.Sanity.rootNumberSign_5_ne_one_neg",
+        "statement": "CongruentNumbers.rootNumberSign 5 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.poly4"
+        ],
+        "name": "CongruentNumbers.poly4.eq_1",
+        "statement": "∀ (t : Fin 5 → ℝ) (d : ℝ), CongruentNumbers.poly4 t d = ∑ j : Fin 5, t j * d ^ ↑j"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.GZKHypothesis"
+        ],
+        "name": "CongruentNumbers.Sanity.not_gzkHypothesis_constant_neg",
+        "statement": "¬CongruentNumbers.GZKHypothesis (fun (x : ℕ) => 0) fun (x : ℕ) => 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.horner4Rounded"
+        ],
+        "name": "CongruentNumbers.Sanity.horner4Rounded_exact_pos",
+        "statement": "(CongruentNumbers.horner4Rounded (fun (x : Fin 5) => 1) 0 fun (x : Fin 8) => 0) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.HasNonTwoTorsionPoint"
+        ],
+        "name": "CongruentNumbers.Sanity.hasNonTwoTorsionPoint_6_pos",
+        "statement": "CongruentNumbers.HasNonTwoTorsionPoint 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.e1SevenPartBudget",
+          "CongruentNumbers.e1Eps"
+        ],
+        "name": "CongruentNumbers.Sanity.e1SevenPartBudget_grid_pos",
+        "statement": "CongruentNumbers.e1SevenPartBudget (1076 / 10 ^ 18) (44485 / 10000) (3 / 10 ^ 23) ≤ CongruentNumbers.e1Eps"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CongruentNumbers.Sanity.two_level_block_sum_error_bound_nonvacuous",
+        "statement": "∃ (B : Finset ℕ) (E_blk : ℕ → ℝ) (M_blk : ℕ → ℝ) (S_blk : ℕ → ℝ) (S : ℝ) (γ_in : ℝ) (γ_out : ℝ) (_ : 0 ≤ γ_out) (_ : ∀ b ∈ B, |E_blk b| ≤ M_blk b) (_ : ∀ b ∈ B, |S_blk b - E_blk b| ≤ γ_in * M_blk b) (_ : |S - ∑ b ∈ B, S_blk b| ≤ γ_out * ∑ b ∈ B, |S_blk b|), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.e1SevenPartBudget",
+          "CongruentNumbers.e1Eps"
+        ],
+        "name": "CongruentNumbers.Sanity.e1SevenPartBudget_overflow_neg",
+        "statement": "¬CongruentNumbers.e1SevenPartBudget 1 0 0 ≤ CongruentNumbers.e1Eps"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.InT9aClass"
+        ],
+        "name": "CongruentNumbers.Sanity.not_inT9aClass_5_neg",
+        "statement": "¬CongruentNumbers.InT9aClass 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CongruentNumbers.Sanity.higham_prod_error_bound_nonvacuous",
+        "statement": "∃ (j : ℕ) (u : ℝ) (δ : ℕ → ℝ) (_ : 0 ≤ u) (_ : ↑j * u < 1) (_ : ∀ i ∈ Finset.range j, |δ i| ≤ u), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CongruentNumbers.Sanity.congruent_iff_elliptic_point_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CongruentNumbers.Sanity.horner4_rounding_bound_nonvacuous",
+        "statement": "∃ (u : ℝ) (_d : ℝ) (_t : Fin 5 → ℝ) (δ : Fin 8 → ℝ) (_ : 0 ≤ u) (_ : 8 * u < 1) (_ : ∀ (i : Fin 8), |δ i| ≤ u), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.roundBound"
+        ],
+        "name": "CongruentNumbers.Sanity.roundBound_l1_ne_zero_neg",
+        "statement": "CongruentNumbers.roundBound 0 0 0 0 1 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.e1HalfStep"
+        ],
+        "name": "CongruentNumbers.Sanity.e1HalfStep_ne_half_neg",
+        "statement": "CongruentNumbers.e1HalfStep ≠ 1 / 256"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.highamGamma",
+          "CongruentNumbers.unitRoundoff"
+        ],
+        "name": "CongruentNumbers.Sanity.highamGamma_zero_pos",
+        "statement": "CongruentNumbers.highamGamma CongruentNumbers.unitRoundoff 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.InT9aClass",
+          "CongruentNumbers.RootNumberVanishing",
+          "CongruentNumbers.GZKHypothesis"
+        ],
+        "name": "CongruentNumbers.Sanity.t9a_congruent_of_inT9aClass_slope_nonvacuous",
+        "statement": "∃ (L : ℕ → ℝ) (L' : ℕ → ℝ) (n : ℕ) (_ : CongruentNumbers.InT9aClass n) (_ : CongruentNumbers.RootNumberVanishing L) (_ : CongruentNumbers.GZKHypothesis L L') (L'_approx : ℝ) (B : ℝ) (_ : 0 ≤ B) (_ : |L' n - L'_approx| ≤ B) (_ : 4 * B < |L'_approx|), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.e1Eps"
+        ],
+        "name": "CongruentNumbers.Sanity.e1Eps_ne_zero_neg",
+        "statement": "CongruentNumbers.e1Eps ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CongruentNumbers.Sanity.congruent_iff_three_squares_ap_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.unitRoundoff"
+        ],
+        "name": "CongruentNumbers.Sanity.unitRoundoff_pos",
+        "statement": "0 < CongruentNumbers.unitRoundoff"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.roundRho"
+        ],
+        "name": "CongruentNumbers.Sanity.roundRho_zero_pos",
+        "statement": "CongruentNumbers.roundRho 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.checkTriangleCert",
+          "CongruentNumbers.TriangleCert.mk"
+        ],
+        "name": "CongruentNumbers.Sanity.checkTriangleCert_5_wrong_area_neg",
+        "statement": "CongruentNumbers.checkTriangleCert 5 { pa := 3, qa := 1, pb := 4, qb := 1, pc := 5, qc := 1 } ≠ true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.roundRho"
+        ],
+        "name": "CongruentNumbers.Sanity.lem_round_of_e1_bound_nonvacuous",
+        "statement": "∃ (I : Finset ℕ) (β : ℕ) (u : ℝ) (ε : ℝ) (W_star : ℝ) (E_max : ℝ) (S : ℝ) (d : ℝ) (l1 : ℝ) (χ : ℕ → ℝ) (w : ℕ → ℝ) (E : ℕ → ℝ) (v : ℕ → ℝ) (t : ℕ → ℝ) (δ : ℕ → ℕ → ℝ) (_ : 0 ≤ u) (_ : 1023 * u < 1) (_ : ↑(β + 1) * u < 1) (_ : 0 ≤ ε) (_ : 0 ≤ E_max) (_ : ∀ k ∈ I, |χ k| ≤ 1) (_ : ∀ k ∈ I, 0 ≤ E k ∧ E k ≤ E_max) (_ : ∑ k ∈ I, |w k| ≤ W_star) (_ : ∀ k ∈ I, |v k - E k| ≤ ε) (_ : ∀ k ∈ I, ∀ i ∈ Finset.range 3, |δ k i| ≤ u) (_ : ∀ k ∈ I, t k = χ k * w k * v k * ∏ i ∈ Finset.range 3, (1 + δ k i)) (_ : |S - ∑ k ∈ I, t k| ≤ CongruentNumbers.roundRho u β * ∑ k ∈ I, |t k|) (_ : |d - 2 * S| ≤ u * |d|) (_ : |l1 - d| ≤ 1 / 10 ^ 16 * |l1|), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.IsCongruent"
+        ],
+        "name": "CongruentNumbers.Sanity.isCongruent_6_pos",
+        "statement": "CongruentNumbers.IsCongruent 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.InT9aClass"
+        ],
+        "name": "CongruentNumbers.Sanity.inT9aClass_20000005_pos",
+        "statement": "CongruentNumbers.InT9aClass 20000005"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.smallList"
+        ],
+        "name": "CongruentNumbers.Sanity.smallList_not_mem_zero_neg",
+        "statement": "0 ∉ CongruentNumbers.smallList"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.highamGamma",
+          "CongruentNumbers.roundRho"
+        ],
+        "name": "CongruentNumbers.Sanity.lem_round_propagation_nonvacuous",
+        "statement": "∃ (I : Finset ℕ) (β : ℕ) (u : ℝ) (ε : ℝ) (W_star : ℝ) (A_star : ℝ) (S : ℝ) (d : ℝ) (l1 : ℝ) (χ : ℕ → ℝ) (w : ℕ → ℝ) (E : ℕ → ℝ) (v : ℕ → ℝ) (θ : ℕ → ℝ) (t : ℕ → ℝ) (_ : 0 ≤ u) (_ : 1023 * u < 1) (_ : ↑(β + 1) * u < 1) (_ : 0 ≤ ε) (_ : ∀ k ∈ I, |χ k| ≤ 1) (_ : ∀ k ∈ I, 0 ≤ E k) (_ : ∑ k ∈ I, |w k| ≤ W_star) (_ : ∑ k ∈ I, |w k| * E k ≤ A_star) (_ : ∀ k ∈ I, |v k - E k| ≤ ε) (_ : ∀ k ∈ I, |θ k| ≤ CongruentNumbers.highamGamma u 3) (_ : ∀ k ∈ I, t k = χ k * w k * v k * (1 + θ k)) (_ : |S - ∑ k ∈ I, t k| ≤ CongruentNumbers.roundRho u β * ∑ k ∈ I, |t k|) (_ : |d - 2 * S| ≤ u * |d|) (_ : |l1 - d| ≤ 1 / 10 ^ 16 * |l1|), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.OnCurve"
+        ],
+        "name": "CongruentNumbers.Sanity.onCurve_6_12_36_pos",
+        "statement": "CongruentNumbers.OnCurve 6 12 36"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.checkTriangleCert",
+          "CongruentNumbers.TriangleCert.mk"
+        ],
+        "name": "CongruentNumbers.Sanity.checkTriangleCert_6_pos",
+        "statement": "CongruentNumbers.checkTriangleCert 6 { pa := 3, qa := 1, pb := 4, qb := 1, pc := 5, qc := 1 } = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.OnCurve"
+        ],
+        "name": "CongruentNumbers.Sanity.two_torsion_classification_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (x : ℚ) (y : ℚ) (_ : CongruentNumbers.OnCurve n x y), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.RootNumberVanishing"
+        ],
+        "name": "CongruentNumbers.Sanity.rootNumberVanishing_zero_pos",
+        "statement": "CongruentNumbers.RootNumberVanishing fun (x : ℕ) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.poly4"
+        ],
+        "name": "CongruentNumbers.Sanity.poly4_const_ne_zero_neg",
+        "statement": "CongruentNumbers.poly4 (fun (x : Fin 5) => 1) 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.smallList"
+        ],
+        "name": "CongruentNumbers.Sanity.small_set_certified_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : n ∈ CongruentNumbers.smallList), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.smallList"
+        ],
+        "name": "CongruentNumbers.Sanity.smallList_not_mem_20000005_neg",
+        "statement": "20000005 ∉ CongruentNumbers.smallList"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.AnalyticSlopeCert"
+        ],
+        "name": "CongruentNumbers.Sanity.not_analyticSlopeCert_zero_neg",
+        "statement": "¬CongruentNumbers.AnalyticSlopeCert (fun (x : ℕ) => 0) (fun (x : ℕ) => 0) 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CongruentNumbers.Sanity.lprime_flag_threshold_sound_nonvacuous",
+        "statement": "∃ (L'_true : ℝ) (L'_approx : ℝ) (B : ℝ) (_ : 0 ≤ B) (_ : |L'_true - L'_approx| ≤ B) (_ : 4 * B < |L'_approx|), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.RootNumberVanishing"
+        ],
+        "name": "CongruentNumbers.Sanity.not_rootNumberVanishing_one_neg",
+        "statement": "¬CongruentNumbers.RootNumberVanishing fun (x : ℕ) => 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.checkTriangleCert",
+          "CongruentNumbers.TriangleCert.mk"
+        ],
+        "name": "CongruentNumbers.Sanity.checkTriangleCert_6_bad_hyp_neg",
+        "statement": "CongruentNumbers.checkTriangleCert 6 { pa := 3, qa := 1, pb := 4, qb := 1, pc := 6, qc := 1 } ≠ true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.e1HalfStep"
+        ],
+        "name": "CongruentNumbers.Sanity.e1HalfStep_pos",
+        "statement": "1 / 256 < CongruentNumbers.e1HalfStep"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.horner4Rounded"
+        ],
+        "name": "CongruentNumbers.Sanity.horner4Rounded_exact_ne_zero_neg",
+        "statement": "(CongruentNumbers.horner4Rounded (fun (x : Fin 5) => 1) 0 fun (x : Fin 8) => 0) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.TriangleCert",
+          "CongruentNumbers.checkTriangleCert"
+        ],
+        "name": "CongruentNumbers.Sanity.checkTriangleCert_elliptic_nonvacuous",
+        "statement": "∃ (n : ℕ) (cert : CongruentNumbers.TriangleCert) (_ : CongruentNumbers.checkTriangleCert n cert = true), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CongruentNumbers.Sanity.t9a_record_witnesses_certified_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : n ∈ [20002710, 20450390, 20863254, 20300694, 20723701, 21209893, 22330205, 24424646]), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.IsThreeSquaresAP"
+        ],
+        "name": "CongruentNumbers.Sanity.not_isThreeSquaresAP_1_neg",
+        "statement": "¬CongruentNumbers.IsThreeSquaresAP 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.GZKHypothesis"
+        ],
+        "name": "CongruentNumbers.Sanity.gzkHypothesis_trivial_pos",
+        "statement": "CongruentNumbers.GZKHypothesis (fun (x : ℕ) => 1) fun (x : ℕ) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.unitRoundoff"
+        ],
+        "name": "CongruentNumbers.Sanity.unitRoundoff_ne_zero_neg",
+        "statement": "CongruentNumbers.unitRoundoff ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.AnalyticSlopeCert"
+        ],
+        "name": "CongruentNumbers.Sanity.analyticSlopeCert_6_pos",
+        "statement": "CongruentNumbers.AnalyticSlopeCert (fun (x : ℕ) => 0) (fun (x : ℕ) => 1) 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.unitRoundoff",
+          "CongruentNumbers.e1HalfStep",
+          "CongruentNumbers.poly4"
+        ],
+        "name": "CongruentNumbers.Sanity.lem_eone_propagation_under_48_nonvacuous",
+        "statement": "∃ (x_ex : ℝ) (x_hat : ℝ) (x_g : ℝ) (dx_hat : ℝ) (δx : ℕ → ℝ) (t : Fin 5 → ℝ) (c_tay : Fin 5 → ℝ) (δh : Fin 8 → ℝ) (b_table : ℝ) (S_horner : ℝ) (b_tail : ℝ) (Ein_eval : ℝ) (Ein_xhat : ℝ) (E1_xhat : ℝ) (E1_xex : ℝ) (gamma_ex : ℝ) (gamma_hat : ℝ) (log_c_hat : ℝ) (log_k : ℝ) (log_xhat : ℝ) (fl_log_c : ℝ) (fl_log_k : ℝ) (g0 : ℝ) (L_hat : ℝ) (_ : 0 < x_ex) (_ : x_hat = x_ex * ∏ i ∈ Finset.range 5, (1 + δx i)) (_ : ∀ i ∈ Finset.range 5, |δx i| ≤ CongruentNumbers.unitRoundoff) (_ : |dx_hat| ≤ CongruentNumbers.e1HalfStep) (_ : |dx_hat - (x_hat - x_g)| ≤ 1 / 2 ^ 61) (_ : ∀ (i : Fin 8), |δh i| ≤ CongruentNumbers.unitRoundoff) (_ : ∑ j : Fin 5, |t j - c_tay j| * CongruentNumbers.e1HalfStep ^ ↑j ≤ b_table) (_ : ∑ j : Fin 5, |t j| * CongruentNumbers.e1HalfStep ^ ↑j ≤ S_horner) (_ : 0 ≤ b_tail) (_ : E1_xhat = Ein_xhat - (gamma_ex + log_xhat)) (_ : |CongruentNumbers.poly4 c_tay dx_hat - Ein_eval| ≤ |dx_hat| ^ 5 / (5 * 120)) (_ : |Ein_eval - Ein_xhat| ≤ |dx_hat - (x_hat - x_g)|) (_ : |E1_xhat - E1_xex| ≤ |x_hat - x_ex| / min x_ex x_hat) (_ : |log_xhat - (log_c_hat + log_k)| ≤ CongruentNumbers.unitRoundoff) (_ : |fl_log_c - log_c_hat| ≤ 1 / 2 ^ 48) (_ : |gamma_hat - gamma_ex| ≤ 58 / 100 * CongruentNumbers.unitRoundoff) (_ : |g0 - (gamma_hat + fl_log_c)| ≤ 1 / 2 ^ 49) (_ : |fl_log_k - log_k| ≤ 1 / 2 ^ 48) (_ : |L_hat - (g0 + fl_log_k)| ≤ 1 / 2 ^ 49), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.HasNonTwoTorsionPoint"
+        ],
+        "name": "CongruentNumbers.Sanity.not_hasNonTwoTorsionPoint_1_neg",
+        "statement": "¬CongruentNumbers.HasNonTwoTorsionPoint 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CongruentNumbers.roundRho"
+        ],
+        "name": "CongruentNumbers.Sanity.roundRho_pos_ne_zero_neg",
+        "statement": "CongruentNumbers.roundRho (1 / 2048) 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.e1Eps"
+        ],
+        "name": "CongruentNumbers.Sanity.e1Eps_pos",
+        "statement": "0 < CongruentNumbers.e1Eps"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.IsThreeSquaresAP"
+        ],
+        "name": "CongruentNumbers.Sanity.isThreeSquaresAP_6_pos",
+        "statement": "CongruentNumbers.IsThreeSquaresAP 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CongruentNumbers.smallList"
+        ],
+        "name": "CongruentNumbers.Sanity.smallList_head_pos",
+        "statement": "20002710 ∈ CongruentNumbers.smallList"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CongruentNumbers.Sanity.isCongruent_mul_sq_iff_nonvacuous",
+        "statement": "∃ (_n : ℕ) (k : ℕ) (_ : 1 ≤ k), True"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "348e164564e971963319cdd36ff9732ddea879ba686c1cfceb0863214ae16d56"
+  },
+  "target": "CongruentNumbers",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "CongruentNumbers/Sanity.lean",
+  "source_doc": "/work/build/congruent-numbers-classes-5-6/lean/sources/claims.md",
+  "source_files": 24,
+  "sources_sha256": "c37ea59b5daf6a36c1379f85613a30ecdcca99ebbc1d4924339796bc52214a66",
+  "per_file_sha256": {
+    "CongruentNumbers.lean": "1cac63a34481a733b07a00ac7eb75a687e222572b2518bb4ae5a62587774d670",
+    "CongruentNumbers/AnalyticBridge.lean": "a23cf716b917ad031022743722da3642ecf5456fd3af4f7097f6088920e154a8",
+    "CongruentNumbers/CertChecker.lean": "7e319b77baf50e0258da0ac2ebee6f50dd15b3a663732f854d7002cbd5010404",
+    "CongruentNumbers/Defs.lean": "f0f18a94f2e7a4209cffa132ebc2213c0ad64d2b57be9c6f5b07af047eb6b325",
+    "CongruentNumbers/RoundingBounds.lean": "87588748f884d736e591060def03936f19e7e7cdae77967653079e7e9c73faf2",
+    "CongruentNumbers/Sanity.lean": "cbaf5ed0a71d08341d08568bfa686d128dc6ea97e14f873a4e936daf54dcdd12",
+    "CongruentNumbers/Small/Chunk00.lean": "d8317818e6bbf26fa4be58d81fdac5b3d10ff599b9e7cb30fa35efc94c0b135e",
+    "CongruentNumbers/Small/Chunk01.lean": "1ec7b50b148970a9bfb5ae7ab16ea8360a6f61100bd94daeaf1f02983704e4b0",
+    "CongruentNumbers/Small/Chunk02.lean": "b8ea48200e87ed671e74e92c5192f0b14b3a02865770bd99ac2d9ecd511b0aa0",
+    "CongruentNumbers/Small/Chunk03.lean": "c2412cfec52e62fe4942adb60e19a1d290a30ef02213d4f14b34b9d34041df6f",
+    "CongruentNumbers/Small/Chunk04.lean": "a4ee4d4de1182f4fa689c569e6bcd9ef0c167a6840422666013289dcb12ac09d",
+    "CongruentNumbers/Small/Chunk05.lean": "cbeb6811257d02c5f82b004f69bb4723ea62425abd803acbcd37af3be6e8e2a1",
+    "CongruentNumbers/Small/Chunk06.lean": "80a6f38e089a5cf16b5431739524a988f5fb681b218829b4293e723610b24795",
+    "CongruentNumbers/Small/Chunk07.lean": "3d52045ebb8cfd2154aed07e6ec6afe6323a57b763cf67daf43086e6e084d447",
+    "CongruentNumbers/Small/Chunk08.lean": "524a1f30792795c7a0b5b1dde399178622856714752fc986ac5ee88331e93dfd",
+    "CongruentNumbers/Small/Chunk09.lean": "3fb4354821aa1eeb79ceeb8647640c61d1664980f1cdf5d62d63197738aa348e",
+    "CongruentNumbers/Small/Chunk10.lean": "13b70282cb020a2276804a328342c0ec5cb93ec9f1975f04c1ed2dca29897728",
+    "CongruentNumbers/Small/Chunk11.lean": "ef885793ca7fc3b68d84951d1ee56b31185d9a283a202bbc34657a290728c3a7",
+    "CongruentNumbers/Small/Chunk12.lean": "0f8624ca2f53440f7c96a0c7476f3214266a0e5757963ed3cbfb9a7b78d411fe",
+    "CongruentNumbers/Small/Chunk13.lean": "5386bd78a542cb146d2aeb642394d3c47b9467232e53fefc5fa5e5906b477d7f",
+    "CongruentNumbers/Small/Chunk14.lean": "3a3c14748776fa11f0a1049244b0108e236c502263282055814fd05193b59b2d",
+    "CongruentNumbers/SmallChecker.lean": "d492b8feddd4dac8e286aab656cba7eb3a9de34ffb59a859380fecaf6493e135",
+    "CongruentNumbers/SmallSet.lean": "bbab7171a72bf6eaafa6d9c91e4f04d3344b9c9c0cc75ad894913e4d7aa2fb6e",
+    "CongruentNumbers/Verify.lean": "05a17dd2759270abf09bd95cb9ec79dad3204e5533dfe9bab23d8d947f955491"
+  },
+  "inputs_sha256": {
+    "CongruentNumbers/Verify.lean": "05a17dd2759270abf09bd95cb9ec79dad3204e5533dfe9bab23d8d947f955491",
+    "CongruentNumbers.lean": "1cac63a34481a733b07a00ac7eb75a687e222572b2518bb4ae5a62587774d670",
+    "CongruentNumbers/AnalyticBridge.lean": "a23cf716b917ad031022743722da3642ecf5456fd3af4f7097f6088920e154a8",
+    "CongruentNumbers/CertChecker.lean": "7e319b77baf50e0258da0ac2ebee6f50dd15b3a663732f854d7002cbd5010404",
+    "CongruentNumbers/Defs.lean": "f0f18a94f2e7a4209cffa132ebc2213c0ad64d2b57be9c6f5b07af047eb6b325",
+    "CongruentNumbers/RoundingBounds.lean": "87588748f884d736e591060def03936f19e7e7cdae77967653079e7e9c73faf2",
+    "CongruentNumbers/Sanity.lean": "cbaf5ed0a71d08341d08568bfa686d128dc6ea97e14f873a4e936daf54dcdd12",
+    "CongruentNumbers/Small/Chunk00.lean": "d8317818e6bbf26fa4be58d81fdac5b3d10ff599b9e7cb30fa35efc94c0b135e",
+    "CongruentNumbers/Small/Chunk01.lean": "1ec7b50b148970a9bfb5ae7ab16ea8360a6f61100bd94daeaf1f02983704e4b0",
+    "CongruentNumbers/Small/Chunk02.lean": "b8ea48200e87ed671e74e92c5192f0b14b3a02865770bd99ac2d9ecd511b0aa0",
+    "CongruentNumbers/Small/Chunk03.lean": "c2412cfec52e62fe4942adb60e19a1d290a30ef02213d4f14b34b9d34041df6f",
+    "CongruentNumbers/Small/Chunk04.lean": "a4ee4d4de1182f4fa689c569e6bcd9ef0c167a6840422666013289dcb12ac09d",
+    "CongruentNumbers/Small/Chunk05.lean": "cbeb6811257d02c5f82b004f69bb4723ea62425abd803acbcd37af3be6e8e2a1",
+    "CongruentNumbers/Small/Chunk06.lean": "80a6f38e089a5cf16b5431739524a988f5fb681b218829b4293e723610b24795",
+    "CongruentNumbers/Small/Chunk07.lean": "3d52045ebb8cfd2154aed07e6ec6afe6323a57b763cf67daf43086e6e084d447",
+    "CongruentNumbers/Small/Chunk08.lean": "524a1f30792795c7a0b5b1dde399178622856714752fc986ac5ee88331e93dfd",
+    "CongruentNumbers/Small/Chunk09.lean": "3fb4354821aa1eeb79ceeb8647640c61d1664980f1cdf5d62d63197738aa348e",
+    "CongruentNumbers/Small/Chunk10.lean": "13b70282cb020a2276804a328342c0ec5cb93ec9f1975f04c1ed2dca29897728",
+    "CongruentNumbers/Small/Chunk11.lean": "ef885793ca7fc3b68d84951d1ee56b31185d9a283a202bbc34657a290728c3a7",
+    "CongruentNumbers/Small/Chunk12.lean": "0f8624ca2f53440f7c96a0c7476f3214266a0e5757963ed3cbfb9a7b78d411fe",
+    "CongruentNumbers/Small/Chunk13.lean": "5386bd78a542cb146d2aeb642394d3c47b9467232e53fefc5fa5e5906b477d7f",
+    "CongruentNumbers/Small/Chunk14.lean": "3a3c14748776fa11f0a1049244b0108e236c502263282055814fd05193b59b2d",
+    "CongruentNumbers/SmallChecker.lean": "d492b8feddd4dac8e286aab656cba7eb3a9de34ffb59a859380fecaf6493e135",
+    "CongruentNumbers/SmallSet.lean": "bbab7171a72bf6eaafa6d9c91e4f04d3344b9c9c0cc75ad894913e4d7aa2fb6e",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+  },
+  "per_file_code_signatures": {
+    "CongruentNumbers.lean": {
+      "code_sha256": "e4138e820b0dc57cf7a4c7c935144af0979da66f106e6eee5f752da16afe7c79",
+      "code_lines": 8,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/AnalyticBridge.lean": {
+      "code_sha256": "c9ab697d577bf99479483d38469f30863daa3b4cb92e2cec4eab91be00cde254",
+      "code_lines": 155,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "mod_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "mod_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/CertChecker.lean": {
+      "code_sha256": "2b957d8d274014468c23d8eb9bd8197081518cc88782ad536e1aa24d61956f32",
+      "code_lines": 637,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "mod_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "mod_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "mod_doc"
+        ],
+        [
+          415,
+          false,
+          "mod_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          424,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          437,
+          false,
+          "decl_doc"
+        ],
+        [
+          439,
+          false,
+          "mod_doc"
+        ],
+        [
+          439,
+          false,
+          "decl_doc"
+        ],
+        [
+          440,
+          false,
+          "decl_doc"
+        ],
+        [
+          441,
+          false,
+          "decl_doc"
+        ],
+        [
+          442,
+          false,
+          "decl_doc"
+        ],
+        [
+          449,
+          false,
+          "decl_doc"
+        ],
+        [
+          456,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          470,
+          false,
+          "decl_doc"
+        ],
+        [
+          477,
+          false,
+          "decl_doc"
+        ],
+        [
+          502,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          541,
+          false,
+          "decl_doc"
+        ],
+        [
+          554,
+          false,
+          "decl_doc"
+        ],
+        [
+          566,
+          false,
+          "decl_doc"
+        ],
+        [
+          578,
+          false,
+          "decl_doc"
+        ],
+        [
+          590,
+          false,
+          "decl_doc"
+        ],
+        [
+          603,
+          false,
+          "decl_doc"
+        ],
+        [
+          609,
+          false,
+          "decl_doc"
+        ],
+        [
+          622,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Defs.lean": {
+      "code_sha256": "6e0c3907e915ef5e4233c52c74dc710198a5b1e196b20e91beb0ce857a3b6ba2",
+      "code_lines": 584,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "mod_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "mod_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "mod_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "mod_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          313,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/RoundingBounds.lean": {
+      "code_sha256": "2acc09ac9c8c59e9e8f392624e8171f6afc8b5e6cbd3aed110f7ea63f3a04165",
+      "code_lines": 758,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          299,
+          false,
+          "mod_doc"
+        ],
+        [
+          299,
+          false,
+          "decl_doc"
+        ],
+        [
+          452,
+          false,
+          "decl_doc"
+        ],
+        [
+          479,
+          false,
+          "decl_doc"
+        ],
+        [
+          511,
+          false,
+          "mod_doc"
+        ],
+        [
+          511,
+          false,
+          "decl_doc"
+        ],
+        [
+          546,
+          false,
+          "decl_doc"
+        ],
+        [
+          565,
+          false,
+          "decl_doc"
+        ],
+        [
+          706,
+          false,
+          "decl_doc"
+        ],
+        [
+          741,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Sanity.lean": {
+      "code_sha256": "ee366b0168dd243dec35787de0587079288445eb1b277474823fbce1b634a7e0",
+      "code_lines": 324,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          204,
+          false,
+          "mod_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          266,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          278,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk00.lean": {
+      "code_sha256": "b2a49db1f02457d967b27a61f65e36ac278e222dec13d48668de972bd103c1de",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk01.lean": {
+      "code_sha256": "f8cc966d4e046e6ca70103183fcb674af1c1c7748acd8854e41650083bf9fd2e",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk02.lean": {
+      "code_sha256": "5a15c0ebf5bdeff721785ddbf48ffa99f822787f482f26b00ae7c2b643b7403d",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk03.lean": {
+      "code_sha256": "b8b96aec9dee08e228a69163e09ce099a5bd57e94c3ced2f228f39e47636ccc2",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk04.lean": {
+      "code_sha256": "0dd0b17bae1b2b75cdfc31d83bb254f83514e99be1eaa19b5b3471d350487334",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk05.lean": {
+      "code_sha256": "de436a730bff2150b764f0604792bb6674656989ab5629491d296394bcf680e3",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk06.lean": {
+      "code_sha256": "24a7f4b18776cac5a9ccd57464dc4d10193f606bc780390f646bac370f8d13c7",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk07.lean": {
+      "code_sha256": "a461d433f7a594c4bc89d40b3a8621e0cef1535378112c0dc86123c81cc484e4",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk08.lean": {
+      "code_sha256": "a7cb1b3f73157e6f03e18a6ddbaf17b52ebc1d69e7ba60963cf324d133f7deb8",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk09.lean": {
+      "code_sha256": "8ece7fb08bb7a1e33cc262c8baf18be5cd11551b677c5a7e8cd771c6b62cca6a",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk10.lean": {
+      "code_sha256": "7274528d6e679744058f55089330adf040038010c7414e16b0d106d1c2be5fe6",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk11.lean": {
+      "code_sha256": "1c1e6a502237ffc11a0d7776bf72ed7fb2ddb2b4e17d7ec2fe3cafc4818576ee",
+      "code_lines": 102,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk12.lean": {
+      "code_sha256": "853f2f909caea7ec8cd1a2d88de3fb92d19d36e032073b274e8c3dbeed07c7ca",
+      "code_lines": 102,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk13.lean": {
+      "code_sha256": "0d9b21ac0211455aa72772c477fdb850f1f39b08406f7b3e1d3068a4d4323cd4",
+      "code_lines": 102,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Small/Chunk14.lean": {
+      "code_sha256": "4ab18248d89493895cad0e1247ffd36fab59d796649f9b65f562feca43741804",
+      "code_lines": 102,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/SmallChecker.lean": {
+      "code_sha256": "3c33ad0bc9bf8e41decfd3ee6e322a6c884069e10d7b612ae51818aed547cd70",
+      "code_lines": 76,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "mod_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/SmallSet.lean": {
+      "code_sha256": "2600cef5395a0f4c0da5765894f9040b5ababd7ad9d552e6b1d14afbfcd4f944",
+      "code_lines": 209,
+      "doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CongruentNumbers/Verify.lean": {
+      "code_sha256": "14b8ef6a90b714d0907e1fdd8e7e06203774e3ca5900711e62a970e9a83f93d0",
+      "code_lines": 172,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lakefile.toml": "4a58348c5165b9f2718a34eb902a53ef58de5eab42d845150c2a9fa17e24a151"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "fidelity_graded": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "CongruentNumbers.Sanity.small_set_certified_nonvacuous",
+      "CongruentNumbers.Sanity.congruent_iff_elliptic_point_nonvacuous",
+      "CongruentNumbers.Sanity.congruent_iff_three_squares_ap_nonvacuous",
+      "CongruentNumbers.Sanity.two_torsion_classification_nonvacuous",
+      "CongruentNumbers.Sanity.isCongruent_mul_sq_iff_nonvacuous",
+      "CongruentNumbers.Sanity.rootNumberSign_eq_neg_one_of_inT9aClass_nonvacuous",
+      "CongruentNumbers.Sanity.lprime_flag_threshold_sound_nonvacuous",
+      "CongruentNumbers.Sanity.t9a_finset_congruent_of_partition_nonvacuous",
+      "CongruentNumbers.Sanity.t9a_congruent_of_inT9aClass_slope_nonvacuous",
+      "CongruentNumbers.Sanity.checkTriangleCert_sound_nonvacuous",
+      "CongruentNumbers.Sanity.checkTriangleCert_elliptic_nonvacuous",
+      "CongruentNumbers.Sanity.t9a_record_witnesses_certified_nonvacuous",
+      "CongruentNumbers.Sanity.higham_prod_error_bound_nonvacuous",
+      "CongruentNumbers.Sanity.higham_seq_sum_error_bound_nonvacuous",
+      "CongruentNumbers.Sanity.horner4_rounding_bound_nonvacuous",
+      "CongruentNumbers.Sanity.lem_eone_propagation_under_48_nonvacuous",
+      "CongruentNumbers.Sanity.lem_eone_tail_arg_bound_nonvacuous",
+      "CongruentNumbers.Sanity.lem_eone_budget_le_eps_nonvacuous",
+      "CongruentNumbers.Sanity.two_level_block_sum_error_bound_nonvacuous",
+      "CongruentNumbers.Sanity.lem_round_propagation_nonvacuous",
+      "CongruentNumbers.Sanity.lem_round_of_e1_bound_nonvacuous",
+      "CongruentNumbers.Sanity.isCongruent_6_pos",
+      "CongruentNumbers.Sanity.not_isCongruent_zero_neg",
+      "CongruentNumbers.Sanity.onCurve_6_12_36_pos",
+      "CongruentNumbers.Sanity.not_onCurve_6_1_1_neg",
+      "CongruentNumbers.Sanity.hasNonTwoTorsionPoint_6_pos",
+      "CongruentNumbers.Sanity.not_hasNonTwoTorsionPoint_1_neg",
+      "CongruentNumbers.Sanity.isThreeSquaresAP_6_pos",
+      "CongruentNumbers.Sanity.not_isThreeSquaresAP_1_neg",
+      "CongruentNumbers.Sanity.inT9aClass_20000005_pos",
+      "CongruentNumbers.Sanity.not_inT9aClass_20000004_neg",
+      "CongruentNumbers.Sanity.not_inT9aClass_5_neg",
+      "CongruentNumbers.Sanity.checkTriangleCert_6_pos",
+      "CongruentNumbers.Sanity.checkTriangleCert_6_bad_hyp_neg",
+      "CongruentNumbers.Sanity.checkTriangleCert_5_wrong_area_neg",
+      "CongruentNumbers.Sanity.rootNumberSign_5_pos",
+      "CongruentNumbers.Sanity.rootNumberSign_5_ne_one_neg",
+      "CongruentNumbers.Sanity.gzkHypothesis_trivial_pos",
+      "CongruentNumbers.Sanity.not_gzkHypothesis_constant_neg",
+      "CongruentNumbers.Sanity.rootNumberVanishing_zero_pos",
+      "CongruentNumbers.Sanity.not_rootNumberVanishing_one_neg",
+      "CongruentNumbers.Sanity.analyticSlopeCert_6_pos",
+      "CongruentNumbers.Sanity.not_analyticSlopeCert_zero_neg",
+      "CongruentNumbers.Sanity.smallList_head_pos",
+      "CongruentNumbers.Sanity.smallList_not_mem_zero_neg",
+      "CongruentNumbers.Sanity.smallList_not_mem_20000005_neg",
+      "CongruentNumbers.Sanity.unitRoundoff_pos",
+      "CongruentNumbers.Sanity.unitRoundoff_ne_zero_neg",
+      "CongruentNumbers.Sanity.highamGamma_zero_pos",
+      "CongruentNumbers.Sanity.highamGamma_one_ne_zero_neg",
+      "CongruentNumbers.Sanity.e1HalfStep_pos",
+      "CongruentNumbers.Sanity.e1HalfStep_ne_half_neg",
+      "CongruentNumbers.Sanity.e1Eps_pos",
+      "CongruentNumbers.Sanity.e1Eps_ne_zero_neg",
+      "CongruentNumbers.Sanity.poly4_const_pos",
+      "CongruentNumbers.Sanity.poly4_const_ne_zero_neg",
+      "CongruentNumbers.Sanity.horner4Rounded_exact_pos",
+      "CongruentNumbers.Sanity.horner4Rounded_exact_ne_zero_neg",
+      "CongruentNumbers.Sanity.e1SevenPartBudget_grid_pos",
+      "CongruentNumbers.Sanity.e1SevenPartBudget_overflow_neg",
+      "CongruentNumbers.Sanity.roundRho_zero_pos",
+      "CongruentNumbers.Sanity.roundRho_pos_ne_zero_neg",
+      "CongruentNumbers.Sanity.roundBound_zero_pos",
+      "CongruentNumbers.Sanity.roundBound_l1_ne_zero_neg"
+    ],
+    "nonvacuous_witnesses": 21,
+    "positive_tests": 22,
+    "negative_tests": 21,
+    "errors": []
+  },
+  "blind_spec": null
+}

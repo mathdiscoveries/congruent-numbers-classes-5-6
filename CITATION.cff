@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
+title: "Congruent Numbers in Classes 5 (mod 8) and 6 (mod 16) on (20,000,000, 25,000,000): Kernel Triangle Certification and Algebraic Foundations"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v1.0.0"
+date-released: "2026-12-01"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/congruent-numbers-classes-5-6"
+url: "https://mathdiscoveries.org/results/congruent-numbers-classes-5-6"

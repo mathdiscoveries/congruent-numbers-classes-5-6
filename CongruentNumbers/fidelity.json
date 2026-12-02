@@ -1,0 +1,604 @@
+{
+ "schema_version": 2,
+ "target": "CongruentNumbers",
+ "spec_module": "Challenge",
+ "source_doc": "sources/claims.md",
+ "sources_sha256": "c37ea59b5daf6a36c1379f85613a30ecdcca99ebbc1d4924339796bc52214a66",
+ "packet_sha256": "348e164564e971963319cdd36ff9732ddea879ba686c1cfceb0863214ae16d56",
+ "first_reading_sha256": "75bcf78e4c2bda698be562187ac910cc309532e4026594d238c44e22f860885f",
+ "backtranslation_sha256": "8652b8ee408a81f5352b556e61900aca8e70f30c799223b41298d6013f7adda4",
+ "spec_author": {
+  "model": "gemini-4-neon-xhigh",
+  "family": "google"
+ },
+ "auditors": [
+  {
+   "seat": "lean-auditor-blind",
+   "model": "claude-opus-5-5",
+   "family": "anthropic",
+   "harness": "claude",
+   "verdict": "PASS",
+   "blocking_reds": 0,
+   "first_reading_sha256": "75bcf78e4c2bda698be562187ac910cc309532e4026594d238c44e22f860885f",
+   "backtranslation_sha256": "8652b8ee408a81f5352b556e61900aca8e70f30c799223b41298d6013f7adda4"
+  }
+ ],
+ "scope": "26 compared pure-kernel Lean 4.35 + Mathlib theorems in Challenge.lean (170 audited public declarations in Verify.lean, 26 .lean files, 64 Sanity theorems: 21 non-vacuity witnesses and 43 definition calibration tests; standard axioms propext, Classical.choice, Quot.sound only): the unconditional 1,406-integer certificate for S, smallList facts, classical congruent-number equivalences and Fermat cases, checker soundness, the mod-8 residue sign on T, error-margin and partition/slope-bridge assembly under explicit GZKHypothesis / RootNumberVanishing interfaces, eight record witnesses, and the real-inequality propagation of Lemmas 14 and 15. Outside Lean: irreducible external barriers thm_main, prop_chain, prop_series and the machine/binary/grid/run-scale portions of lem_eone and lem_round; plus unformalized elementary real-analysis hardening debt (lem_tail, the weight bound W*, and inputs (a)-(f) on E_1/Ein in BARRIERS.md).",
+ "external_hypotheses": [],
+ "claims": [
+  {
+   "id": "thm_exact",
+   "claim_id": "thm_exact",
+   "informal_statement": "Let $S$ be the $1{,}406$ integers listed in `smallList`. Then $S \\subset T$, and for every $n \\in S$, $n$ is a congruent number and $E_n$ has a rational point $(x, y)$ with $y \\neq 0$. No hypothesis is required.",
+   "lean_theorem": "CongruentNumbers.small_set_certified",
+   "lean_statement_sha256": "cecbfad483df9d3895194e6489398f2797ba94db3f8a37e1eea26b9f4060a106",
+   "fidelity": "exact",
+   "is_main": true,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.small_set_certified_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: forall n in smallList, InT9aClass n and IsCongruent n and HasNonTwoTorsionPoint n. S subset T is the InT9aClass conjunct; congruence and the y != 0 point are the other two conjuncts; no hypothesis. smallList matches the 1,406-entry list (recomputed: strictly increasing, all in T)."
+  },
+  {
+   "id": "smallList_length",
+   "claim_id": "smallList_length",
+   "informal_statement": "The list $S$ (`smallList`) has exact length $1{,}406$.",
+   "lean_theorem": "CongruentNumbers.smallList_length",
+   "lean_statement_sha256": "83c11d87e029c4be4190e437921429553346f0d9694cc10dfc09c5beaf0fe90e",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: smallList.length = 1406. Recomputed 1,406 entries."
+  },
+  {
+   "id": "smallList_sorted",
+   "claim_id": "smallList_sorted",
+   "informal_statement": "The list $S$ (`smallList`) is pairwise strictly increasing.",
+   "lean_theorem": "CongruentNumbers.smallList_sorted",
+   "lean_statement_sha256": "dc46a3b7e837e70cfdc753ffe2c62ebf4a24e7e2357731f503403b03de6d70cb",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: List.Pairwise (<) smallList, i.e. strictly increasing. Recomputed."
+  },
+  {
+   "id": "smallList_nodup",
+   "claim_id": "smallList_nodup",
+   "informal_statement": "The list $S$ (`smallList`) has no duplicate entries.",
+   "lean_theorem": "CongruentNumbers.smallList_nodup",
+   "lean_statement_sha256": "cd40833f295732de8adef628c11995c3652d6935ebe53754d827870ec5f5b3c5",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: smallList.Nodup. Recomputed 1,406 distinct values."
+  },
+  {
+   "id": "lem_bij",
+   "claim_id": "lem_bij",
+   "informal_statement": "For every integer $n \\ge 1$, $n$ is congruent if and only if $E_n$ has a rational point $(x, y)$ with $y \\neq 0$.",
+   "lean_theorem": "CongruentNumbers.congruent_iff_elliptic_point",
+   "lean_statement_sha256": "ff6c26a27e8810f2840eef1b4b7bf92516afa5fe8e11b392a264886e43128204",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.congruent_iff_elliptic_point_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: 1 <= n -> (IsCongruent n <-> HasNonTwoTorsionPoint n); hypothesis n >= 1 matches and is necessary (n = 0 has the point (1, 1))."
+  },
+  {
+   "id": "lem_ap",
+   "claim_id": "lem_ap",
+   "informal_statement": "For every integer $n \\ge 1$, $n$ is congruent if and only if there exist positive rational numbers $r, s, t$ such that $s^2 - r^2 = n$ and $t^2 - s^2 = n$.",
+   "lean_theorem": "CongruentNumbers.congruent_iff_three_squares_ap",
+   "lean_statement_sha256": "6a99d7805f07656ce3ba12791c74beab2276e35a7d58b64ad3c9248934f7a282",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.congruent_iff_three_squares_ap_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: 1 <= n -> (IsCongruent n <-> IsThreeSquaresAP n) with r, s, t > 0 rational, s^2 - r^2 = n = t^2 - s^2 (rational subtraction)."
+  },
+  {
+   "id": "lem_torsion",
+   "claim_id": "lem_torsion",
+   "informal_statement": "For every integer $n \\ge 1$ and every rational point $(x, y)$ on $E_n$, we have $y = 0$ if and only if $x \\in \\{0, n, -n\\}$.",
+   "lean_theorem": "CongruentNumbers.two_torsion_classification",
+   "lean_statement_sha256": "14aad0b33017e165cf96f41eb670ac9fd88fd1ef3bce4d953c94e666903ca51a",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.two_torsion_classification_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: 1 <= n, OnCurve n x y -> (y = 0 <-> x = 0 or x = n or x = -n). Affine points only, as the claim says."
+  },
+  {
+   "id": "lem_scale",
+   "claim_id": "lem_scale",
+   "informal_statement": "For every $n \\in \\mathbb{N}$ and every integer $k \\ge 1$, $n k^2$ is congruent if and only if $n$ is congruent.",
+   "lean_theorem": "CongruentNumbers.isCongruent_mul_sq_iff",
+   "lean_statement_sha256": "73c60ae6be2bb9c0af76db7a2105ef7e25a84305fa987ba5c3c6e3de970cf751",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.isCongruent_mul_sq_iff_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: for all n, 1 <= k -> (IsCongruent (n * k^2) <-> IsCongruent n). Matches n in N, k >= 1."
+  },
+  {
+   "id": "not_isCongruent_one",
+   "claim_id": "not_isCongruent_one",
+   "informal_statement": "The integer $1$ is not a congruent number.",
+   "lean_theorem": "CongruentNumbers.not_isCongruent_one",
+   "lean_statement_sha256": "e69d47f9544b718582a4fc6c0b6791f3be50d808e1f8fdb5488b186e2e689bfb",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: not IsCongruent 1."
+  },
+  {
+   "id": "not_isCongruent_two",
+   "claim_id": "not_isCongruent_two",
+   "informal_statement": "The integer $2$ is not a congruent number.",
+   "lean_theorem": "CongruentNumbers.not_isCongruent_two",
+   "lean_statement_sha256": "a7e2f72116248c450be9d03ccb4dc7ca806aab32645e0d24369ec0a5a33ffd8a",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: not IsCongruent 2."
+  },
+  {
+   "id": "rootNumberSign_eq_neg_one_of_inT9aClass",
+   "claim_id": "rootNumberSign_eq_neg_one_of_inT9aClass",
+   "informal_statement": "Every integer $n \\in T$ satisfies the mod-$8$ residue sign condition $\\varepsilon(n) = -1$ (that is, $n \\equiv 5$ or $6 \\pmod 8$).",
+   "lean_theorem": "CongruentNumbers.rootNumberSign_eq_neg_one_of_inT9aClass",
+   "lean_statement_sha256": "4613ac7371b4c0a37a917b61d1d5c4d6b6186c1088103241cd7e892da7bfd2ad",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.rootNumberSign_eq_neg_one_of_inT9aClass_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: InT9aClass n -> rootNumberSign n = -1. rootNumberSign is the mod-8 residue rule epsilon(n) of claims.md Notation; the identification with w(E_n) is documented as external (Birch-Stephens)."
+  },
+  {
+   "id": "lem_flag",
+   "claim_id": "lem_flag",
+   "informal_statement": "Let $L, \\tilde{L}, B \\in \\mathbb{R}$ satisfy $B \\ge 0$, $|L - \\tilde{L}| \\le B$, and $4B < |\\tilde{L}|$. Then $L \\neq 0$ and $3B < |L|$.",
+   "lean_theorem": "CongruentNumbers.lprime_flag_threshold_sound",
+   "lean_statement_sha256": "d53e4d16ed3f9815ea123f557cfdb3e3653aede31a362266cf00af5d55100b18",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.lprime_flag_threshold_sound_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: 0 <= B, |L - L~| <= B, 4B < |L~| -> L != 0 and 3B < |L|. Identical hypotheses and conclusion."
+  },
+  {
+   "id": "lem_partition",
+   "claim_id": "lem_partition",
+   "informal_statement": "Let $L, L' \\colon \\mathbb{N} \\to \\mathbb{R}$ satisfy the Gross–Zagier interface: for every $n \\ge 1$, if $L(n) = 0$ and $L'(n) \\neq 0$, then $E_n$ has a rational point with $y \\neq 0$. Let $U, U_{\\mathrm{nz}}, U_{\\mathrm{sm}}$ be finite sets of natural numbers such that every $n \\in U$ has $n \\ge 1$ and $U \\subseteq U_{\\mathrm{nz}} \\cup U_{\\mathrm{sm}}$. Suppose that every $n \\in U_{\\mathrm{nz}}$ admits $\\tilde{L}, B \\in \\mathbb{R}$ with $L(n) = 0$, $B \\ge 0$, $|L'(n) - \\tilde{L}| \\le B$, and $4B < |\\tilde{L}|$, and that every $n \\in U_{\\mathrm{sm}}$ passes the verified triangle checker `checkTriangleCert`. Then every $n \\in U$ is congruent and has a rational point on $E_n$ with $y \\neq 0$.",
+   "lean_theorem": "CongruentNumbers.t9a_finset_congruent_of_partition",
+   "lean_statement_sha256": "ccbb62bea6abca53e6c6719a0f03790a020c16d5f5533936a9b0968ed91bc656",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.t9a_finset_congruent_of_partition_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: positivity on S, S subset S_nonzero union S_small, GZKHypothesis L L, AnalyticSlopeCert on S_nonzero (L n = 0 plus enclosure B >= 0, |L n - L~| <= B, 4B < |L~|), checkTriangleCert on S_small -> IsCongruent and HasNonTwoTorsionPoint on S. Matches clause by clause."
+  },
+  {
+   "id": "t9a_congruent_of_inT9aClass_slope",
+   "claim_id": "t9a_congruent_of_inT9aClass_slope",
+   "informal_statement": "For any $n \\in T$, given the residue-sign vanishing interface (for every squarefree integer $m$ with $\\varepsilon(m) = -1$, $L(m) = 0$; discharging this for the true $L$-function requires both the external Birch–Stephens root-number formula and the functional equation), the Gross–Zagier interface, and real numbers $\\tilde{L}, B$ with $B \\ge 0$, $|L'(n) - \\tilde{L}| \\le B$, and $4B < |\\tilde{L}|$, the integer $n$ is congruent and $E_n$ has a rational point $(x, y)$ with $y \\neq 0$.",
+   "lean_theorem": "CongruentNumbers.t9a_congruent_of_inT9aClass_slope",
+   "lean_statement_sha256": "bd4bb9761659611e7e66a8501dae8f14d6b3da049c8940e0811cc9c9cadc145b",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.t9a_congruent_of_inT9aClass_slope_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: InT9aClass n, RootNumberVanishing L (squarefree m with rootNumberSign m = -1 gives L m = 0), GZKHypothesis L L, enclosure of L n with 4B < |L~| -> IsCongruent n and HasNonTwoTorsionPoint n. The claim states the same interfaces explicitly as hypotheses."
+  },
+  {
+   "id": "checkTriangleCert_sound",
+   "claim_id": "checkTriangleCert_sound",
+   "informal_statement": "For any natural number $n$ and rational right-triangle certificate `cert`, if `checkTriangleCert n cert = true`, then $n$ is congruent.",
+   "lean_theorem": "CongruentNumbers.checkTriangleCert_sound",
+   "lean_statement_sha256": "9ffb9c503c1247b86a42b7d85f24394b5ff53bd6be63ef6e9a7b8cdb51e06b80",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.checkTriangleCert_sound_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: checkTriangleCert n cert = true -> IsCongruent n. Checker clears denominators exactly (positivity, Pythagoras times (qa qb qc)^2, area pa pb = 2 n qa qb)."
+  },
+  {
+   "id": "checkTriangleCert_elliptic",
+   "claim_id": "checkTriangleCert_elliptic",
+   "informal_statement": "For any natural number $n$ and rational right-triangle certificate `cert`, if `checkTriangleCert n cert = true`, then $E_n$ has a rational point $(x, y)$ with $y \\neq 0$.",
+   "lean_theorem": "CongruentNumbers.checkTriangleCert_elliptic",
+   "lean_statement_sha256": "b9deb359100ad397609a58d0944e467ae0cb190f9cb125e591e17af578809c1d",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.checkTriangleCert_elliptic_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: checkTriangleCert n cert = true -> HasNonTwoTorsionPoint n."
+  },
+  {
+   "id": "prop_witnesses",
+   "claim_id": "prop_witnesses",
+   "informal_statement": "Each of the eight integers $20002710$, $20450390$, $20863254$, $20300694$, $20723701$, $21209893$, $22330205$, and $24424646$ lies in $T$, is congruent, and admits a rational point on $E_n$ with $y \\neq 0$.",
+   "lean_theorem": "CongruentNumbers.t9a_record_witnesses_certified",
+   "lean_statement_sha256": "c142875b57c4d687222ee8b7e7b124907496c5970e3195b51f4a26e43d3fc45e",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.t9a_record_witnesses_certified_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: the same eight literals, each InT9aClass, IsCongruent, HasNonTwoTorsionPoint. Recomputed: all eight in T and in smallList."
+  },
+  {
+   "id": "higham_prod_error_bound",
+   "claim_id": "higham_prod_error_bound",
+   "informal_statement": "For any $j \\in \\mathbb{N}$, real $u \\ge 0$ with $j u < 1$, and perturbations $\\delta \\colon \\mathbb{N} \\to \\mathbb{R}$ with $|\\delta_i| \\le u$ for all $i < j$, $|\\prod_{i < j} (1 + \\delta_i) - 1| \\le \\gamma_j(u)$.",
+   "lean_theorem": "CongruentNumbers.higham_prod_error_bound",
+   "lean_statement_sha256": "d8e28dfb539a76203a83a2df167efce199148f6ed9ac1ae2281644c387fe0c92",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.higham_prod_error_bound_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: 0 <= u, j u < 1, |delta_i| <= u for i < j -> |prod_{i<j}(1 + delta_i) - 1| <= highamGamma u j. Guard j u < 1 excludes the x/0 = 0 case."
+  },
+  {
+   "id": "higham_seq_sum_error_bound",
+   "claim_id": "higham_seq_sum_error_bound",
+   "informal_statement": "For any $n \\in \\mathbb{N}$, real $u \\ge 0$ with $n u < 1$, and sequences $x, s \\colon \\mathbb{N} \\to \\mathbb{R}$ satisfying $s_1 = x_0$ and $|s_{i+1} - (s_i + x_i)| \\le u |s_i + x_i|$ for all $1 \\le i \\le n$, $|s_{n+1} - \\sum_{i=0}^n x_i| \\le \\gamma_n(u) \\sum_{i=0}^n |x_i|$.",
+   "lean_theorem": "CongruentNumbers.higham_seq_sum_error_bound",
+   "lean_statement_sha256": "3f45986eac2e49c21bac7287c3209e3692d717d2cd481fec317d6a22c62d4d5b",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.higham_seq_sum_error_bound_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: 0 <= u, n u < 1, s 1 = x 0, per-step relative error <= u for 1 <= i <= n -> |s (n+1) - sum_{i<=n} x_i| <= gamma_n(u) sum |x_i|. Same index ranges as the claim."
+  },
+  {
+   "id": "horner4_rounding_bound",
+   "claim_id": "horner4_rounding_bound",
+   "informal_statement": "For any reals $u, d$ with $u \\ge 0$ and $8 u < 1$, coefficients $t \\colon \\mathrm{Fin}\\,5 \\to \\mathbb{R}$, and eight rounding perturbations $\\delta \\colon \\mathrm{Fin}\\,8 \\to \\mathbb{R}$ with $|\\delta_i| \\le u$, the rounded degree-4 Horner value satisfies $|\\text{\\texttt{horner4Rounded}}\\,t\\,d\\,\\delta - \\sum_{j=0}^4 t_j d^j| \\le \\gamma_8(u) \\sum_{j=0}^4 |t_j| |d|^j$.",
+   "lean_theorem": "CongruentNumbers.horner4_rounding_bound",
+   "lean_statement_sha256": "1df40222c28bfd8c258eb9091f8f1ce7a4682da4b9bc2c25d6ceea67be38f436",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.horner4_rounding_bound_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: 0 <= u, 8u < 1, |delta_i| <= u on Fin 8 -> |horner4Rounded t d delta - poly4 t d| <= gamma_8(u) sum |t_j| |d|^j. d is any real, as in the claim."
+  },
+  {
+   "id": "lem_eone_propagation_under_48",
+   "claim_id": "lem_eone_propagation_under_48",
+   "informal_statement": "For real scalars $x_{\\mathrm{ex}}, \\hat{x}, x_g, \\widehat{dx}, b_{\\mathrm{table}}, S_{\\mathrm{horner}}, b_{\\mathrm{tail}}, \\mathrm{Ein}_{\\mathrm{eval}}, \\mathrm{Ein}_{\\hat{x}}, E_{1,\\hat{x}}, E_{1,\\mathrm{ex}}, \\gamma_{\\mathrm{ex}}, \\hat{\\gamma}, \\mathrm{log}_{c,\\hat{}}, \\mathrm{log}_k, \\mathrm{log}_{\\hat{x}}, \\mathrm{fl\\_log}_c, \\mathrm{fl\\_log}_k, g_0, \\widehat{L} \\in \\mathbb{R}$, $\\delta_x \\colon \\mathbb{N} \\to \\mathbb{R}$, $t, c_{\\mathrm{tay}} \\colon \\mathrm{Fin}\\,5 \\to \\mathbb{R}$, and $\\delta_h \\colon \\mathrm{Fin}\\,8 \\to \\mathbb{R}$ satisfying: $0 < x_{\\mathrm{ex}}$, $\\hat{x} = x_{\\mathrm{ex}} \\prod_{i < 5} (1 + \\delta_{x,i})$, $|\\delta_{x,i}| \\le u$ for all $i < 5$, $|\\widehat{dx}| \\le D$, $|\\widehat{dx} - (\\hat{x} - x_g)| \\le 1 / 2^{61}$, $|\\delta_{h,i}| \\le u$ for all $i \\in \\mathrm{Fin}\\,8$, $\\sum_{j=0}^4 |t_j - c_{\\mathrm{tay},j}| D^j \\le b_{\\mathrm{table}}$, $\\sum_{j=0}^4 |t_j| D^j \\le S_{\\mathrm{horner}}$, $0 \\le b_{\\mathrm{tail}}$, $E_{1,\\hat{x}} = \\mathrm{Ein}_{\\hat{x}} - (\\gamma_{\\mathrm{ex}} + \\mathrm{log}_{\\hat{x}})$, $|\\text{\\texttt{poly4}}\\,c_{\\mathrm{tay}}\\,\\widehat{dx} - \\mathrm{Ein}_{\\mathrm{eval}}| \\le |\\widehat{dx}|^5 / (5 \\cdot 120)$, $|\\mathrm{Ein}_{\\mathrm{eval}} - \\mathrm{Ein}_{\\hat{x}}| \\le |\\widehat{dx} - (\\hat{x} - x_g)|$, $|E_{1,\\hat{x}} - E_{1,\\mathrm{ex}}| \\le |\\hat{x} - x_{\\mathrm{ex}}| / \\min(x_{\\mathrm{ex}}, \\hat{x})$, $|\\mathrm{log}_{\\hat{x}} - (\\mathrm{log}_{c,\\hat{}} + \\mathrm{log}_k)| \\le u$, $|\\mathrm{fl\\_log}_c - \\mathrm{log}_{c,\\hat{}}| \\le 1 / 2^{48}$, $|\\hat{\\gamma} - \\gamma_{\\mathrm{ex}}| \\le (58 / 100) u$, $|g_0 - (\\hat{\\gamma} + \\mathrm{fl\\_log}_c)| \\le 1 / 2^{49}$, $|\\mathrm{fl\\_log}_k - \\mathrm{log}_k| \\le 1 / 2^{48}$, and $|\\widehat{L} - (g_0 + \\mathrm{fl\\_log}_k)| \\le 1 / 2^{49}$, we have $|(\\text{\\texttt{horner4Rounded}}\\,t\\,\\widehat{dx}\\,\\delta_h - \\widehat{L}) - E_{1,\\mathrm{ex}}| \\le \\text{\\texttt{e1SevenPartBudget}}\\,b_{\\mathrm{table}}\\,S_{\\mathrm{horner}}\\,b_{\\mathrm{tail}}$.",
+   "lean_theorem": "CongruentNumbers.lem_eone_propagation_under_48",
+   "lean_statement_sha256": "a63119c4c3bf678b79e671521574e800f032c0118b183403a1941fcc4fad71f4",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.lem_eone_propagation_under_48_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: all 19 hypotheses of the claim, with u = unitRoundoff and D = e1HalfStep, conclude |(horner4Rounded t dx_hat deltah - L_hat) - E1_xex| <= e1SevenPartBudget b_table S_horner b_tail. No x_hat < 48 guard in Lean or in the claim (the statement is more general than the branch it serves). Analytic facts enter only as hypotheses on abstract reals; their discharge is inputs (a)-(e) of BARRIERS.md section 4."
+  },
+  {
+   "id": "lem_eone_tail_arg_bound",
+   "claim_id": "lem_eone_tail_arg_bound",
+   "informal_statement": "For reals $x_{\\mathrm{ex}}, \\hat{x} \\in \\mathbb{R}$ and $\\delta_x \\colon \\mathbb{N} \\to \\mathbb{R}$ with $0 < x_{\\mathrm{ex}}$, $\\hat{x} = x_{\\mathrm{ex}} \\prod_{i < 5} (1 + \\delta_{x,i})$, $|\\delta_{x,i}| \\le u$ for all $i < 5$, and $48 \\le \\hat{x}$, we have $48 (1 - 6 u) \\le x_{\\mathrm{ex}}$ and $4799 / 100 < x_{\\mathrm{ex}}$.",
+   "lean_theorem": "CongruentNumbers.lem_eone_tail_arg_bound",
+   "lean_statement_sha256": "bccebaf9219ce733c4cd82bf7025d5b5632470e6911b513ec0132e48f76a6f59",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.lem_eone_tail_arg_bound_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: 0 < x_ex, x_hat = x_ex prod_{i<5}(1 + deltax_i), |deltax_i| <= u, 48 <= x_hat -> 48(1 - 6u) <= x_ex and 4799/100 < x_ex. Recomputed exactly: worst case x_ex = 48/(1+u)^5 >= 48(1 - 6u) > 47.99."
+  },
+  {
+   "id": "lem_eone_budget_le_eps",
+   "claim_id": "lem_eone_budget_le_eps",
+   "informal_statement": "For reals $b_{\\mathrm{table}}, S_{\\mathrm{horner}}, b_{\\mathrm{tail}} \\in \\mathbb{R}$ with $b_{\\mathrm{table}} \\le 1076 / 10^{18}$, $S_{\\mathrm{horner}} \\le 44485 / 10000$, and $b_{\\mathrm{tail}} \\le 3 / 10^{23}$, the seven-component budget satisfies $\\text{\\texttt{e1SevenPartBudget}}\\,b_{\\mathrm{table}}\\,S_{\\mathrm{horner}}\\,b_{\\mathrm{tail}} \\le 1794 / 10^{17}$ and $\\text{\\texttt{e1SevenPartBudget}}\\,b_{\\mathrm{table}}\\,S_{\\mathrm{horner}}\\,b_{\\mathrm{tail}} \\le \\varepsilon_{E_1}$.",
+   "lean_theorem": "CongruentNumbers.lem_eone_budget_le_eps",
+   "lean_statement_sha256": "8729dff0653e372ec85fbe3942a811635e3aa2e18127c5dbbd6bb3e0bf27ed5d",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.lem_eone_budget_le_eps_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: b_table <= 1076e-18, S_horner <= 4.4485, b_tail <= 3e-23 -> budget <= 1794e-17 and budget <= e1Eps. Recomputed with exact rationals: budget at the bounds = 1.79319877e-14, margin 8.01e-18; budget is affine with positive coefficients."
+  },
+  {
+   "id": "two_level_block_sum_error_bound",
+   "claim_id": "two_level_block_sum_error_bound",
+   "informal_statement": "For a finite index set $B \\subset \\mathbb{N}$, functions $E_{\\mathrm{blk}}, M_{\\mathrm{blk}}, S_{\\mathrm{blk}} \\colon \\mathbb{N} \\to \\mathbb{R}$, and reals $S, \\gamma_{\\mathrm{in}}, \\gamma_{\\mathrm{out}} \\in \\mathbb{R}$ with $0 \\le \\gamma_{\\mathrm{out}}$, $|E_{\\mathrm{blk}}(b)| \\le M_{\\mathrm{blk}}(b)$ and $|S_{\\mathrm{blk}}(b) - E_{\\mathrm{blk}}(b)| \\le \\gamma_{\\mathrm{in}} M_{\\mathrm{blk}}(b)$ for all $b \\in B$, and $|S - \\sum_{b \\in B} S_{\\mathrm{blk}}(b)| \\le \\gamma_{\\mathrm{out}} \\sum_{b \\in B} |S_{\\mathrm{blk}}(b)|$, we have $|S - \\sum_{b \\in B} E_{\\mathrm{blk}}(b)| \\le (\\gamma_{\\mathrm{out}} (1 + \\gamma_{\\mathrm{in}}) + \\gamma_{\\mathrm{in}}) \\sum_{b \\in B} M_{\\mathrm{blk}}(b)$.",
+   "lean_theorem": "CongruentNumbers.two_level_block_sum_error_bound",
+   "lean_statement_sha256": "191d5e32c30a21667b6f34f711a00f7ec2f4c0e1cda66bdbb81c59d4ae354847",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.two_level_block_sum_error_bound_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean: 0 <= gamma_out, |E_blk b| <= M_blk b, |S_blk b - E_blk b| <= gamma_in M_blk b on B, outer bound -> |S - sum E_blk| <= (gamma_out(1 + gamma_in) + gamma_in) sum M_blk. Same hypotheses as the claim (no sign condition on gamma_in in either; harmless)."
+  },
+  {
+   "id": "lem_round_propagation",
+   "claim_id": "lem_round_propagation",
+   "informal_statement": "For a finite index set $I \\subset \\mathbb{N}$, $\\beta \\in \\mathbb{N}$, reals $u, \\varepsilon, W^*, A^*, S, d, \\ell_1 \\in \\mathbb{R}$, and functions $\\chi, w, E, v, \\theta, t \\colon \\mathbb{N} \\to \\mathbb{R}$ satisfying $0 \\le u$, $1023 u < 1$, $(\\beta + 1) u < 1$, $0 \\le \\varepsilon$, $|\\chi_k| \\le 1$, $0 \\le E_k$, $|v_k - E_k| \\le \\varepsilon$, $|\\theta_k| \\le \\gamma_3(u)$, and $t_k = \\chi_k w_k v_k (1 + \\theta_k)$ for all $k \\in I$, together with $\\sum_{k \\in I} |w_k| \\le W^*$, $\\sum_{k \\in I} |w_k| E_k \\le A^*$, $|S - \\sum_{k \\in I} t_k| \\le \\rho(u, \\beta) \\sum_{k \\in I} |t_k|$, $|d - 2 S| \\le u |d|$, and $|\\ell_1 - d| \\le (1 / 10^{16}) |\\ell_1|$, we have $|\\ell_1 - 2 \\sum_{k \\in I} \\chi_k w_k E_k| \\le R^\\#(u, \\varepsilon, W^*, A^*, \\ell_1, \\beta)$.",
+   "lean_theorem": "CongruentNumbers.lem_round_propagation",
+   "lean_statement_sha256": "a1edbf7c06a8db34dc749f068898ee166fe99c964b16afa46fbe464ab849fa34",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.lem_round_propagation_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean hypotheses equal the claim hypotheses (order differs only); conclusion |l1 - 2 sum chi w E| <= roundBound u eps W* A* l1 beta = R#(u, eps, W*, A*, l1, beta)."
+  },
+  {
+   "id": "lem_round_of_e1_bound",
+   "claim_id": "lem_round_of_e1_bound",
+   "informal_statement": "For a finite index set $I \\subset \\mathbb{N}$, $\\beta \\in \\mathbb{N}$, reals $u, \\varepsilon, W^*, E_{\\max}, S, d, \\ell_1 \\in \\mathbb{R}$, functions $\\chi, w, E, v, t \\colon \\mathbb{N} \\to \\mathbb{R}$, and $\\delta \\colon \\mathbb{N} \\to \\mathbb{N} \\to \\mathbb{R}$ satisfying $0 \\le u$, $1023 u < 1$, $(\\beta + 1) u < 1$, $0 \\le \\varepsilon$, $0 \\le E_{\\max}$, $|\\chi_k| \\le 1$, $0 \\le E_k \\le E_{\\max}$, $|v_k - E_k| \\le \\varepsilon$, $|\\delta_{k,i}| \\le u$ for all $i < 3$, and $t_k = \\chi_k w_k v_k \\prod_{i < 3} (1 + \\delta_{k,i})$ for all $k \\in I$, together with $\\sum_{k \\in I} |w_k| \\le W^*$, $|S - \\sum_{k \\in I} t_k| \\le \\rho(u, \\beta) \\sum_{k \\in I} |t_k|$, $|d - 2 S| \\le u |d|$, and $|\\ell_1 - d| \\le (1 / 10^{16}) |\\ell_1|$, we have $|\\ell_1 - 2 \\sum_{k \\in I} \\chi_k w_k E_k| \\le R^\\#(u, \\varepsilon, W^*, E_{\\max} W^*, \\ell_1, \\beta)$.",
+   "lean_theorem": "CongruentNumbers.lem_round_of_e1_bound",
+   "lean_statement_sha256": "0f091c204b621650c3aa2251a4044d259dc243917bbfc7f41df897cd78702adb",
+   "fidelity": "exact",
+   "is_main": false,
+   "nonvacuous_witness": "CongruentNumbers.Sanity.lem_round_of_e1_bound_nonvacuous",
+   "outside_lean_class": "",
+   "outside_lean_barrier": "",
+   "notes": "Lean hypotheses equal the claim hypotheses (0 <= E_k <= E_max, three per-term roundings as a product); conclusion bound roundBound with A* = E_max W*."
+  },
+  {
+   "id": "thm_main",
+   "claim_id": "thm_main",
+   "informal_statement": "Assume Hypothesis (H) on the recorded C run: (a) every call to C `log` returned a binary64 value within $1$ ulp of the exact natural logarithm, and (b) the startup Taylor table of $\\operatorname{Ein}$ matches `grid-fma.tsv`. Then every integer $n \\in T$ is congruent, and for each of the $758{,}517$ integers $n \\in T \\setminus S$, $L'(E_n, 1) \\neq 0$ and $E_n(\\mathbb{Q})$ contains a point of infinite order.",
+   "lean_theorem": "",
+   "lean_statement_sha256": "",
+   "fidelity": "unformalized",
+   "is_main": false,
+   "nonvacuous_witness": "",
+   "outside_lean_class": "external_literature_not_in_mathlib",
+   "outside_lean_barrier": "Irreducible external barriers: modularity (Breuil-Conrad-Diamond-Taylor 2001), the Birch-Stephens root-number formula, the functional equation, Gross-Zagier (1986) and the Cremona / Rubin-Silverberg series are not in Mathlib; the 758,517-curve run (9,825.7 s on 32 cores, at most 87.34 core-hours, C binary64/x87 under Hypothesis (H)) is run-scale computation outside the kernel. The Lean side supplies the 1,406-integer certificate, the partition and slope-bridge assembly, and the Lemma 14/15 real-inequality propagation.",
+   "notes": "Outside the Lean kernel; documented in BARRIERS.md."
+  },
+  {
+   "id": "prop_chain",
+   "claim_id": "prop_chain",
+   "informal_statement": "Let $n \\ge 1$ be a squarefree integer with $n \\equiv 5, 6,$ or $7 \\pmod 8$. If $L'(E_n, 1) \\neq 0$, then $E_n(\\mathbb{Q})$ contains a point of infinite order, and $n$ is congruent.",
+   "lean_theorem": "",
+   "lean_statement_sha256": "",
+   "fidelity": "unformalized",
+   "is_main": false,
+   "nonvacuous_witness": "",
+   "outside_lean_class": "external_literature_not_in_mathlib",
+   "outside_lean_barrier": "Irreducible external barrier: modularity, the Birch-Stephens root number w(E_n) = -1 for squarefree n = 5, 6, 7 (mod 8), root-number vanishing, and Gross-Zagier (1986) are not in Mathlib; carried in Lean only through the explicit RootNumberVanishing and GZKHypothesis interfaces.",
+   "notes": "Outside the Lean kernel; documented in BARRIERS.md."
+  },
+  {
+   "id": "prop_series",
+   "claim_id": "prop_series",
+   "informal_statement": "Let $n \\ge 1$ be squarefree with $n \\equiv 5, 6,$ or $7 \\pmod 8$. Then $L'(E_n, 1) = 2 \\sum_{k \\ge 1} (\\chi(k) a_k(E_1) / k) E_1(ck)$.",
+   "lean_theorem": "",
+   "lean_statement_sha256": "",
+   "fidelity": "unformalized",
+   "is_main": false,
+   "nonvacuous_witness": "",
+   "outside_lean_class": "external_literature_not_in_mathlib",
+   "outside_lean_barrier": "Irreducible external barrier: modularity of E_n, Cremona (1997) eq. (2.8.6) and Prop. 2.13.1, and Rubin-Silverberg (2009) Thm 5.6 are not in Mathlib.",
+   "notes": "Outside the Lean kernel; documented in BARRIERS.md."
+  },
+  {
+   "id": "lem_eone",
+   "claim_id": "lem_eone",
+   "informal_statement": "Assume Hypothesis (H). For every $n \\in T$ of the recorded run and every summed index $k$, the computed exponential integral approximation satisfies $|v_k - E_1(ck)| \\le 4 \\cdot 10^{-14}$. (The real-inequality 7-part error propagation and `grid-fma.tsv` budget check are proved in pure-kernel Lean 4 via `lem_eone_propagation_under_48`, `lem_eone_tail_arg_bound`, and `lem_eone_budget_le_eps`; binary disassembly, C `libm` `log`, 6,145-node grid auditing, and the unformalized elementary exponential-integral real-analysis inputs — $E_1 = \\operatorname{Ein} - \\gamma - \\log$, the Taylor/Lipschitz bounds for $\\operatorname{Ein}$ and $E_1$, and $E_1(x) \\le 3 \\cdot 10^{-23}$ for $x > 47.99$ — remain outside Lean, as detailed in `BARRIERS.md` §4.)",
+   "lean_theorem": "",
+   "lean_statement_sha256": "",
+   "fidelity": "unformalized",
+   "is_main": false,
+   "nonvacuous_witness": "",
+   "outside_lean_class": "external_compute_scale",
+   "outside_lean_barrier": "Irreducible external machine/binary/grid barrier: ELF disassembly of the compiled binary, Hypothesis (H)(a) that libm log is within 1 ulp, Hypothesis (H)(b) that the startup Ein table matches the 6,145-node grid-fma.tsv, and the 6,145 x 5 reference-table audit. Also unformalized (non-main hardening debt, not an irreducible barrier): elementary real-analysis inputs (a) E_1 = Ein - gamma - log, (b) the degree-4 Taylor remainder for Ein, (c) |Ein'| <= 1, (d) |x E_1'(x)| <= 1 mean-value bound, (e) E_1(x) <= 3e-23 for x > 47.99 (BARRIERS.md section 4). The real-inequality propagation itself is proved in Lean (lem_eone_propagation_under_48, lem_eone_tail_arg_bound, lem_eone_budget_le_eps).",
+   "notes": "Outside the Lean kernel; documented in BARRIERS.md."
+  },
+  {
+   "id": "lem_round",
+   "claim_id": "lem_round",
+   "informal_statement": "Assume Hypothesis (H). For a number $n$ of the recorded run with truncation point $K$, summed term count $m$, block count $\\beta = \\lfloor m / 1024 \\rfloor$, printed value $\\ell_1$, and bounds $\\lambda \\ge \\log K$ and $\\mu \\ge \\log(1/c)$, $|\\ell_1 - 2 \\sum_{k \\le K} (\\chi(k) a_k(E_1) / k) E_1(ck)| \\le R^\\#$. (The real-arithmetic rounding, two-level block-summation, cast/printing, and $R^\\#$ propagation algebra are proved in pure-kernel Lean 4 via `two_level_block_sum_error_bound`, `lem_round_propagation`, and `lem_round_of_e1_bound`; ELF binary disassembly, Hypothesis (H), run-scale C execution, and the unformalized elementary real-analysis inputs — $0 \\le E_1(ck) \\le \\mu + e^{-1}$, the Lemma 14 analytic inputs, and the lattice-point weight bound $W^*$ — remain outside Lean, as detailed in `BARRIERS.md` §5.)",
+   "lean_theorem": "",
+   "lean_statement_sha256": "",
+   "fidelity": "unformalized",
+   "is_main": false,
+   "nonvacuous_witness": "",
+   "outside_lean_class": "external_compute_scale",
+   "outside_lean_barrier": "Irreducible external binary/run-scale barrier: ELF disassembly (SSE2 binary64 blocks, x87 outer accumulation), Hypothesis (H), and the C summation over all 759,923 curves. Also unformalized (non-main hardening debt, not an irreducible barrier): input (f) 0 <= E_1(ck) <= mu + e^-1, the Lemma 14 inputs (a)-(e), and the lattice-point weight bound W* shared with lem_tail (BARRIERS.md sections 5-6). The rounding, block-summation, cast/printing and R# algebra is proved in Lean (two_level_block_sum_error_bound, lem_round_propagation, lem_round_of_e1_bound).",
+   "notes": "Outside the Lean kernel; documented in BARRIERS.md."
+  }
+ ],
+ "out_of_scope_note": "lem_tail and the elementary real-analysis inputs (a)-(f) on E_1/Ein ((a) E_1 = Ein - gamma - log, (b) Taylor remainder for Ein, (c) |Ein'| <= 1, (d) the E_1 mean-value bound, (e) E_1(x) <= 3e-23 for x > 47.99, (f) 0 <= E_1(ck) <= mu + e^-1), plus the lattice-point weight bound W*, are documented in BARRIERS.md sections 4-6 as open non-main Mathlib real-analysis hardening debt, not as irreducible external barriers. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+ "footgun_signoffs": [
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.AnalyticSlopeCert",
+   "status": "benign",
+   "justification": "Static false positive: L n - L_approx is subtraction in R, not N."
+  },
+  {
+   "kind": "modulo_operator",
+   "declaration": "CongruentNumbers.InT9aClass",
+   "status": "benign",
+   "justification": "n % 8 and n % 16 on N with nonzero constant moduli; exactly the residue classes 5 (mod 8) and 6 (mod 16) of the claim (14 mod 16 excluded)."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.IsCongruent",
+   "status": "benign",
+   "justification": "a * b / 2 in Q divides by the literal 2; never zero."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.IsThreeSquaresAP",
+   "status": "benign",
+   "justification": "Static false positive: s^2 - r^2 and t^2 - s^2 are in Q after the explicit cast of n."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.OnCurve",
+   "status": "benign",
+   "justification": "Static false positive: x^3 - (n : Q)^2 x is subtraction in Q."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.e1Eps",
+   "status": "benign",
+   "justification": "4 / 10^14 over R with Nat-cast literals; denominator is a nonzero constant."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.e1HalfStep",
+   "status": "benign",
+   "justification": "1/256 + 1/2^47; constant nonzero denominators."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.e1SevenPartBudget",
+   "status": "benign",
+   "justification": "Constant denominators (600, 2^48, 100, 2^61); the gamma_5 and gamma_8 subterms at u = 2^-53 have denominators 1 - 5u > 0 and 1 - 8u > 0."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.highamGamma",
+   "status": "benign",
+   "justification": "j u / (1 - j u): the x/0 = 0 convention would fire at j u = 1, but every compared theorem using a variable u assumes j u < 1, 8u < 1, 1023u < 1 or (beta+1)u < 1, and every use at u = unitRoundoff has 1 - j u > 0. Guarded at every use."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.highamGamma",
+   "status": "benign",
+   "justification": "Static false positive: 1 - (j : R) u is subtraction in R after the cast of j."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.higham_prod_error_bound",
+   "status": "benign",
+   "justification": "Static false positive: prod - 1 is subtraction in R."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.higham_seq_sum_error_bound",
+   "status": "benign",
+   "justification": "Static false positive: s (i+1) - (s i + x i) and s (n+1) - sum are in R; indices use only i + 1 and n + 1 (no N subtraction)."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.horner4_rounding_bound",
+   "status": "benign",
+   "justification": "Static false positive: horner4Rounded - poly4 is subtraction in R."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.lem_eone_budget_le_eps",
+   "status": "benign",
+   "justification": "Only constant denominators (10^18, 10^4, 10^23, 10^17)."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.lem_eone_propagation_under_48",
+   "status": "benign",
+   "justification": "Constant denominators plus / min x_ex x_hat in hE1_lip; min x_ex x_hat > 0 because x_ex > 0 and each 1 + deltax_i >= 1 - 2^-53 > 0, so the hypothesis cannot be trivialized by x/0 = 0."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.lem_eone_propagation_under_48",
+   "status": "benign",
+   "justification": "Static false positive: every difference (dx_hat - (x_hat - x_g), E1_xhat - E1_xex, etc.) is in R."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.lem_eone_tail_arg_bound",
+   "status": "benign",
+   "justification": "Only 4799/100; constant denominator."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.lem_eone_tail_arg_bound",
+   "status": "benign",
+   "justification": "Static false positive: 1 - 6 unitRoundoff is in R."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.lem_round_of_e1_bound",
+   "status": "benign",
+   "justification": "1/10^16 constant; the highamGamma denominators in roundRho/roundBound (indices 3, beta+1, 1023) are positive under 1023u < 1 and (beta+1)u < 1."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.lem_round_of_e1_bound",
+   "status": "benign",
+   "justification": "Static false positive: v k - E k, S - sum, d - 2S, l1 - d are in R."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.lem_round_propagation",
+   "status": "benign",
+   "justification": "1/10^16 constant; highamGamma denominators guarded by 1023u < 1 and (beta+1)u < 1 (3 <= 1023)."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.lem_round_propagation",
+   "status": "benign",
+   "justification": "Static false positive: v k - E k, S - sum, d - 2S, l1 - d are in R."
+  },
+  {
+   "kind": "modulo_operator",
+   "declaration": "CongruentNumbers.rootNumberSign",
+   "status": "benign",
+   "justification": "n % 8 on N with nonzero constant modulus; a pure residue case split matching epsilon(n)."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.rootNumberSign",
+   "status": "benign",
+   "justification": "Static false positive: the -1 is integer negation in Z; no subtraction occurs."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.roundBound",
+   "status": "benign",
+   "justification": "1/10^16 constant; inherits the highamGamma guard, which both theorems using roundBound supply."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.t9a_congruent_of_inT9aClass_slope",
+   "status": "benign",
+   "justification": "Static false positive: L n - L_approx is subtraction in R."
+  },
+  {
+   "kind": "nat_truncating_sub",
+   "declaration": "CongruentNumbers.two_level_block_sum_error_bound",
+   "status": "benign",
+   "justification": "Static false positive: S_blk b - E_blk b and S - sums are in R."
+  },
+  {
+   "kind": "division_operator",
+   "declaration": "CongruentNumbers.unitRoundoff",
+   "status": "benign",
+   "justification": "1 / 2^53; constant nonzero denominator."
+  }
+ ]
+}

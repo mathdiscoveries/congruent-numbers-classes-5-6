@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Congruent Numbers in Classes 5 (mod 8) and 6 (mod 16) on (20,000,000, 25,000,000): Kernel Triangle Certification and Algebraic Foundations"
+  description: >-
+    A positive integer n is congruent if it is the area of a rational right triangle. Let T be
+    the 759,923 squarefree integers in (20,000,000, 25,000,000) with n = 5 (mod 8) or n = 6
+    (mod 16), and let S be the 1,406 small-slope integers of T. This Lean 4 + Mathlib
+    formalization proves unconditionally inside the pure kernel that every n in S lies in T, is
+    congruent, and admits a non-2-torsion rational point on E_n : y^2 = x^3 - n^2 x (covering 1
+    of 2 main results and 8 of 14 paper claims fully, plus the real-arithmetic error-propagation
+    algebra of Lemmas 14 and 15, with zero sorry and zero native_decide). It also formalizes
+    the elliptic-curve and three-squares-AP equivalences, 2-torsion classification,
+    square-factor invariance, Fermat's non-congruence of 1 and 2, the mod-8 residue sign
+    condition on T, the |L_approx| > 4B test, finite-set partition assembly, triangle checker
+    soundness, eight record witnesses, and Higham/Horner/block-summation rounding propagation.
+    The complementary 758,517-curve analytic track rests on modularity, Birch-Stephens,
+    Gross-Zagier, and run-scale computation outside Lean.
+    https://mathdiscoveries.org/results/congruent-numbers-classes-5-6
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11G05", "11G40", "11Y50", "68V20"]
+
+sources:
+  - title: "Every Squarefree n ≡ 5 (mod 8) or 6 (mod 16) in (2·10^7, 2.5·10^7) Is Congruent, Under a Hypothesis"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/congruent-numbers-classes-5-6"
+    type: paper
+    location: "https://mathdiscoveries.org/results/congruent-numbers-classes-5-6"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves the algebraic foundations, error-margin and partition assembly lemmas, real-arithmetic error-propagation steps of Lemmas 14 and 15, eight record witnesses, and the unconditional 1,406-curve kernel certificate S formalized here, alongside the external 758,517-curve analytic track. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "On the modularity of elliptic curves over Q: wild 3-adic exercises"
+    authors:
+      - "Christophe Breuil"
+      - "Brian Conrad"
+      - "Fred Diamond"
+      - "Richard Taylor"
+    id: "doi:10.1090/S0894-0347-01-00370-8"
+    type: paper
+    location: "J. Amer. Math. Soc. 14 (2001), 843-939"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Modularity of elliptic curves over Q (Theorem A), supplying the analytic modularity step outside Lean for the 758,517-curve analytic track of the companion paper."
+  - title: "Heegner points and derivatives of L-series"
+    authors:
+      - "Benedict H. Gross"
+      - "Don B. Zagier"
+    id: "doi:10.1007/BF01388809"
+    type: paper
+    location: "Invent. Math. 84 (1986), 225-320"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Chapter I, Section 7, Theorem (7.3), clause 1, supplying the external Gross-Zagier interface parameterized as GZKHypothesis in t9a_finset_congruent_of_partition and t9a_congruent_of_inT9aClass_slope."
+  - title: "Curves Dy^2 = x^3 - x of odd analytic rank"
+    authors:
+      - "Noam D. Elkies"
+    id: "doi:10.1007/3-540-45455-1_20"
+    type: paper
+    location: "Algorithmic Number Theory (ANTS-V), LNCS 2369 (2002), 244-251"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior computational verification for |D| < 10^6 in classes 5, 6, 7 (mod 8) and global root-number sign -1 for squarefree n = 5, 6, 7 (mod 8)."
+  - title: "On elliptic curves and random matrix theory"
+    authors:
+      - "Mark Watkins"
+    id: "doi:10.5802/jtnb.653"
+    type: paper
+    location: "J. Theor. Nombres Bordeaux 20 (2008), 829-845"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Section 3.3 (with T. A. Fisher) extends positive-rank certification to 10^9 for ordinary Heegner classes 7 (mod 8) and 14 (mod 16), leaving classes 5 (mod 8) and 6 (mod 16) above 10^6."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (26 compared theorems in Challenge.lean, zero sorry, zero native_decide, standard axioms only). Proves 1 of 2 main results (thm_exact: unconditional kernel certification of all 1,406 small-slope integers of S via explicit rational triangles) and 8 of 14 companion-paper claims fully in the pure kernel, plus the real-arithmetic error-budget and rounding-propagation algebra of Lemmas 14 and 15 (24 compared theorems unconditional; 2 conditional on explicit analytic interfaces), Fermat's non-congruence of 1 and 2, the mod-8 residue sign condition on T (n = 5 or 6 mod 8), and triangle checker soundness. The remaining main result (thm_main, the 758,517-curve analytic slope track under Hypothesis (H)) rests on external literature (modularity, Birch-Stephens, Gross-Zagier, Cremona, Rubin-Silverberg) and run-scale floating-point computation outside Lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical verification, fidelity auditing, and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud batch VM"
+      prompting_notes: "Pure-kernel Lean 4 formalization of algebraic congruent-number foundations, triangle certificate checker, 1,406-curve small-slope certificate, and Lemma 14/15 error-budget and rounding propagation."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Partial coverage of the companion paper (1 of 2 main results and 8 of 14 total claims fully in pure-kernel Lean 4, plus the real-arithmetic error-propagation algebra of Lemmas 14 and 15; see CongruentNumbers/BARRIERS.md). Theorem 1 (thm_main, the 758,517-curve analytic track on T \\ S under Hypothesis (H)), Propositions 11-12 (modularity, Birch-Stephens root-number formula, Gross-Zagier, and L'(E_n, 1) series), and the machine/binary/grid portions of Lemmas 14-15 lie outside Lean due to external literature not in Mathlib and run-scale computation; the elementary exponential-integral real-analysis inputs (a)-(f) of Lemmas 14-15 (E_1 = Ein - gamma - log, Taylor/Lipschitz/tail bounds for Ein and E_1, and 0 <= E_1(ck) <= mu + e^-1), the lattice-point weight bound W*, and the non-main analytic tail bound (lem_tail) also remain outside Lean as non-main hardening debt. Every one of the 26 compared theorems in Challenge.lean is proved in the pure Lean 4 kernel with standard axioms only (24 unconditional, including small_set_certified and the Lemma 14/15 propagation theorems, and 2 conditional on explicit analytic interface hypotheses)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via CongruentNumbers/Verify.lean (zero sorry, zero native_decide, standard axioms only), 26-theorem Comparator kernel-Expr check, and blind cross-family statement-fidelity auditing. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "CongruentNumbers"
+  theorems:
+    - name: "small_set_certified"
+      informal: "Theorem 2 (thm_exact, main result): every integer n in the 1,406-element list S (smallList) belongs to T, is congruent, and admits a rational point (x, y) on E_n with y != 0."
+    - name: "smallList_length"
+      informal: "Theorem 2a: smallList has exact length 1,406."
+    - name: "smallList_sorted"
+      informal: "Theorem 2b: smallList is pairwise strictly increasing."
+    - name: "smallList_nodup"
+      informal: "Theorem 2c: smallList has no duplicate entries."
+    - name: "congruent_iff_elliptic_point"
+      informal: "Lemma 1 (lem_bij): for every n >= 1, n is congruent if and only if E_n : y^2 = x^3 - n^2 x has a rational point (x, y) with y != 0."
+    - name: "congruent_iff_three_squares_ap"
+      informal: "Lemma 2 (lem_ap): for every n >= 1, n is congruent if and only if n is the common difference of three positive rational squares in arithmetic progression."
+    - name: "two_torsion_classification"
+      informal: "Lemma 3 (lem_torsion): for every n >= 1 and rational point (x, y) on E_n, y = 0 if and only if x in {0, n, -n}."
+    - name: "isCongruent_mul_sq_iff"
+      informal: "Lemma 4 (lem_scale): for every natural number n and k >= 1, n * k^2 is congruent if and only if n is congruent."
+    - name: "not_isCongruent_one"
+      informal: "Fermat's right-triangle theorem: 1 is not a congruent number."
+    - name: "not_isCongruent_two"
+      informal: "2 is not a congruent number."
+    - name: "rootNumberSign_eq_neg_one_of_inT9aClass"
+      informal: "Every n in T satisfies the mod-8 residue sign condition rootNumberSign n = -1 (n = 5 or 6 mod 8)."
+    - name: "lprime_flag_threshold_sound"
+      informal: "Lemma 5 (lem_flag): for real L, L~, B with B >= 0, |L - L~| <= B, and 4B < |L~|, we have L != 0 and 3B < |L|."
+    - name: "t9a_finset_congruent_of_partition"
+      informal: "Lemma 6 (lem_partition): finite-set partition assembly lifting GZKHypothesis + AnalyticSlopeCert on S_nonzero and checkTriangleCert on S_small to congruence and a non-2-torsion point on every n in S."
+    - name: "t9a_congruent_of_inT9aClass_slope"
+      informal: "InT9aClass analytic-slope bridge: combining InT9aClass n, the residue-sign vanishing interface RootNumberVanishing L (rootNumberSign m = -1 => L m = 0 on squarefree m), GZKHypothesis L L', and |L'_approx| > 4B proves IsCongruent n and HasNonTwoTorsionPoint n."
+    - name: "checkTriangleCert_sound"
+      informal: "Soundness of checkTriangleCert: every accepted rational right-triangle certificate proves IsCongruent n."
+    - name: "checkTriangleCert_elliptic"
+      informal: "Elliptic soundness of checkTriangleCert: every accepted rational right-triangle certificate proves HasNonTwoTorsionPoint n."
+    - name: "t9a_record_witnesses_certified"
+      informal: "Proposition 3 (prop_witnesses): independent kernel certification of eight record witnesses (20002710, 20450390, 20863254, 20300694, 20723701, 21209893, 22330205, 24424646) in T."
+    - name: "higham_prod_error_bound"
+      informal: "Higham product rounding bound: j elementary relative roundings |delta_i| <= u (0 <= u, j*u < 1) satisfy |prod (1 + delta_i) - 1| <= gamma_j(u)."
+    - name: "higham_seq_sum_error_bound"
+      informal: "Higham sequential summation bound: left-to-right summation of n + 1 terms with relative error <= u per addition incurs absolute error <= gamma_n(u) * sum |x_i|."
+    - name: "horner4_rounding_bound"
+      informal: "Degree-4 Horner rounding bound: 8 elementary roundings |delta_i| <= u (8*u < 1) incur error <= gamma_8(u) * sum_{j=0}^4 |t_j| |d|^j."
+    - name: "lem_eone_propagation_under_48"
+      informal: "Lemma 14 (lem_eone) evaluation-branch propagation: combines the 7 per-component real error bounds used on the x_hat < 48 branch (with no explicit x_hat < 48 guard required in Lean) into e1SevenPartBudget."
+    - name: "lem_eone_tail_arg_bound"
+      informal: "Lemma 14 (lem_eone) truncation-branch argument bound: 5-rounding x_hat >= 48 implies exact argument x_ex >= 48 * (1 - 6*u) > 47.99."
+    - name: "lem_eone_budget_le_eps"
+      informal: "Lemma 14 (lem_eone) grid-fma.tsv budget verification: b_table <= 1.076e-15, S_horner <= 4.4485, and b_tail <= 3e-23 imply e1SevenPartBudget <= 1.794e-14 <= 4e-14 = e1Eps."
+    - name: "two_level_block_sum_error_bound"
+      informal: "Lemma 15 (lem_round) two-level block summation absolute error bound: inner error gamma_in and outer error gamma_out yield |S - sum E_blk| <= (gamma_out * (1 + gamma_in) + gamma_in) * sum M_blk."
+    - name: "lem_round_propagation"
+      informal: "Lemma 15 (lem_round) rounding-error propagation: combines per-term E_1 error <= eps, 3-rounding perturbation <= gamma_3(u), weight/weighted sums <= W*, A*, two-level summation error <= rho * sum |t_k|, binary64 cast |d - 2S| <= u |d|, and 17-digit formatting |l1 - d| <= 10^-16 |l1| into |l1 - 2 sum chi_k w_k E_k| <= R#."
+    - name: "lem_round_of_e1_bound"
+      informal: "Lemma 15 (lem_round) end-to-end specialization from 0 <= E_k <= E_max (giving A* = E_max * W*) and 3 elementary per-term roundings |delta_{k,i}| <= u."

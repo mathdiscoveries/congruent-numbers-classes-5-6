@@ -1,0 +1,531 @@
+{
+  "definitions": [
+    {
+      "equations": [
+        {
+          "name": "CongruentNumbers.AnalyticSlopeCert.eq_1",
+          "statement": "∀ (L L' : ℕ → ℝ) (n : ℕ), CongruentNumbers.AnalyticSlopeCert L L' n = (L n = 0 ∧ ∃ (L'_approx : ℝ) (B : ℝ), 0 ≤ B ∧ |L' n - L'_approx| ≤ B ∧ 4 * B < |L'_approx|)"
+        }
+      ],
+      "kind": "def",
+      "name": "CongruentNumbers.AnalyticSlopeCert",
+      "type": "(ℕ → ℝ) → (ℕ → ℝ) → ℕ → Prop",
+      "value": "fun (L L' : ℕ → ℝ) (n : ℕ) => L n = 0 ∧ ∃ (L'_approx : ℝ) (B : ℝ), 0 ≤ B ∧ |L' n - L'_approx| ≤ B ∧ 4 * B < |L'_approx|"
+    },
+    {
+      "kind": "def",
+      "name": "CongruentNumbers.GZKHypothesis",
+      "type": "(ℕ → ℝ) → (ℕ → ℝ) → Prop",
+      "value": "fun (L L' : ℕ → ℝ) => ∀ (n : ℕ), 1 ≤ n → L n = 0 → L' n ≠ 0 → CongruentNumbers.HasNonTwoTorsionPoint n"
+    },
+    {
+      "kind": "def",
+      "name": "CongruentNumbers.HasNonTwoTorsionPoint",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => ∃ (x : ℚ) (y : ℚ), CongruentNumbers.OnCurve n x y ∧ y ≠ 0"
+    },
+    {
+      "kind": "def",
+      "name": "CongruentNumbers.InT9aClass",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => 20000000 < n ∧ n < 25000000 ∧ Squarefree n ∧ (n % 8 = 5 ∨ n % 16 = 6)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CongruentNumbers.IsCongruent",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => ∃ (a : ℚ) (b : ℚ) (c : ℚ), 0 < a ∧ 0 < b ∧ 0 < c ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a * b / 2 = ↑n",
+      "value_typed": "fun (n : ℕ) => ∃ (a : ℚ) (b : ℚ) (c : ℚ), 0 < a ∧ 0 < b ∧ 0 < c ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a * b / 2 = (↑n : ℚ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CongruentNumbers.IsThreeSquaresAP",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => ∃ (r : ℚ) (s : ℚ) (t : ℚ), 0 < r ∧ 0 < s ∧ 0 < t ∧ s ^ 2 - r ^ 2 = ↑n ∧ t ^ 2 - s ^ 2 = ↑n",
+      "value_typed": "fun (n : ℕ) => ∃ (r : ℚ) (s : ℚ) (t : ℚ), 0 < r ∧ 0 < s ∧ 0 < t ∧ s ^ 2 - r ^ 2 = (↑n : ℚ) ∧ t ^ 2 - s ^ 2 = (↑n : ℚ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CongruentNumbers.OnCurve",
+      "type": "ℕ → ℚ → ℚ → Prop",
+      "value": "fun (n : ℕ) (x y : ℚ) => y ^ 2 = x ^ 3 - ↑n ^ 2 * x",
+      "value_typed": "fun (n : ℕ) (x y : ℚ) => y ^ 2 = x ^ 3 - (↑n : ℚ) ^ 2 * x"
+    },
+    {
+      "kind": "def",
+      "name": "CongruentNumbers.RootNumberVanishing",
+      "type": "(ℕ → ℝ) → Prop",
+      "value": "fun (L : ℕ → ℝ) => ∀ (n : ℕ), Squarefree n → CongruentNumbers.rootNumberSign n = -1 → L n = 0"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "pa",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "qa",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "pb",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "qb",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "pc",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "qc",
+              "type": "ℕ"
+            }
+          ],
+          "name": "CongruentNumbers.TriangleCert.mk",
+          "type": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → CongruentNumbers.TriangleCert"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "pa",
+          "projection": "CongruentNumbers.TriangleCert.pa",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "qa",
+          "projection": "CongruentNumbers.TriangleCert.qa",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "pb",
+          "projection": "CongruentNumbers.TriangleCert.pb",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "qb",
+          "projection": "CongruentNumbers.TriangleCert.qb",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "pc",
+          "projection": "CongruentNumbers.TriangleCert.pc",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "qc",
+          "projection": "CongruentNumbers.TriangleCert.qc",
+          "type": "ℕ"
+        }
+      ],
+      "kind": "structure",
+      "name": "CongruentNumbers.TriangleCert",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "CongruentNumbers.checkTriangleCert",
+      "type": "ℕ → CongruentNumbers.TriangleCert → Bool",
+      "value": "fun (n : ℕ) (cert : CongruentNumbers.TriangleCert) =>\n  decide (0 < cert.pa) && decide (0 < cert.qa) && decide (0 < cert.pb) && decide (0 < cert.qb) &&\n          decide (0 < cert.pc) &&\n        decide (0 < cert.qc) &&\n      (cert.pa * cert.qb * cert.qc) ^ 2 + (cert.pb * cert.qa * cert.qc) ^ 2 == (cert.pc * cert.qa * cert.qb) ^ 2 &&\n    cert.pa * cert.pb == 2 * n * cert.qa * cert.qb"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CongruentNumbers.e1Eps",
+      "type": "ℝ",
+      "value": "↑4 / ↑10 ^ 14",
+      "value_typed": "(↑4 : ℝ) / (↑10 : ℝ) ^ 14"
+    },
+    {
+      "equations": [
+        {
+          "name": "CongruentNumbers.e1HalfStep.eq_1",
+          "statement": "CongruentNumbers.e1HalfStep = 1 / 256 + 1 / 2 ^ 47"
+        }
+      ],
+      "kind": "def",
+      "name": "CongruentNumbers.e1HalfStep",
+      "type": "ℝ",
+      "value": "1 / 256 + 1 / 2 ^ 47"
+    },
+    {
+      "equations": [
+        {
+          "name": "CongruentNumbers.e1SevenPartBudget.eq_1",
+          "statement": "∀ (b_table S_horner b_tail : ℝ), CongruentNumbers.e1SevenPartBudget b_table S_horner b_tail = b_table + CongruentNumbers.e1HalfStep ^ 5 / (5 * 120) + CongruentNumbers.highamGamma CongruentNumbers.unitRoundoff 8 * S_horner + (3 / 2 ^ 48 + 58 / 100 * CongruentNumbers.unitRoundoff) + (CongruentNumbers.highamGamma CongruentNumbers.unitRoundoff 5 * (1 + CongruentNumbers.highamGamma CongruentNumbers.unitRoundoff 5) + CongruentNumbers.unitRoundoff) + 1 / 2 ^ 61 + b_tail"
+        }
+      ],
+      "kind": "def",
+      "name": "CongruentNumbers.e1SevenPartBudget",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (b_table S_horner b_tail : ℝ) =>\n  b_table + CongruentNumbers.e1HalfStep ^ 5 / (5 * 120) +\n            CongruentNumbers.highamGamma CongruentNumbers.unitRoundoff 8 * S_horner +\n          (3 / 2 ^ 48 + 58 / 100 * CongruentNumbers.unitRoundoff) +\n        (CongruentNumbers.highamGamma CongruentNumbers.unitRoundoff 5 *\n            (1 + CongruentNumbers.highamGamma CongruentNumbers.unitRoundoff 5) +\n          CongruentNumbers.unitRoundoff) +\n      1 / 2 ^ 61 +\n    b_tail"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CongruentNumbers.highamGamma",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (u : ℝ) (j : ℕ) => ↑j * u / (1 - ↑j * u)",
+      "value_typed": "fun (u : ℝ) (j : ℕ) => (↑j : ℝ) * u / (1 - (↑j : ℝ) * u)"
+    },
+    {
+      "equations": [
+        {
+          "name": "CongruentNumbers.horner4Rounded.eq_1",
+          "statement": "∀ (t : Fin 5 → ℝ) (d : ℝ) (δ : Fin 8 → ℝ), CongruentNumbers.horner4Rounded t d δ = (t 0 + (t 1 + (t 2 + (t 3 + t 4 * d * (1 + δ 0)) * (1 + δ 1) * d * (1 + δ 2)) * (1 + δ 3) * d * (1 + δ 4)) * (1 + δ 5) * d * (1 + δ 6)) * (1 + δ 7)"
+        }
+      ],
+      "kind": "def",
+      "name": "CongruentNumbers.horner4Rounded",
+      "type": "(Fin 5 → ℝ) → ℝ → (Fin 8 → ℝ) → ℝ",
+      "value": "fun (t : Fin 5 → ℝ) (d : ℝ) (δ : Fin 8 → ℝ) =>\n  have p3 := (t 3 + t 4 * d * (1 + δ 0)) * (1 + δ 1);\n  have p2 := (t 2 + p3 * d * (1 + δ 2)) * (1 + δ 3);\n  have p1 := (t 1 + p2 * d * (1 + δ 4)) * (1 + δ 5);\n  (t 0 + p1 * d * (1 + δ 6)) * (1 + δ 7)"
+    },
+    {
+      "kind": "def",
+      "name": "CongruentNumbers.poly4",
+      "type": "(Fin 5 → ℝ) → ℝ → ℝ",
+      "value": "fun (t : Fin 5 → ℝ) (d : ℝ) => ∑ j : Fin 5, t j * d ^ ↑j",
+      "value_typed": "fun (t : Fin 5 → ℝ) (d : ℝ) => ∑ j : Fin 5, t j * d ^ (↑j : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "CongruentNumbers.rootNumberSign",
+      "type": "ℕ → ℤ",
+      "value": "fun (n : ℕ) => if n % 8 = 5 ∨ n % 8 = 6 ∨ n % 8 = 7 then -1 else 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CongruentNumbers.roundBound",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (u ε W_star A_star l1 : ℝ) (β : ℕ) =>\n  2 * CongruentNumbers.roundRho u β * (1 + CongruentNumbers.highamGamma u 3) * (A_star + ε * W_star) +\n      2 * (ε * (1 + CongruentNumbers.highamGamma u 3) * W_star + CongruentNumbers.highamGamma u 3 * A_star) +\n    (1 / ↑10 ^ 16 + u * (1 + 1 / ↑10 ^ 16)) * |l1|",
+      "value_typed": "fun (u ε W_star A_star l1 : ℝ) (β : ℕ) =>\n  2 * CongruentNumbers.roundRho u β * (1 + CongruentNumbers.highamGamma u 3) * (A_star + ε * W_star) +\n      2 * (ε * (1 + CongruentNumbers.highamGamma u 3) * W_star + CongruentNumbers.highamGamma u 3 * A_star) +\n    (1 / (↑10 : ℝ) ^ 16 + u * (1 + 1 / (↑10 : ℝ) ^ 16)) * |l1|"
+    },
+    {
+      "kind": "def",
+      "name": "CongruentNumbers.roundRho",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (u : ℝ) (β : ℕ) =>\n  CongruentNumbers.highamGamma u (β + 1) * (1 + CongruentNumbers.highamGamma u 1023) +\n    CongruentNumbers.highamGamma u 1023"
+    },
+    {
+      "kind": "def",
+      "name": "CongruentNumbers.smallList",
+      "type": "List ℕ",
+      "value": "have y :=\n  have y :=\n    have y :=\n      have y :=\n        have y :=\n          have y :=\n            have y :=\n              have y := [24976502, 24980405, 24982774, 24990454, 24991621, 24997749];\n              24967974 :: 24969990 :: 24970301 :: 24970405 :: 24973446 :: y;\n            have y := 24944245 :: 24946381 :: 24948070 :: 24955926 :: 24961494 :: 24963245 :: y;\n            24922294 :: 24923437 :: 24933365 :: 24941414 :: 24942822 :: y;\n          have y :=\n            have y := 24887654 :: 24887829 :: 24894005 :: 24898870 :: 24909126 :: 24919085 :: y;\n            24880710 :: 24880981 :: 24884965 :: 24886981 :: 24887581 :: y;\n          have y := 24857814 :: 24859005 :: 24861805 :: 24868470 :: 24868573 :: 24876374 :: y;\n          24833766 :: 24845509 :: 24847782 :: 24852821 :: 24854109 :: y;\n        have y :=\n          have y :=\n            have y := 24818405 :: 24820230 :: 24821693 :: 24831254 :: 24831773 :: 24833653 :: y;\n            24812853 :: 24814966 :: 24816630 :: 24818006 :: 24818365 :: y;\n          have y := 24798741 :: 24802997 :: 24807094 :: 24808245 :: 24811670 :: 24811942 :: y;\n          24781109 :: 24781414 :: 24788909 :: 24792870 :: 24797910 :: y;\n        have y :=\n          have y := 24744390 :: 24766997 :: 24767078 :: 24768502 :: 24772629 :: 24773853 :: y;\n          24722085 :: 24722565 :: 24726061 :: 24727046 :: 24738861 :: y;\n        have y := 24697990 :: 24698310 :: 24702421 :: 24702470 :: 24718405 :: 24719645 :: y;\n        24686517 :: 24692045 :: 24692629 :: 24695981 :: 24696917 :: y;\n      have y :=\n        have y :=\n          have y :=\n            have y := 24674989 :: 24677405 :: 24677846 :: 24680454 :: 24682885 :: 24685206 :: y;\n            24661622 :: 24663606 :: 24668534 :: 24668646 :: 24674934 :: y;\n          have y := 24628294 :: 24632837 :: 24640134 :: 24641078 :: 24648486 :: 24648790 :: y;\n          24618854 :: 24619309 :: 24620758 :: 24627590 :: 24627965 :: y;\n        have y :=\n          have y := 24611509 :: 24611685 :: 24614934 :: 24616221 :: 24616605 :: 24618406 :: y;\n          24580149 :: 24592557 :: 24593101 :: 24593205 :: 24600422 :: y;\n        have y := 24557781 :: 24559894 :: 24563190 :: 24572310 :: 24574214 :: 24578709 :: y;\n        24549389 :: 24549510 :: 24551366 :: 24552582 :: 24555062 :: y;\n      have y :=\n        have y :=\n          have y := 24519030 :: 24534213 :: 24539853 :: 24541069 :: 24542278 :: 24546822 :: y;\n          24494982 :: 24505629 :: 24508589 :: 24508790 :: 24512109 :: y;\n        have y := 24481462 :: 24483270 :: 24485461 :: 24486717 :: 24487141 :: 24489941 :: y;\n        24464581 :: 24466461 :: 24466710 :: 24475445 :: 24480885 :: y;\n      have y :=\n        have y := 24441341 :: 24445805 :: 24449269 :: 24455046 :: 24458221 :: 24458662 :: y;\n        24429405 :: 24429741 :: 24429990 :: 24433805 :: 24436861 :: y;\n      have y := 24416758 :: 24416806 :: 24424070 :: 24424646 :: 24424869 :: 24426069 :: y;\n      24397069 :: 24397926 :: 24398358 :: 24405990 :: 24416566 :: y;\n    have y :=\n      have y :=\n        have y :=\n          have y :=\n            have y := 24377669 :: 24378589 :: 24379485 :: 24383021 :: 24384885 :: 24395782 :: y;\n            24346749 :: 24352534 :: 24366534 :: 24369286 :: 24376805 :: y;\n          have y := 24331573 :: 24336213 :: 24336701 :: 24336741 :: 24345629 :: 24346374 :: y;\n          24313910 :: 24316365 :: 24317174 :: 24318021 :: 24322214 :: y;\n        have y :=\n          have y := 24294005 :: 24297942 :: 24298269 :: 24304182 :: 24311606 :: 24313709 :: y;\n          24273845 :: 24276085 :: 24284006 :: 24286966 :: 24292981 :: y;\n        have y := 24261126 :: 24262581 :: 24264933 :: 24267254 :: 24267389 :: 24268454 :: y;\n        24227302 :: 24227798 :: 24228022 :: 24236989 :: 24240957 :: y;\n      have y :=\n        have y :=\n          have y := 24212181 :: 24212573 :: 24214845 :: 24218006 :: 24219670 :: 24220294 :: y;\n          24188565 :: 24192173 :: 24196885 :: 24197069 :: 24205981 :: y;\n        have y := 24169670 :: 24175333 :: 24177117 :: 24179253 :: 24181718 :: 24183789 :: y;\n        24131622 :: 24155149 :: 24158998 :: 24159261 :: 24166982 :: y;\n      have y :=\n        have y := 24106054 :: 24110421 :: 24111165 :: 24120949 :: 24121885 :: 24129014 :: y;\n        24096053 :: 24096557 :: 24101974 :: 24103293 :: 24105205 :: y;\n      have y := 24059046 :: 24060134 :: 24064854 :: 24077958 :: 24086357 :: 24094037 :: y;\n      24044709 :: 24055045 :: 24058054 :: 24058205 :: 24058549 :: y;\n    have y :=\n      have y :=\n        have y :=\n          have y := 24023174 :: 24023669 :: 24025029 :: 24025165 :: 24028405 :: 24039078 :: y;\n          24008757 :: 24010005 :: 24012406 :: 24013286 :: 24014117 :: y;\n        have y := 23978006 :: 23987238 :: 23991069 :: 24002022 :: 24004662 :: 24008685 :: y;\n        23956118 :: 23957670 :: 23963789 :: 23964349 :: 23967526 :: y;\n      have y :=\n        have y := 23949453 :: 23951654 :: 23952061 :: 23953629 :: 23953685 :: 23953974 :: y;\n        23937078 :: 23942101 :: 23944741 :: 23947765 :: 23949165 :: y;\n      have y := 23914733 :: 23916454 :: 23926957 :: 23927429 :: 23927574 :: 23929269 :: y;\n      23906054 :: 23907117 :: 23908885 :: 23912102 :: 23913285 :: y;\n    have y :=\n      have y :=\n        have y := 23864885 :: 23867974 :: 23873270 :: 23879526 :: 23885221 :: 23891446 :: y;\n        23839574 :: 23842221 :: 23846694 :: 23851245 :: 23855645 :: y;\n      have y := 23825029 :: 23827197 :: 23829990 :: 23831142 :: 23832021 :: 23834085 :: y;\n      23808837 :: 23815181 :: 23815605 :: 23818470 :: 23819941 :: y;\n    have y :=\n      have y := 23793109 :: 23797909 :: 23799245 :: 23804477 :: 23806613 :: 23807014 :: y;\n      23783318 :: 23783405 :: 23783430 :: 23789837 :: 23789878 :: y;\n    have y := 23755974 :: 23759749 :: 23760854 :: 23761549 :: 23764565 :: 23772838 :: y;\n    23738421 :: 23742374 :: 23749429 :: 23749494 :: 23752885 :: y;\n  have y :=\n    have y :=\n      have y :=\n        have y :=\n          have y :=\n            have y := 23719301 :: 23719805 :: 23721245 :: 23726454 :: 23727301 :: 23727709 :: y;\n            23701213 :: 23705157 :: 23708045 :: 23711709 :: 23717397 :: y;\n          have y := 23674885 :: 23683974 :: 23685365 :: 23685766 :: 23692710 :: 23698893 :: y;\n          23669542 :: 23670390 :: 23671718 :: 23673917 :: 23674501 :: y;\n        have y :=\n          have y := 23641654 :: 23643613 :: 23645766 :: 23645869 :: 23662262 :: 23666389 :: y;\n          23629565 :: 23630757 :: 23633765 :: 23634710 :: 23634726 :: y;\n        have y := 23621565 :: 23621910 :: 23625462 :: 23626741 :: 23627526 :: 23629229 :: y;\n        23600454 :: 23601814 :: 23607430 :: 23615405 :: 23620790 :: y;\n      have y :=\n        have y :=\n          have y := 23577437 :: 23582886 :: 23586710 :: 23587733 :: 23588021 :: 23590870 :: y;\n          23547846 :: 23551869 :: 23555829 :: 23561949 :: 23568630 :: y;\n        have y := 23529558 :: 23533174 :: 23533645 :: 23536685 :: 23538829 :: 23539222 :: y;\n        23523285 :: 23526005 :: 23526246 :: 23527158 :: 23529005 :: y;\n      have y :=\n        have y := 23502245 :: 23505734 :: 23513469 :: 23514621 :: 23519749 :: 23520965 :: y;\n        23485910 :: 23488509 :: 23489206 :: 23490022 :: 23490870 :: y;\n      have y := 23449309 :: 23457494 :: 23458413 :: 23461085 :: 23477597 :: 23484021 :: y;\n      23437445 :: 23440965 :: 23442198 :: 23442918 :: 23449029 :: y;\n    have y :=\n      have y :=\n        have y :=\n          have y := 23426005 :: 23427253 :: 23427670 :: 23430381 :: 23432726 :: 23432790 :: y;\n          23406893 :: 23408853 :: 23410389 :: 23416653 :: 23420405 :: y;\n        have y := 23392477 :: 23394326 :: 23398837 :: 23399717 :: 23401734 :: 23403261 :: y;\n        23383126 :: 23383238 :: 23389814 :: 23389901 :: 23390213 :: y;\n      have y :=\n        have y := 23362086 :: 23363085 :: 23364582 :: 23369430 :: 23372349 :: 23374310 :: y;\n        23340949 :: 23342262 :: 23347830 :: 23357501 :: 23359781 :: y;\n      have y := 23311765 :: 23312294 :: 23314870 :: 23327494 :: 23338445 :: 23338461 :: y;\n      23290486 :: 23291509 :: 23295462 :: 23304982 :: 23309533 :: y;\n    have y :=\n      have y :=\n        have y := 23274438 :: 23277782 :: 23279469 :: 23287110 :: 23287654 :: 23289846 :: y;\n        23262205 :: 23262902 :: 23266285 :: 23267766 :: 23273430 :: y;\n      have y := 23249605 :: 23250381 :: 23251558 :: 23253005 :: 23253069 :: 23260406 :: y;\n      23229030 :: 23238677 :: 23245926 :: 23248582 :: 23248893 :: y;\n    have y :=\n      have y := 23185830 :: 23188758 :: 23198278 :: 23198326 :: 23204757 :: 23213190 :: y;\n      23157277 :: 23162518 :: 23171109 :: 23171629 :: 23171973 :: y;\n    have y := 23128710 :: 23133957 :: 23138485 :: 23142405 :: 23143885 :: 23154469 :: y;\n    23116413 :: 23118405 :: 23124454 :: 23127622 :: 23128165 :: y;\n  have y :=\n    have y :=\n      have y :=\n        have y :=\n          have y := 23085366 :: 23087045 :: 23097349 :: 23106774 :: 23109814 :: 23110934 :: y;\n          23074278 :: 23076973 :: 23077437 :: 23079414 :: 23084605 :: y;\n        have y := 23046230 :: 23048165 :: 23054581 :: 23054790 :: 23059285 :: 23062245 :: y;\n        23026614 :: 23033301 :: 23034085 :: 23039301 :: 23045638 :: y;\n      have y :=\n        have y := 23012005 :: 23014245 :: 23018838 :: 23020662 :: 23024573 :: 23025334 :: y;\n        22969734 :: 22972406 :: 22985526 :: 22997846 :: 23011373 :: y;\n      have y := 22945461 :: 22948710 :: 22949405 :: 22958429 :: 22965781 :: 22966806 :: y;\n      22922214 :: 22930685 :: 22936349 :: 22940749 :: 22942086 :: y;\n    have y :=\n      have y :=\n        have y := 22893117 :: 22898829 :: 22909245 :: 22916901 :: 22918661 :: 22921478 :: y;\n        22876598 :: 22879429 :: 22883005 :: 22884854 :: 22885445 :: y;\n      have y := 22855461 :: 22858198 :: 22864470 :: 22868885 :: 22869021 :: 22869645 :: y;\n      22837485 :: 22838790 :: 22842645 :: 22844213 :: 22851462 :: y;\n    have y :=\n      have y := 22820838 :: 22823686 :: 22831446 :: 22832054 :: 22832869 :: 22836509 :: y;\n      22800966 :: 22803285 :: 22818829 :: 22819542 :: 22820477 :: y;\n    have y := 22785189 :: 22785605 :: 22786070 :: 22790454 :: 22794909 :: 22799029 :: y;\n    22757421 :: 22763285 :: 22770854 :: 22772373 :: 22776294 :: y;\n  have y :=\n    have y :=\n      have y :=\n        have y := 22729894 :: 22735398 :: 22737869 :: 22742005 :: 22744214 :: 22749389 :: y;\n        22710966 :: 22716805 :: 22719669 :: 22721197 :: 22728693 :: y;\n      have y := 22698726 :: 22703398 :: 22704374 :: 22708101 :: 22709302 :: 22710701 :: y;\n      22686854 :: 22689485 :: 22692246 :: 22696061 :: 22697285 :: y;\n    have y :=\n      have y := 22659005 :: 22673766 :: 22674845 :: 22674949 :: 22682005 :: 22683661 :: y;\n      22648805 :: 22650285 :: 22651654 :: 22654149 :: 22654166 :: y;\n    have y := 22619030 :: 22619917 :: 22623622 :: 22624726 :: 22632166 :: 22641229 :: y;\n    22606086 :: 22610118 :: 22610742 :: 22615045 :: 22616022 :: y;\n  have y :=\n    have y :=\n      have y := 22601301 :: 22601821 :: 22602486 :: 22603189 :: 22604838 :: 22605733 :: y;\n      22587685 :: 22593085 :: 22596134 :: 22596998 :: 22597333 :: y;\n    have y := 22575397 :: 22576790 :: 22578454 :: 22581510 :: 22582806 :: 22585894 :: y;\n    22572934 :: 22573654 :: 22573894 :: 22574245 :: 22574805 :: y;\n  have y :=\n    have y := 22545174 :: 22548845 :: 22555526 :: 22559357 :: 22562918 :: 22572685 :: y;\n    22533846 :: 22538390 :: 22539910 :: 22542221 :: 22542245 :: y;\n  have y := 22511181 :: 22511429 :: 22512469 :: 22526998 :: 22529845 :: y;\n  22490886 :: 22495741 :: 22498229 :: 22501013 :: 22510509 :: y;\nhave y :=\n  have y :=\n    have y :=\n      have y :=\n        have y :=\n          have y :=\n            have y := 22480757 :: 22482085 :: 22484869 :: 22486774 :: 22488422 :: 22489973 :: y;\n            22447158 :: 22451590 :: 22458134 :: 22460757 :: 22466885 :: y;\n          have y := 22420470 :: 22426445 :: 22431029 :: 22437701 :: 22441622 :: 22446790 :: y;\n          22403789 :: 22404517 :: 22405133 :: 22409589 :: 22416694 :: y;\n        have y :=\n          have y := 22385686 :: 22390309 :: 22396957 :: 22397334 :: 22397837 :: 22399557 :: y;\n          22350374 :: 22350629 :: 22357830 :: 22369501 :: 22382310 :: y;\n        have y := 22333189 :: 22341581 :: 22342397 :: 22343189 :: 22347509 :: 22349238 :: y;\n        22321405 :: 22326774 :: 22330205 :: 22330445 :: 22332310 :: y;\n      have y :=\n        have y :=\n          have y := 22308781 :: 22309957 :: 22317365 :: 22318285 :: 22318805 :: 22320726 :: y;\n          22301430 :: 22302390 :: 22302741 :: 22302781 :: 22306822 :: y;\n        have y := 22280630 :: 22283734 :: 22284309 :: 22293670 :: 22296469 :: 22296614 :: y;\n        22259334 :: 22259814 :: 22266861 :: 22272006 :: 22279541 :: y;\n      have y :=\n        have y := 22255565 :: 22257165 :: 22257494 :: 22258941 :: 22259014 :: 22259269 :: y;\n        22227302 :: 22243461 :: 22247894 :: 22248038 :: 22255445 :: y;\n      have y := 22204405 :: 22207430 :: 22208109 :: 22221101 :: 22223757 :: 22223845 :: y;\n      22185429 :: 22191526 :: 22193845 :: 22199430 :: 22202374 :: y;\n    have y :=\n      have y :=\n        have y :=\n          have y := 22153261 :: 22158934 :: 22170742 :: 22177446 :: 22182461 :: 22184502 :: y;\n          22136989 :: 22140085 :: 22143877 :: 22145718 :: 22150949 :: y;\n        have y := 22097237 :: 22101829 :: 22104182 :: 22128774 :: 22134022 :: 22134581 :: y;\n        22076205 :: 22077046 :: 22082461 :: 22094005 :: 22095597 :: y;\n      have y :=\n        have y := 22061261 :: 22067110 :: 22069261 :: 22072341 :: 22072965 :: 22074262 :: y;\n        22044781 :: 22051606 :: 22055574 :: 22057053 :: 22059845 :: y;\n      have y := 22034630 :: 22037845 :: 22038245 :: 22038421 :: 22040310 :: 22042326 :: y;\n      22016870 :: 22022141 :: 22023670 :: 22025101 :: 22025414 :: y;\n    have y :=\n      have y :=\n        have y := 21979830 :: 21982549 :: 21984461 :: 21995638 :: 22003014 :: 22004877 :: y;\n        21954405 :: 21962198 :: 21966245 :: 21966485 :: 21976773 :: y;\n      have y := 21944486 :: 21945605 :: 21946301 :: 21948134 :: 21948646 :: 21951821 :: y;\n      21928829 :: 21932365 :: 21937389 :: 21939782 :: 21941366 :: y;\n    have y :=\n      have y := 21915654 :: 21918805 :: 21919445 :: 21925189 :: 21927989 :: 21928214 :: y;\n      21904246 :: 21905821 :: 21910421 :: 21913286 :: 21914365 :: y;\n    have y := 21879781 :: 21886662 :: 21888886 :: 21892934 :: 21900214 :: 21901766 :: y;\n    21845445 :: 21853381 :: 21861894 :: 21872726 :: 21874445 :: y;\n  have y :=\n    have y :=\n      have y :=\n        have y :=\n          have y := 21822326 :: 21825597 :: 21827397 :: 21840429 :: 21841685 :: 21843062 :: y;\n          21812694 :: 21813389 :: 21816165 :: 21816229 :: 21821254 :: y;\n        have y := 21775142 :: 21780374 :: 21789373 :: 21789734 :: 21795389 :: 21799734 :: y;\n        21755909 :: 21759718 :: 21763686 :: 21766029 :: 21767830 :: y;\n      have y :=\n        have y := 21745670 :: 21747989 :: 21750582 :: 21751702 :: 21752790 :: 21755485 :: y;\n        21734630 :: 21737670 :: 21741909 :: 21743590 :: 21744061 :: y;\n      have y := 21720101 :: 21722709 :: 21723373 :: 21727574 :: 21727789 :: 21732630 :: y;\n      21685613 :: 21687574 :: 21693782 :: 21713741 :: 21717381 :: y;\n    have y :=\n      have y :=\n        have y := 21675765 :: 21675990 :: 21678230 :: 21678485 :: 21678709 :: 21683798 :: y;\n        21652141 :: 21652205 :: 21654101 :: 21662454 :: 21666614 :: y;\n      have y := 21623046 :: 21623334 :: 21629389 :: 21629606 :: 21649461 :: 21650982 :: y;\n      21616374 :: 21618070 :: 21621365 :: 21621477 :: 21622438 :: y;\n    have y :=\n      have y := 21585270 :: 21587253 :: 21590645 :: 21602605 :: 21605430 :: 21608949 :: y;\n      21571021 :: 21576173 :: 21577605 :: 21578341 :: 21581285 :: y;\n    have y := 21548189 :: 21554886 :: 21558173 :: 21562086 :: 21562341 :: 21565894 :: y;\n    21522773 :: 21523677 :: 21534173 :: 21535813 :: 21539958 :: y;\n  have y :=\n    have y :=\n      have y :=\n        have y := 21498573 :: 21499606 :: 21509286 :: 21510678 :: 21514317 :: 21521157 :: y;\n        21486966 :: 21489733 :: 21494965 :: 21495846 :: 21496237 :: y;\n      have y := 21461109 :: 21478205 :: 21478726 :: 21482934 :: 21484374 :: 21484918 :: y;\n      21447381 :: 21450685 :: 21450806 :: 21456246 :: 21460054 :: y;\n    have y :=\n      have y := 21410405 :: 21424182 :: 21425030 :: 21432053 :: 21436454 :: 21442029 :: y;\n      21386085 :: 21400022 :: 21402285 :: 21402870 :: 21403965 :: y;\n    have y := 21377094 :: 21377885 :: 21380390 :: 21381366 :: 21383094 :: 21385581 :: y;\n    21356885 :: 21357269 :: 21361894 :: 21371581 :: 21374934 :: y;\n  have y :=\n    have y :=\n      have y := 21339229 :: 21339285 :: 21341541 :: 21345846 :: 21350901 :: 21354565 :: y;\n      21317430 :: 21319805 :: 21322806 :: 21328021 :: 21333205 :: y;\n    have y := 21300726 :: 21300774 :: 21301782 :: 21303013 :: 21304614 :: 21310918 :: y;\n    21277165 :: 21284733 :: 21289989 :: 21290821 :: 21291445 :: y;\n  have y :=\n    have y := 21241693 :: 21246901 :: 21249366 :: 21257270 :: 21260741 :: 21271709 :: y;\n    21232749 :: 21235462 :: 21237437 :: 21238301 :: 21240061 :: y;\n  have y := 21213629 :: 21214630 :: 21215766 :: 21220285 :: 21222461 :: 21228461 :: y;\n  21205014 :: 21206157 :: 21209446 :: 21209893 :: 21210310 :: y;\nhave y :=\n  have y :=\n    have y :=\n      have y :=\n        have y :=\n          have y := 21186717 :: 21188838 :: 21190566 :: 21191149 :: 21191469 :: 21204518 :: y;\n          21170669 :: 21174582 :: 21179381 :: 21179910 :: 21185718 :: y;\n        have y := 21154029 :: 21155965 :: 21156486 :: 21156861 :: 21159526 :: 21160678 :: y;\n        21143974 :: 21147830 :: 21149926 :: 21152406 :: 21153958 :: y;\n      have y :=\n        have y := 21132085 :: 21134005 :: 21134405 :: 21137885 :: 21138278 :: 21141669 :: y;\n        21121061 :: 21123622 :: 21124438 :: 21128821 :: 21131133 :: y;\n      have y := 21095286 :: 21097654 :: 21099021 :: 21101990 :: 21108061 :: 21114646 :: y;\n      21087462 :: 21087606 :: 21088309 :: 21089990 :: 21092245 :: y;\n    have y :=\n      have y :=\n        have y := 21067421 :: 21069341 :: 21069605 :: 21071670 :: 21073030 :: 21082709 :: y;\n        21020070 :: 21021526 :: 21025430 :: 21061302 :: 21064134 :: y;\n      have y := 21010605 :: 21013926 :: 21014182 :: 21015309 :: 21015878 :: 21018613 :: y;\n      20983389 :: 20985382 :: 20993510 :: 20994501 :: 20995397 :: y;\n    have y :=\n      have y := 20978342 :: 20978886 :: 20979309 :: 20979910 :: 20980230 :: 20980518 :: y;\n      20969894 :: 20970566 :: 20975245 :: 20976870 :: 20978165 :: y;\n    have y := 20958566 :: 20958774 :: 20959878 :: 20961805 :: 20963077 :: 20967494 :: y;\n    20942605 :: 20950454 :: 20951990 :: 20953981 :: 20955701 :: y;\n  have y :=\n    have y :=\n      have y :=\n        have y := 20925894 :: 20926101 :: 20930774 :: 20931046 :: 20931334 :: 20941845 :: y;\n        20882774 :: 20894941 :: 20906845 :: 20908182 :: 20915494 :: y;\n      have y := 20845869 :: 20853645 :: 20857670 :: 20863254 :: 20868213 :: 20870189 :: y;\n      20837341 :: 20838045 :: 20839126 :: 20840118 :: 20840645 :: y;\n    have y :=\n      have y := 20823510 :: 20823654 :: 20829309 :: 20832342 :: 20833670 :: 20835222 :: y;\n      20813357 :: 20814086 :: 20814198 :: 20815270 :: 20822662 :: y;\n    have y := 20783878 :: 20790854 :: 20804797 :: 20805189 :: 20807645 :: 20810909 :: y;\n    20760486 :: 20765381 :: 20772934 :: 20776470 :: 20783398 :: y;\n  have y :=\n    have y :=\n      have y := 20747622 :: 20747701 :: 20749061 :: 20757397 :: 20757629 :: 20759414 :: y;\n      20732749 :: 20735814 :: 20738029 :: 20739014 :: 20746005 :: y;\n    have y := 20715781 :: 20716213 :: 20719974 :: 20721781 :: 20723701 :: 20727141 :: y;\n    20703174 :: 20705286 :: 20706790 :: 20711126 :: 20715045 :: y;\n  have y :=\n    have y := 20694597 :: 20696981 :: 20698054 :: 20698581 :: 20700237 :: 20700534 :: y;\n    20683141 :: 20683509 :: 20684230 :: 20689958 :: 20691285 :: y;\n  have y := 20642182 :: 20651654 :: 20651757 :: 20658181 :: 20678630 :: 20679565 :: y;\n  20618645 :: 20620086 :: 20630749 :: 20632405 :: 20634805 :: y;\nhave y :=\n  have y :=\n    have y :=\n      have y :=\n        have y := 20583901 :: 20584758 :: 20598765 :: 20600054 :: 20611173 :: 20616006 :: y;\n        20570662 :: 20571005 :: 20572502 :: 20579078 :: 20580438 :: y;\n      have y := 20553997 :: 20554581 :: 20558406 :: 20561254 :: 20568054 :: 20568341 :: y;\n      20535509 :: 20539621 :: 20546173 :: 20550805 :: 20551574 :: y;\n    have y :=\n      have y := 20499782 :: 20502246 :: 20517645 :: 20521798 :: 20524853 :: 20527606 :: y;\n      20492885 :: 20493510 :: 20493910 :: 20495365 :: 20497861 :: y;\n    have y := 20478333 :: 20478349 :: 20480070 :: 20481749 :: 20486765 :: 20488630 :: y;\n    20452861 :: 20461062 :: 20462629 :: 20463798 :: 20469574 :: y;\n  have y :=\n    have y :=\n      have y := 20438102 :: 20438893 :: 20441317 :: 20447526 :: 20448822 :: 20450390 :: y;\n      20419341 :: 20419654 :: 20426294 :: 20431014 :: 20431110 :: y;\n    have y := 20393661 :: 20393821 :: 20400486 :: 20402085 :: 20404293 :: 20407830 :: y;\n    20381334 :: 20381686 :: 20386717 :: 20387581 :: 20388381 :: y;\n  have y :=\n    have y := 20374189 :: 20374998 :: 20377526 :: 20377878 :: 20378454 :: 20378886 :: y;\n    20346645 :: 20363741 :: 20364973 :: 20365926 :: 20367581 :: y;\n  have y := 20341365 :: 20343414 :: 20344470 :: 20345430 :: 20345622 :: 20345853 :: y;\n  20331381 :: 20336205 :: 20337990 :: 20338309 :: 20339990 :: y;\nhave y :=\n  have y :=\n    have y :=\n      have y := 20323334 :: 20323565 :: 20324829 :: 20326326 :: 20326917 :: 20331101 :: y;\n      20293741 :: 20296326 :: 20300694 :: 20305973 :: 20316405 :: y;\n    have y := 20279141 :: 20279270 :: 20283013 :: 20283222 :: 20290485 :: 20292118 :: y;\n    20253309 :: 20257205 :: 20263045 :: 20267485 :: 20267574 :: y;\n  have y :=\n    have y := 20231989 :: 20235446 :: 20235701 :: 20239926 :: 20246989 :: 20251909 :: y;\n    20212797 :: 20219989 :: 20219990 :: 20221405 :: 20225581 :: y;\n  have y := 20199622 :: 20200749 :: 20203302 :: 20205430 :: 20206181 :: 20206886 :: y;\n  20170070 :: 20171829 :: 20176310 :: 20176982 :: 20179141 :: y;\nhave y :=\n  have y :=\n    have y := 20144278 :: 20149030 :: 20151445 :: 20155389 :: 20160957 :: 20168269 :: y;\n    20127334 :: 20128197 :: 20131014 :: 20134902 :: 20141142 :: y;\n  have y := 20085005 :: 20097469 :: 20098118 :: 20108485 :: 20115318 :: 20118070 :: y;\n  20074285 :: 20075685 :: 20076582 :: 20078845 :: 20081814 :: y;\nhave y :=\n  have y := 20061910 :: 20067205 :: 20067622 :: 20071254 :: 20071669 :: 20074054 :: y;\n  20042278 :: 20048790 :: 20058997 :: 20060029 :: 20060365 :: y;\nhave y := 20032149 :: 20032998 :: 20035645 :: 20037693 :: 20039558 :: y;\n20002710 :: 20004886 :: 20005685 :: 20007645 :: 20014694 :: y"
+    },
+    {
+      "equations": [
+        {
+          "name": "CongruentNumbers.unitRoundoff.eq_1",
+          "statement": "CongruentNumbers.unitRoundoff = 1 / 2 ^ 53"
+        }
+      ],
+      "kind": "def",
+      "name": "CongruentNumbers.unitRoundoff",
+      "type": "ℝ",
+      "value": "1 / 2 ^ 53"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CongruentNumbers.InT9aClass",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.IsCongruent",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.e1Eps",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.e1HalfStep",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.e1SevenPartBudget",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.highamGamma",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.lem_eone_budget_le_eps",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.lem_eone_propagation_under_48",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.lem_eone_tail_arg_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.lem_round_of_e1_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.lem_round_propagation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.rootNumberSign",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.roundBound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CongruentNumbers.unitRoundoff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "CongruentNumbers.checkTriangleCert_elliptic",
+      "statement": "∀ {n : ℕ} {cert : CongruentNumbers.TriangleCert}, CongruentNumbers.checkTriangleCert n cert = true → CongruentNumbers.HasNonTwoTorsionPoint n",
+      "statement_sha256": "b9deb359100ad397609a58d0944e467ae0cb190f9cb125e591e17af578809c1d"
+    },
+    {
+      "name": "CongruentNumbers.checkTriangleCert_sound",
+      "statement": "∀ {n : ℕ} {cert : CongruentNumbers.TriangleCert}, CongruentNumbers.checkTriangleCert n cert = true → CongruentNumbers.IsCongruent n",
+      "statement_sha256": "9ffb9c503c1247b86a42b7d85f24394b5ff53bd6be63ef6e9a7b8cdb51e06b80"
+    },
+    {
+      "name": "CongruentNumbers.congruent_iff_elliptic_point",
+      "statement": "∀ {n : ℕ}, 1 ≤ n → (CongruentNumbers.IsCongruent n ↔ CongruentNumbers.HasNonTwoTorsionPoint n)",
+      "statement_sha256": "ff6c26a27e8810f2840eef1b4b7bf92516afa5fe8e11b392a264886e43128204"
+    },
+    {
+      "name": "CongruentNumbers.congruent_iff_three_squares_ap",
+      "statement": "∀ {n : ℕ}, 1 ≤ n → (CongruentNumbers.IsCongruent n ↔ CongruentNumbers.IsThreeSquaresAP n)",
+      "statement_sha256": "6a99d7805f07656ce3ba12791c74beab2276e35a7d58b64ad3c9248934f7a282"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CongruentNumbers.higham_prod_error_bound",
+      "statement": "∀ {j : ℕ} {u : ℝ} {δ : ℕ → ℝ}, 0 ≤ u → ↑j * u < 1 → (∀ i ∈ Finset.range j, |δ i| ≤ u) → |∏ i ∈ Finset.range j, (1 + δ i) - 1| ≤ CongruentNumbers.highamGamma u j",
+      "statement_sha256": "d8e28dfb539a76203a83a2df167efce199148f6ed9ac1ae2281644c387fe0c92",
+      "statement_typed": "∀ {j : ℕ} {u : ℝ} {δ : ℕ → ℝ}, 0 ≤ u → (↑j : ℝ) * u < 1 → (∀ i ∈ Finset.range j, |δ i| ≤ u) → |∏ i ∈ Finset.range j, (1 + δ i) - 1| ≤ CongruentNumbers.highamGamma u j"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CongruentNumbers.higham_seq_sum_error_bound",
+      "statement": "∀ {n : ℕ} {u : ℝ} {x s : ℕ → ℝ}, 0 ≤ u → ↑n * u < 1 → s 1 = x 0 → (∀ (i : ℕ), 1 ≤ i → i ≤ n → |s (i + 1) - (s i + x i)| ≤ u * |s i + x i|) → |s (n + 1) - ∑ i ∈ Finset.range (n + 1), x i| ≤ CongruentNumbers.highamGamma u n * ∑ i ∈ Finset.range (n + 1), |x i|",
+      "statement_sha256": "3f45986eac2e49c21bac7287c3209e3692d717d2cd481fec317d6a22c62d4d5b",
+      "statement_typed": "∀ {n : ℕ} {u : ℝ} {x s : ℕ → ℝ}, 0 ≤ u → (↑n : ℝ) * u < 1 → s 1 = x 0 → (∀ (i : ℕ), 1 ≤ i → i ≤ n → |s (i + 1) - (s i + x i)| ≤ u * |s i + x i|) → |s (n + 1) - ∑ i ∈ Finset.range (n + 1), x i| ≤ CongruentNumbers.highamGamma u n * ∑ i ∈ Finset.range (n + 1), |x i|"
+    },
+    {
+      "name": "CongruentNumbers.horner4_rounding_bound",
+      "statement": "∀ {u d : ℝ} {t : Fin 5 → ℝ} {δ : Fin 8 → ℝ}, 0 ≤ u → 8 * u < 1 → (∀ (i : Fin 8), |δ i| ≤ u) → |CongruentNumbers.horner4Rounded t d δ - CongruentNumbers.poly4 t d| ≤ CongruentNumbers.highamGamma u 8 * ∑ j : Fin 5, |t j| * |d| ^ ↑j",
+      "statement_sha256": "1df40222c28bfd8c258eb9091f8f1ce7a4682da4b9bc2c25d6ceea67be38f436",
+      "statement_typed": "∀ {u d : ℝ} {t : Fin 5 → ℝ} {δ : Fin 8 → ℝ}, 0 ≤ u → 8 * u < 1 → (∀ (i : Fin 8), |δ i| ≤ u) → |CongruentNumbers.horner4Rounded t d δ - CongruentNumbers.poly4 t d| ≤ CongruentNumbers.highamGamma u 8 * ∑ j : Fin 5, |t j| * |d| ^ (↑j : ℕ)"
+    },
+    {
+      "name": "CongruentNumbers.isCongruent_mul_sq_iff",
+      "statement": "∀ (n : ℕ) {k : ℕ}, 1 ≤ k → (CongruentNumbers.IsCongruent (n * k ^ 2) ↔ CongruentNumbers.IsCongruent n)",
+      "statement_sha256": "73c60ae6be2bb9c0af76db7a2105ef7e25a84305fa987ba5c3c6e3de970cf751"
+    },
+    {
+      "name": "CongruentNumbers.lem_eone_budget_le_eps",
+      "statement": "∀ {b_table S_horner b_tail : ℝ}, b_table ≤ 1076 / 10 ^ 18 → S_horner ≤ 44485 / 10000 → b_tail ≤ 3 / 10 ^ 23 → CongruentNumbers.e1SevenPartBudget b_table S_horner b_tail ≤ 1794 / 10 ^ 17 ∧ CongruentNumbers.e1SevenPartBudget b_table S_horner b_tail ≤ CongruentNumbers.e1Eps",
+      "statement_sha256": "8729dff0653e372ec85fbe3942a811635e3aa2e18127c5dbbd6bb3e0bf27ed5d"
+    },
+    {
+      "name": "CongruentNumbers.lem_eone_propagation_under_48",
+      "statement": "∀ {x_ex x_hat x_g dx_hat : ℝ} {δx : ℕ → ℝ} {t c_tay : Fin 5 → ℝ} {δh : Fin 8 → ℝ} {b_table S_horner b_tail Ein_eval Ein_xhat E1_xhat E1_xex gamma_ex gamma_hat log_c_hat log_k log_xhat fl_log_c fl_log_k g0 L_hat : ℝ}, 0 < x_ex → x_hat = x_ex * ∏ i ∈ Finset.range 5, (1 + δx i) → (∀ i ∈ Finset.range 5, |δx i| ≤ CongruentNumbers.unitRoundoff) → |dx_hat| ≤ CongruentNumbers.e1HalfStep → |dx_hat - (x_hat - x_g)| ≤ 1 / 2 ^ 61 → (∀ (i : Fin 8), |δh i| ≤ CongruentNumbers.unitRoundoff) → ∑ j : Fin 5, |t j - c_tay j| * CongruentNumbers.e1HalfStep ^ ↑j ≤ b_table → ∑ j : Fin 5, |t j| * CongruentNumbers.e1HalfStep ^ ↑j ≤ S_horner → 0 ≤ b_tail → E1_xhat = Ein_xhat - (gamma_ex + log_xhat) → |CongruentNumbers.poly4 c_tay dx_hat - Ein_eval| ≤ |dx_hat| ^ 5 / (5 * 120) → |Ein_eval - Ein_xhat| ≤ |dx_hat - (x_hat - x_g)| → |E1_xhat - E1_xex| ≤ |x_hat - x_ex| / min x_ex x_hat → |log_xhat - (log_c_hat + log_k)| ≤ CongruentNumbers.unitRoundoff → |fl_log_c - log_c_hat| ≤ 1 / 2 ^ 48 → |gamma_hat - gamma_ex| ≤ 58 / 100 * CongruentNumbers.unitRoundoff → |g0 - (gamma_hat + fl_log_c)| ≤ 1 / 2 ^ 49 → |fl_log_k - log_k| ≤ 1 / 2 ^ 48 → |L_hat - (g0 + fl_log_k)| ≤ 1 / 2 ^ 49 → |CongruentNumbers.horner4Rounded t dx_hat δh - L_hat - E1_xex| ≤ CongruentNumbers.e1SevenPartBudget b_table S_horner b_tail",
+      "statement_sha256": "a63119c4c3bf678b79e671521574e800f032c0118b183403a1941fcc4fad71f4",
+      "statement_typed": "∀ {x_ex x_hat x_g dx_hat : ℝ} {δx : ℕ → ℝ} {t c_tay : Fin 5 → ℝ} {δh : Fin 8 → ℝ} {b_table S_horner b_tail Ein_eval Ein_xhat E1_xhat E1_xex gamma_ex gamma_hat log_c_hat log_k log_xhat fl_log_c fl_log_k g0 L_hat : ℝ}, 0 < x_ex → x_hat = x_ex * ∏ i ∈ Finset.range 5, (1 + δx i) → (∀ i ∈ Finset.range 5, |δx i| ≤ CongruentNumbers.unitRoundoff) → |dx_hat| ≤ CongruentNumbers.e1HalfStep → |dx_hat - (x_hat - x_g)| ≤ 1 / 2 ^ 61 → (∀ (i : Fin 8), |δh i| ≤ CongruentNumbers.unitRoundoff) → ∑ j : Fin 5, |t j - c_tay j| * CongruentNumbers.e1HalfStep ^ (↑j : ℕ) ≤ b_table → ∑ j : Fin 5, |t j| * CongruentNumbers.e1HalfStep ^ (↑j : ℕ) ≤ S_horner → 0 ≤ b_tail → E1_xhat = Ein_xhat - (gamma_ex + log_xhat) → |CongruentNumbers.poly4 c_tay dx_hat - Ein_eval| ≤ |dx_hat| ^ 5 / (5 * 120) → |Ein_eval - Ein_xhat| ≤ |dx_hat - (x_hat - x_g)| → |E1_xhat - E1_xex| ≤ |x_hat - x_ex| / min x_ex x_hat → |log_xhat - (log_c_hat + log_k)| ≤ CongruentNumbers.unitRoundoff → |fl_log_c - log_c_hat| ≤ 1 / 2 ^ 48 → |gamma_hat - gamma_ex| ≤ 58 / 100 * CongruentNumbers.unitRoundoff → |g0 - (gamma_hat + fl_log_c)| ≤ 1 / 2 ^ 49 → |fl_log_k - log_k| ≤ 1 / 2 ^ 48 → |L_hat - (g0 + fl_log_k)| ≤ 1 / 2 ^ 49 → |CongruentNumbers.horner4Rounded t dx_hat δh - L_hat - E1_xex| ≤ CongruentNumbers.e1SevenPartBudget b_table S_horner b_tail"
+    },
+    {
+      "name": "CongruentNumbers.lem_eone_tail_arg_bound",
+      "statement": "∀ {x_ex x_hat : ℝ} {δx : ℕ → ℝ}, 0 < x_ex → x_hat = x_ex * ∏ i ∈ Finset.range 5, (1 + δx i) → (∀ i ∈ Finset.range 5, |δx i| ≤ CongruentNumbers.unitRoundoff) → 48 ≤ x_hat → 48 * (1 - 6 * CongruentNumbers.unitRoundoff) ≤ x_ex ∧ 4799 / 100 < x_ex",
+      "statement_sha256": "bccebaf9219ce733c4cd82bf7025d5b5632470e6911b513ec0132e48f76a6f59"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CongruentNumbers.lem_round_of_e1_bound",
+      "statement": "∀ {I : Finset ℕ} {β : ℕ} {u ε W_star E_max S d l1 : ℝ} {χ w E v t : ℕ → ℝ} {δ : ℕ → ℕ → ℝ}, 0 ≤ u → 1023 * u < 1 → ↑(β + 1) * u < 1 → 0 ≤ ε → 0 ≤ E_max → (∀ k ∈ I, |χ k| ≤ 1) → (∀ k ∈ I, 0 ≤ E k ∧ E k ≤ E_max) → ∑ k ∈ I, |w k| ≤ W_star → (∀ k ∈ I, |v k - E k| ≤ ε) → (∀ k ∈ I, ∀ i ∈ Finset.range 3, |δ k i| ≤ u) → (∀ k ∈ I, t k = χ k * w k * v k * ∏ i ∈ Finset.range 3, (1 + δ k i)) → |S - ∑ k ∈ I, t k| ≤ CongruentNumbers.roundRho u β * ∑ k ∈ I, |t k| → |d - 2 * S| ≤ u * |d| → |l1 - d| ≤ 1 / 10 ^ 16 * |l1| → |l1 - 2 * ∑ k ∈ I, χ k * w k * E k| ≤ CongruentNumbers.roundBound u ε W_star (E_max * W_star) l1 β",
+      "statement_sha256": "0f091c204b621650c3aa2251a4044d259dc243917bbfc7f41df897cd78702adb",
+      "statement_typed": "∀ {I : Finset ℕ} {β : ℕ} {u ε W_star E_max S d l1 : ℝ} {χ w E v t : ℕ → ℝ} {δ : ℕ → ℕ → ℝ}, 0 ≤ u → 1023 * u < 1 → (↑(β + 1) : ℝ) * u < 1 → 0 ≤ ε → 0 ≤ E_max → (∀ k ∈ I, |χ k| ≤ 1) → (∀ k ∈ I, 0 ≤ E k ∧ E k ≤ E_max) → ∑ k ∈ I, |w k| ≤ W_star → (∀ k ∈ I, |v k - E k| ≤ ε) → (∀ k ∈ I, ∀ i ∈ Finset.range 3, |δ k i| ≤ u) → (∀ k ∈ I, t k = χ k * w k * v k * ∏ i ∈ Finset.range 3, (1 + δ k i)) → |S - ∑ k ∈ I, t k| ≤ CongruentNumbers.roundRho u β * ∑ k ∈ I, |t k| → |d - 2 * S| ≤ u * |d| → |l1 - d| ≤ 1 / 10 ^ 16 * |l1| → |l1 - 2 * ∑ k ∈ I, χ k * w k * E k| ≤ CongruentNumbers.roundBound u ε W_star (E_max * W_star) l1 β"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CongruentNumbers.lem_round_propagation",
+      "statement": "∀ {I : Finset ℕ} {β : ℕ} {u ε W_star A_star S d l1 : ℝ} {χ w E v θ t : ℕ → ℝ}, 0 ≤ u → 1023 * u < 1 → ↑(β + 1) * u < 1 → 0 ≤ ε → (∀ k ∈ I, |χ k| ≤ 1) → (∀ k ∈ I, 0 ≤ E k) → ∑ k ∈ I, |w k| ≤ W_star → ∑ k ∈ I, |w k| * E k ≤ A_star → (∀ k ∈ I, |v k - E k| ≤ ε) → (∀ k ∈ I, |θ k| ≤ CongruentNumbers.highamGamma u 3) → (∀ k ∈ I, t k = χ k * w k * v k * (1 + θ k)) → |S - ∑ k ∈ I, t k| ≤ CongruentNumbers.roundRho u β * ∑ k ∈ I, |t k| → |d - 2 * S| ≤ u * |d| → |l1 - d| ≤ 1 / 10 ^ 16 * |l1| → |l1 - 2 * ∑ k ∈ I, χ k * w k * E k| ≤ CongruentNumbers.roundBound u ε W_star A_star l1 β",
+      "statement_sha256": "a1edbf7c06a8db34dc749f068898ee166fe99c964b16afa46fbe464ab849fa34",
+      "statement_typed": "∀ {I : Finset ℕ} {β : ℕ} {u ε W_star A_star S d l1 : ℝ} {χ w E v θ t : ℕ → ℝ}, 0 ≤ u → 1023 * u < 1 → (↑(β + 1) : ℝ) * u < 1 → 0 ≤ ε → (∀ k ∈ I, |χ k| ≤ 1) → (∀ k ∈ I, 0 ≤ E k) → ∑ k ∈ I, |w k| ≤ W_star → ∑ k ∈ I, |w k| * E k ≤ A_star → (∀ k ∈ I, |v k - E k| ≤ ε) → (∀ k ∈ I, |θ k| ≤ CongruentNumbers.highamGamma u 3) → (∀ k ∈ I, t k = χ k * w k * v k * (1 + θ k)) → |S - ∑ k ∈ I, t k| ≤ CongruentNumbers.roundRho u β * ∑ k ∈ I, |t k| → |d - 2 * S| ≤ u * |d| → |l1 - d| ≤ 1 / 10 ^ 16 * |l1| → |l1 - 2 * ∑ k ∈ I, χ k * w k * E k| ≤ CongruentNumbers.roundBound u ε W_star A_star l1 β"
+    },
+    {
+      "name": "CongruentNumbers.lprime_flag_threshold_sound",
+      "statement": "∀ {L'_true L'_approx B : ℝ}, 0 ≤ B → |L'_true - L'_approx| ≤ B → 4 * B < |L'_approx| → L'_true ≠ 0 ∧ 3 * B < |L'_true|",
+      "statement_sha256": "d53e4d16ed3f9815ea123f557cfdb3e3653aede31a362266cf00af5d55100b18"
+    },
+    {
+      "name": "CongruentNumbers.not_isCongruent_one",
+      "statement": "¬CongruentNumbers.IsCongruent 1",
+      "statement_sha256": "e69d47f9544b718582a4fc6c0b6791f3be50d808e1f8fdb5488b186e2e689bfb"
+    },
+    {
+      "name": "CongruentNumbers.not_isCongruent_two",
+      "statement": "¬CongruentNumbers.IsCongruent 2",
+      "statement_sha256": "a7e2f72116248c450be9d03ccb4dc7ca806aab32645e0d24369ec0a5a33ffd8a"
+    },
+    {
+      "name": "CongruentNumbers.rootNumberSign_eq_neg_one_of_inT9aClass",
+      "statement": "∀ {n : ℕ}, CongruentNumbers.InT9aClass n → CongruentNumbers.rootNumberSign n = -1",
+      "statement_sha256": "4613ac7371b4c0a37a917b61d1d5c4d6b6186c1088103241cd7e892da7bfd2ad"
+    },
+    {
+      "name": "CongruentNumbers.smallList_length",
+      "statement": "CongruentNumbers.smallList.length = 1406",
+      "statement_sha256": "83c11d87e029c4be4190e437921429553346f0d9694cc10dfc09c5beaf0fe90e"
+    },
+    {
+      "name": "CongruentNumbers.smallList_nodup",
+      "statement": "CongruentNumbers.smallList.Nodup",
+      "statement_sha256": "cd40833f295732de8adef628c11995c3652d6935ebe53754d827870ec5f5b3c5"
+    },
+    {
+      "name": "CongruentNumbers.smallList_sorted",
+      "statement": "List.Pairwise (fun (x1 x2 : ℕ) => x1 < x2) CongruentNumbers.smallList",
+      "statement_sha256": "dc46a3b7e837e70cfdc753ffe2c62ebf4a24e7e2357731f503403b03de6d70cb"
+    },
+    {
+      "name": "CongruentNumbers.small_set_certified",
+      "statement": "∀ n ∈ CongruentNumbers.smallList, CongruentNumbers.InT9aClass n ∧ CongruentNumbers.IsCongruent n ∧ CongruentNumbers.HasNonTwoTorsionPoint n",
+      "statement_sha256": "cecbfad483df9d3895194e6489398f2797ba94db3f8a37e1eea26b9f4060a106"
+    },
+    {
+      "name": "CongruentNumbers.t9a_congruent_of_inT9aClass_slope",
+      "statement": "∀ {L L' : ℕ → ℝ} {n : ℕ}, CongruentNumbers.InT9aClass n → CongruentNumbers.RootNumberVanishing L → CongruentNumbers.GZKHypothesis L L' → ∀ {L'_approx B : ℝ}, 0 ≤ B → |L' n - L'_approx| ≤ B → 4 * B < |L'_approx| → CongruentNumbers.IsCongruent n ∧ CongruentNumbers.HasNonTwoTorsionPoint n",
+      "statement_sha256": "bd4bb9761659611e7e66a8501dae8f14d6b3da049c8940e0811cc9c9cadc145b"
+    },
+    {
+      "name": "CongruentNumbers.t9a_finset_congruent_of_partition",
+      "statement": "∀ {L L' : ℕ → ℝ} {S S_nonzero S_small : Finset ℕ}, (∀ n ∈ S, 1 ≤ n) → S ⊆ S_nonzero ∪ S_small → CongruentNumbers.GZKHypothesis L L' → (∀ n ∈ S_nonzero, CongruentNumbers.AnalyticSlopeCert L L' n) → (∀ n ∈ S_small, ∃ (cert : CongruentNumbers.TriangleCert), CongruentNumbers.checkTriangleCert n cert = true) → ∀ n ∈ S, CongruentNumbers.IsCongruent n ∧ CongruentNumbers.HasNonTwoTorsionPoint n",
+      "statement_sha256": "ccbb62bea6abca53e6c6719a0f03790a020c16d5f5533936a9b0968ed91bc656"
+    },
+    {
+      "name": "CongruentNumbers.t9a_record_witnesses_certified",
+      "statement": "∀ n ∈ [20002710, 20450390, 20863254, 20300694, 20723701, 21209893, 22330205, 24424646], CongruentNumbers.InT9aClass n ∧ CongruentNumbers.IsCongruent n ∧ CongruentNumbers.HasNonTwoTorsionPoint n",
+      "statement_sha256": "c142875b57c4d687222ee8b7e7b124907496c5970e3195b51f4a26e43d3fc45e"
+    },
+    {
+      "name": "CongruentNumbers.two_level_block_sum_error_bound",
+      "statement": "∀ {B : Finset ℕ} {E_blk M_blk S_blk : ℕ → ℝ} {S γ_in γ_out : ℝ}, 0 ≤ γ_out → (∀ b ∈ B, |E_blk b| ≤ M_blk b) → (∀ b ∈ B, |S_blk b - E_blk b| ≤ γ_in * M_blk b) → |S - ∑ b ∈ B, S_blk b| ≤ γ_out * ∑ b ∈ B, |S_blk b| → |S - ∑ b ∈ B, E_blk b| ≤ (γ_out * (1 + γ_in) + γ_in) * ∑ b ∈ B, M_blk b",
+      "statement_sha256": "191d5e32c30a21667b6f34f711a00f7ec2f4c0e1cda66bdbb81c59d4ae354847"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CongruentNumbers.two_torsion_classification",
+      "statement": "∀ {n : ℕ}, 1 ≤ n → ∀ (x y : ℚ), CongruentNumbers.OnCurve n x y → (y = 0 ↔ x = 0 ∨ x = ↑n ∨ x = -↑n)",
+      "statement_sha256": "14aad0b33017e165cf96f41eb670ac9fd88fd1ef3bce4d953c94e666903ca51a",
+      "statement_typed": "∀ {n : ℕ}, 1 ≤ n → ∀ (x y : ℚ), CongruentNumbers.OnCurve n x y → (y = 0 ↔ x = 0 ∨ x = (↑n : ℚ) ∨ x = -(↑n : ℚ))"
+    }
+  ]
+}
