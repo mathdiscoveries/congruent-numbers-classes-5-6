@@ -32,12 +32,12 @@ sources:
   - title: "Every Squarefree n ≡ 5 (mod 8) or 6 (mod 16) in (2·10^7, 2.5·10^7) Is Congruent, Under a Hypothesis"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/congruent-numbers-classes-5-6"
+    id: "https://doi.org/10.5281/zenodo.24751426"
     type: paper
-    location: "https://mathdiscoveries.org/results/congruent-numbers-classes-5-6"
+    location: "https://doi.org/10.5281/zenodo.24751426"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves the algebraic foundations, error-margin and partition assembly lemmas, real-arithmetic error-propagation steps of Lemmas 14 and 15, eight record witnesses, and the unconditional 1,406-curve kernel certificate S formalized here, alongside the external 758,517-curve analytic track. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves the algebraic foundations, error-margin and partition assembly lemmas, real-arithmetic error-propagation steps of Lemmas 14 and 15, eight record witnesses, and the unconditional 1,406-curve kernel certificate S formalized here, alongside the external 758,517-curve analytic track. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/congruent-numbers-classes-5-6."
   - title: "On the modularity of elliptic curves over Q: wild 3-adic exercises"
     authors:
       - "Christophe Breuil"
