@@ -24,6 +24,13 @@ The complementary `758,517`-curve analytic slope track of Theorem 1 (`thm_main`,
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **Christophe Breuil, Brian Conrad, Fred Diamond, and Richard Taylor**, *"On the modularity of elliptic curves over Q: wild 3-adic exercises"* (`doi:10.1090/S0894-0347-01-00370-8`) — Modularity of elliptic curves over Q (Theorem A), supplying the analytic modularity step outside Lean for the 758,517-curve analytic track of the companion paper.
+- **Benedict H. Gross and Don B. Zagier**, *"Heegner points and derivatives of L-series"* (`doi:10.1007/BF01388809`) — Chapter I, Section 7, Theorem (7.3), clause 1, supplying the external Gross-Zagier interface parameterized as GZKHypothesis in t9a_finset_congruent_of_partition and t9a_congruent_of_inT9aClass_slope.
+- **Noam D. Elkies**, *"Curves Dy^2 = x^3 - x of odd analytic rank"* (`doi:10.1007/3-540-45455-1_20`) — Prior computational verification for |D| < 10^6 in classes 5, 6, 7 (mod 8) and global root-number sign -1 for squarefree n = 5, 6, 7 (mod 8).
+- **Mark Watkins**, *"On elliptic curves and random matrix theory"* (`doi:10.5802/jtnb.653`) — Section 3.3 (with T. A. Fisher) extends positive-rank certification to 10^9 for ordinary Heegner classes 7 (mod 8) and 14 (mod 16), leaving classes 5 (mod 8) and 6 (mod 16) above 10^6.
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
