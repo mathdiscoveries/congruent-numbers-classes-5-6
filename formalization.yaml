@@ -78,6 +78,123 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Section 3.3 (with T. A. Fisher) extends positive-rank certification to 10^9 for ordinary Heegner classes 7 (mod 8) and 14 (mod 16), leaving classes 5 (mod 8) and 6 (mod 16) above 10^6."
+  - title: "Point counting on reductions of CM elliptic curves"
+    authors:
+      - "Karl Rubin"
+      - "Alice Silverberg"
+    id: "doi:10.1016/j.jnt.2009.01.020"
+    type: paper
+    location: "J. Number Theory 129 (2009), 2903-2923; arXiv:0706.3711v4"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:0706.3711v4): Definition 2.3 and Theorem 5.6 supply the CM point-counting formula a_p(E_1) = pi + conj(pi) outside Lean for the analytic track of the companion paper."
+  - title: "The congruent numbers have positive natural density"
+    authors:
+      - "Alexander Smith"
+    id: "https://arxiv.org/abs/1603.08479"
+    type: paper
+    location: "arXiv:1603.08479 (2016)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and introduction reviewed during literature search: proves at least 55.9% positive natural density for congruent numbers in classes 5, 6, 7 (mod 8)."
+  - title: "An exact way to verify whether n is a congruent number using Heegner points"
+    authors:
+      - "Heng Chen"
+      - "Rong Ma"
+      - "Tuoping Du"
+    id: "https://arxiv.org/abs/2411.14188"
+    type: paper
+    location: "arXiv:2411.14188 (2024)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and theorem statements reviewed during literature search: Heegner-point verification method for single values of n (not cited as a range result)."
+  - title: "Unveiling arithmetic statistics of congruent number elliptic curves via data science and machine learning"
+    authors:
+      - "Priyavrat Deshpande"
+      - "Aditya Karnataki"
+      - "Pratiksha Shingavekar"
+    id: "https://arxiv.org/abs/2509.03129"
+    type: paper
+    location: "arXiv:2509.03129 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:2509.03129v1): compiles unconditional 2-Selmer ranks for D < 3*10^6 and conditional Mordell-Weil ranks above 10^6."
+  - title: "Curves Dy^2 = x^3 - x of odd analytic rank"
+    authors:
+      - "Noam D. Elkies"
+    id: "doi:10.1007/3-540-45455-1_20"
+    type: paper
+    location: "Algorithmic Number Theory (ANTS-V), LNCS 2369 (2002), 244-251; arXiv:math/0208056"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior computational verification for |D| < 10^6 in classes 5, 6, 7 (mod 8) and global root-number sign -1 for squarefree n = 5, 6, 7 (mod 8)."
+  - title: "Algorithms for Modular Elliptic Curves"
+    authors:
+      - "J. E. Cremona"
+    id: "https://johncremona.github.io/book/"
+    type: book
+    location: "2nd ed., Cambridge University Press (1997); online edition with errata corrected"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Chapter 2 online edition read in full: eq. (2.8.6) and Proposition 2.13.1 eq. (2.13.2) supply the rapidly convergent L'(f, 1) series outside Lean for the 758,517-curve analytic track of the companion paper."
+  - title: "Diophantische Analysis und Modulfunktionen"
+    authors:
+      - "Kurt Heegner"
+    id: "doi:10.1007/BF01174749"
+    type: paper
+    location: "Math. Z. 56 (1952), 227-253"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full via GDZ scan: introduces the modular-function method for congruent numbers (Sections 1 and 6 of the companion paper)."
+  - title: "Mock Heegner points and congruent numbers"
+    authors:
+      - "Paul Monsky"
+    id: "doi:10.1007/BF02570859"
+    type: paper
+    location: "Math. Z. 204 (1990), 45-67"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full via GDZ scan: first published proof for primes p = 5 (mod 8) and unified proof for 1- and 2-odd-prime families (Theorems 5.13-5.14, Corollary 5.15)."
+  - title: "Rank computations for the congruent number elliptic curves"
+    authors:
+      - "Nicholas F. Rogers"
+    id: "doi:10.1080/10586458.2000.10504662"
+    type: paper
+    location: "Experiment. Math. 9 (2000), 591-594"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Neighbouring computational study of high-rank congruent number curves noted during literature search (bibliographic metadata verified)."
+  - title: "Genus periods, genus points and congruent number problem"
+    authors:
+      - "Ye Tian"
+      - "Xinyi Yuan"
+      - "Shou-Wu Zhang"
+    id: "doi:10.4310/AJM.2017.v21.n4.a5"
+    type: paper
+    location: "Asian J. Math. 21 (2017), 721-774; arXiv:1411.4728"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:1411.4728v1): genus-period parity criteria proving rank 1 and congruence for infinite families in classes 5, 6, 7 (mod 8)."
+  - title: "Fermat's Last Theorem"
+    authors:
+      - "Henri Darmon"
+      - "Fred Diamond"
+      - "Richard Taylor"
+    id: "doi:10.4310/CDM.1995.v1995.n1.a1"
+    type: paper
+    location: "Current Developments in Mathematics 1995 (1995), 1-154 (authors' revised version, Sept. 2007)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Authors' revised 2007 copy read in full: Atkin-Lehner Theorem 1.22, Theorem 3.1, and Propositions 1.53, 1.56, 3.20 supply the newform correspondence outside Lean for Proposition 11 of the companion paper."
+  - title: "Congruent numbers and Heegner points"
+    authors:
+      - "Ye Tian"
+    id: "doi:10.4310/CJM.2014.v2.n1.a4"
+    type: paper
+    location: "Camb. J. Math. 2 (2014), 117-161; arXiv:1210.8231"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:1210.8231v1): proves infinitely many squarefree congruent numbers with k+1 odd prime divisors in each class 5, 6, 7 (mod 8)."
 
 related_formalizations: []
 
