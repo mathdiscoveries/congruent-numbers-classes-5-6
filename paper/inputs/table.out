@@ -1,0 +1,21 @@
+digests: 54 deposited files checked, 0 differ
+values files: 38
+rows: 759923; targets: 759923; equal in order: True
+flag: 0 rows off
+B = tail + round: 0 rows off
+tail bound: 0 rows off
+|l1| > 4 B# (check 8): 0 rows off
+signs: 759923 rows; equal to the targets: True; off: 0
+small.txt: 1406 numbers; equal to the small rows: True
+small rows in family A or B: 0
+nonzero: 758517; small: 1406
+class 5: nonzero 505862, small 758
+class 6: nonzero 252655, small 648
+least |l1|/B among nonzero: 19013.6 at n = 24851413
+greatest |l1|/B among small: 0.0000334 at n = 22259014
+first small: 20002710; last small: 24997749
+run-wide bounds: log K_max <= 19.955882 (K_max = 464225545), E_1(c) <= 17.297257
+least |l1|/B# among nonzero (check 8): 5185.5 (rounded down) at n = 24851413, B# <= 3.548973e-06
+greatest log K: 19.956
+most blocks of 1024 terms in a row: 39299
+PASS

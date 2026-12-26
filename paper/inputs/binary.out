@@ -1,0 +1,6 @@
+binary: cn_l1, 22056 bytes, SHA-256 e31caf61e092e58d4f6895372b77924d69ad209382edb2f224dfb475c2db8a25
+compiler (.comment): GCC: (Debian 12.2.0-14+deb12u1) 12.2.0
+instructions: 1279; fused multiply-add: 0
+x87 80-bit loads and stores and adds: fadd 1, faddp 9, fldt 2, fstpt 2
+SSE2 double arithmetic: addsd 37, subsd 9, mulsd 44, divsd 17, sqrtsd 2
+PASS

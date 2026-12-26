@@ -1,0 +1,23 @@
+{
+ "chunk": 20000,
+ "cores": 32,
+ "counts": {
+  "5/nonzero/0": 505862,
+  "5/small/0": 758,
+  "6/nonzero/0": 252655,
+  "6/small/0": 648
+ },
+ "low": 20000000,
+ "nonzero_least_ratio": 19013.672281282692,
+ "numbers": 759923,
+ "refused": [],
+ "signs_checked": 759923,
+ "signs_off": [],
+ "signs_seconds": 5.2,
+ "small": 1406,
+ "small_greatest_ratio": 3.3398756964307446e-05,
+ "status": "done",
+ "tau": 1e-06,
+ "upper": 25000000,
+ "values_seconds": 9825.7
+}

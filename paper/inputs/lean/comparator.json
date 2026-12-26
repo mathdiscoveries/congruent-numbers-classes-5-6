@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CongruentNumbers.small_set_certified",
+    "CongruentNumbers.smallList_length",
+    "CongruentNumbers.smallList_sorted",
+    "CongruentNumbers.smallList_nodup",
+    "CongruentNumbers.congruent_iff_elliptic_point",
+    "CongruentNumbers.congruent_iff_three_squares_ap",
+    "CongruentNumbers.two_torsion_classification",
+    "CongruentNumbers.isCongruent_mul_sq_iff",
+    "CongruentNumbers.not_isCongruent_one",
+    "CongruentNumbers.not_isCongruent_two",
+    "CongruentNumbers.rootNumberSign_eq_neg_one_of_inT9aClass",
+    "CongruentNumbers.lprime_flag_threshold_sound",
+    "CongruentNumbers.t9a_finset_congruent_of_partition",
+    "CongruentNumbers.t9a_congruent_of_inT9aClass_slope",
+    "CongruentNumbers.checkTriangleCert_sound",
+    "CongruentNumbers.checkTriangleCert_elliptic",
+    "CongruentNumbers.t9a_record_witnesses_certified",
+    "CongruentNumbers.higham_prod_error_bound",
+    "CongruentNumbers.higham_seq_sum_error_bound",
+    "CongruentNumbers.horner4_rounding_bound",
+    "CongruentNumbers.lem_eone_propagation_under_48",
+    "CongruentNumbers.lem_eone_tail_arg_bound",
+    "CongruentNumbers.lem_eone_budget_le_eps",
+    "CongruentNumbers.two_level_block_sum_error_bound",
+    "CongruentNumbers.lem_round_propagation",
+    "CongruentNumbers.lem_round_of_e1_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,129 @@
+range3-grid: cn_l1's E_1 table regenerated with the run's own binary in the
+run's own C library, under every glibc libm code path reachable here, and a
+replay of 32 rows of the range-3 run.
+Produced 2026-11-28 (10:10Z-12:15Z) on an Apple-silicon Mac.
+
+== Binary
+cn_l1  sha256 e31caf61e092e58d4f6895372b77924d69ad209382edb2f224dfb475c2db8a25
+  (the run's out/bin/cn_l1, copied unmodified; matches the run manifest)
+  imports exp@GLIBC_2.29, log@GLIBC_2.29, sqrt@GLIBC_2.2.5 from libm.so.6
+
+== The original run's machine (t9-range-3-run/describe.json)
+GCP c2d-standard-32, cpuPlatform "AMD Milan" (Zen 3: FMA, AVX, AVX2; no
+FMA4), Debian 12, libc6 2.36-9+deb12u14 (versions.txt), gcc 12.2.0.
+On that CPU glibc 2.36 selects __ieee754_exp_fma and __ieee754_log_fma
+(selector: FMA and AVX2 usable -> _fma; else FMA4 -> _fma4; else AVX ->
+_avx; else _sse2).
+
+== Userland
+host VM     colima 0.10.1 profile cnx86 (vz, aarch64, 2 CPUs, 6 GiB, Rosetta
+            binfmt for amd64), docker server 29.2.1, kernel 6.8.0-100-generic
+image       debian:12 = debian@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+            run as --platform linux/amd64
+tools image cnx86-tools:amd64 (image id sha256:118013265cb4f35b442eb09e51340dd458125efaa08ca0495a657f84c9e34a15)
+            = that image + apt-get install libgomp1 gcc libc6-dev binutils libc6-dbg
+packages    libc6:amd64 2.36-9+deb12u14, libc6-dbg 2.36-9+deb12u14,
+            libc6-dev 2.36-9+deb12u14, libgomp1 12.2.0-14+deb12u1,
+            gcc-12 12.2.0-14+deb12u1, binutils 2.40-2
+ld.so       --list-diagnostics: version.version="2.36", version.release="stable"
+libm.so.6   sha256 7f2ca87f652f56b094462474b076749e90e689d0ecb9cb63c7679820b271b4e7
+            build-id d6e6f9e3af1243eed9bf5efd366dd015a9f22c13
+libc.so.6   sha256 6b4a45352fd0c540a9c7c718f35ce8c8e46a4e482f9d3885a910c32d1a0e1421
+ld-linux    sha256 02bcda52c1a5dfc236f94d9e5255b4a0e26347d8a372a5223b650e31f291ce3c
+qemu        qemu-x86_64-static 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3, arm64
+            build, static; native in the aarch64 VM), sha256
+            16ce7dbb6626f3c0e1f932f831817dbf3b506c848a168d16f2172151e9666594,
+            from qemu-user-static_1:7.2+dfsg-7+deb12u18+b3_arm64.deb (sha256
+            e420c417c12b42ca774795b62888d5388da0e08c1ef263dea1490e5ce4e32a0b)
+
+== CPU flags seen
+Rosetta (/proc/cpuinfo of an amd64 process): VirtualApple, flags fpu tsc de
+  cx8 apic sep cmov pat pse36 clflush mmx fxsr sse sse2 syscall nx lm rep_good
+  nopl pni cpuid pclmulqdq ssse3 cx16 sse4_1 popcnt sse4_2 aes lahf_lm movbe
+  -- no AVX, no AVX2, no FMA, no FMA4.
+qemu: raw CPUID bits per -cpu model are in variants.tsv (column cpuid) and
+  probes/<variant>.probe.txt. -cpu max and -cpu Haswell offer FMA+AVX+AVX2;
+  -cpu Opteron_G5 asks for FMA4 but qemu 7.2 TCG does not implement it
+  ("TCG doesn't support requested feature: CPUID.80000001H:ECX.fma4"), so
+  it offers FMA+AVX without AVX2 or FMA4; -cpu qemu64 offers none.
+
+== How the libm path is identified
+exp@@GLIBC_2.29 and log@@GLIBC_2.29 (what cn_l1 imports) are thin errno
+wrappers that call the IFUNCs __ieee754_exp (0x27820) and __ieee754_log
+(0x2ad10) through IRELATIVE PLT slots (probes/libm-wrappers.txt). Those
+IFUNCs are exported as __exp_finite / __log_finite@GLIBC_2.15, so the probe
+(scripts/ifunc_probe2.c, built in the same userland) calls dlvsym on them and
+gets the resolver's pick; its offset is named from libc6-dbg's symbol table
+(probes/libm-symbols.txt): 0x6ebb0 __ieee754_exp_fma, 0x6eda0
+__ieee754_log_fma, 0x781e0 __ieee754_exp_avx, 0x78410 __ieee754_log_avx,
+0x275f0 __ieee754_exp_sse2, 0x2aa50 __ieee754_log_sse2 (_fma4 at 0x73960 /
+0x73b50 was not reachable). The probe also prints <sys/platform/x86.h>
+CPU_FEATURE_ACTIVE, i.e. glibc's view after GLIBC_TUNABLES. The probe runs in
+a separate process from cn_l1 under the same emulator, CPU model and
+tunables; ifunc selection depends only on those.
+
+== Tunables used
+glibc.cpu.hwcaps (listed by ld.so --list-tunables, probes/ld-list-tunables.txt)
+  glibc.cpu.hwcaps=-AVX2,-FMA       (qemu -cpu max: FMA path -> AVX path;
+                                      Rosetta: no-op, nothing to mask)
+  glibc.cpu.hwcaps=-AVX2,-FMA,-AVX  (qemu -cpu max: -> SSE2 path)
+
+== Grid tables (cn_l1 -g, 6,145 rows)
+See variants.tsv for each variant's emulator, tunables, CPUID bits,
+glibc-active bits, exp/log targets and table sha256. Two distinct tables:
+  grid-fma.tsv   sha256 f31ec024f9e9b3ead59e4300f8e98dc244881e7a5818de1304dc451513a6f5e0
+                 exp/log _fma: qemu -cpu max, qemu -cpu Haswell
+  grid-sse2.tsv  sha256 b2e94ea393e9903cd743c7e784cc0091f452e466823539e1ca6ee079b1b8dc0b
+                 exp/log _sse2: Rosetta (both), qemu max -AVX2,-FMA,-AVX, qemu64
+                 exp/log _avx:  qemu max -AVX2,-FMA, qemu Opteron_G5
+They differ in 4 of 6,145 rows (g = 1505, 4060, 4474, 5890), in t_1..t_4
+(t_4 equal at g = 4474), by at most two units in the last place: two units
+in t_3 at g = 1505, in t_1 at g = 4474 and in t_3 at g = 5890, one unit in
+the other differing entries; grid-diff.txt.
+So the table DOES depend on the libm code path: _sse2 and _avx agree, _fma
+differs. The run's machine (AMD Milan) takes the _fma path, so grid-fma.tsv
+is the run's table (confirmed by the replay below).
+
+== E_1 bound on each table
+python3 -I <worktree>/papers/congruent-numbers-classes-5-6/draft1/cert/src/cn_e1_bound.py -g <grid.tsv> -l 0
+run on all 8 variant tables: all 8 outputs byte-identical, exit 0, part (i)
+"table (worst grid point 136) 1.076e-15" as in the run's e1-bound.txt. The
+other lines differ from the run's e1-bound.txt in the last digit (Horner
+3.952e-15 vs 3.951e-15, logarithms 1.073e-14 vs 1.072e-14, x 6.662e-16 vs
+6.661e-16, past XMAX 3.000e-23 vs 2.969e-23, total 1.794e-14 vs 1.793e-14)
+because the working-tree cn_e1_bound.py (uncommitted edits beside HEAD
+220d030) rounds each line up; this does not touch part (i).
+Outputs: e1-bound-fma.txt, e1-bound-sse2.txt.
+
+== Replay (scripts/run-replay*.sh; inputs one n per line on stdin, -j 2)
+SSE2 path (Rosetta): nice -n 19 /w/cn_l1 -j 2 < replay-input.txt
+FMA path (qemu):     nice -n 19 qemu-x86_64-static -cpu max /w/cn_l1 -j 2 < <batch>
+  batches: replay-input-qemu.txt (20000006 22259014 24851413), -qemu2.txt
+  (20002710 21629389 23359781), -qemu3.txt (the other 26); merged in
+  replay-input.txt order as replay/replay-fma-qemu.tsv.
+Columns n K terms l1 tail round bound flag compared as strings with the
+deposited rows (replay-deposited.tsv, from r1/values-*.tsv.xz); the 9th
+column (deposited "listed", replay "seconds") is not compared.
+Result: replay/replay-compare.txt.
+  FMA path (qemu -cpu max, exp/log _fma, the run's path): 32 rows compared,
+    32 identical in all 8 columns, character for character (including
+    24851413, 20000006, 20002710, 22259014).
+  SSE2 path (Rosetta, exp/log _sse2): 32 rows compared, 27 identical, 5
+    differ in l1 only (20002710, 21629389, 22259014, 23359781, 24851413;
+    by 3e-18 to 1.7e-17 in absolute value, far below each row's bound
+    ~9e-7; K, terms, tail, round, bound and flag identical in all 32).
+  Times: Rosetta 11:11:55Z-11:22:15Z; qemu 11:22:15Z-12:11:39Z (3 batches).
+
+== Commands (all in docker run --rm --platform linux/amd64 cnx86-tools:amd64,
+   at nice 19; scripts/ has each script verbatim, except that two local
+   paths of the second machine are redacted in the six *.sh drivers: the
+   docker socket now reads $HOME/.colima/cnx86/docker.sock and the log
+   folder L reads ${GRID_REPRO:?...}; nothing else was changed)
+grid:    scripts/run-grid.sh, scripts/run-probes.sh -> scripts/inner-grid.sh
+         <variant> "<emulator>" "<GLIBC_TUNABLES>"; inner-grid.sh runs
+         ld.so --list-tunables, ld.so --list-diagnostics, ifunc_probe, and
+         cn_l1 -g > grid.tsv
+qemu:    scripts/qemu-fetch.sh (apt-get download qemu-user-static:arm64;
+         the binary was then extracted on the host with ar + tar)
+summary: python3 -I scripts/make-variants.py > variants.tsv
+compare: python3 -I scripts/compare-replay.py replay-deposited.tsv label=file ...

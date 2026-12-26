@@ -1,0 +1,14 @@
+PARI lfun(E_n, 1, 1) for the 126 squarefree n <= 400 in the classes 5, 6, 7 (mod 8): off by more than 2e-11 at 0; largest difference 1.1318945780658396e-11 (at most 1.132e-11)
+n = 20000005: direct sum 16.319267859094 (117374787 terms, K = 490672515); run 16.319267859106, B 9.751e-07, flag nonzero; difference at most 1.121e-11: within B
+n = 20000006: direct sum 13.872770411075 (115562135 terms, K = 345366331); run 13.872770411097, B 9.307e-07, flag nonzero; difference at most 2.133e-11: within B
+n = 20002710: direct sum -0.000000000000 (57054183 terms, K = 345413024); run -0.000000000003, B 9.266e-07, flag small; difference at most 3.043e-12: within B
+n = 20863254: direct sum -0.000000000000 (119543483 terms, K = 360273166); run -0.000000000010, B 9.503e-07, flag small; difference at most 9.672e-12: within B
+n = 21500021: direct sum 0.849733270014 (208088464 terms, K = 529892940); run 0.849733270037, B 8.979e-07, flag nonzero; difference at most 2.309e-11: within B
+n = 22259014: direct sum 0.000000000000 (146836809 terms, K = 384375584); run -0.000000000033, B 9.846e-07, flag small; difference at most 3.292e-11: within B
+n = 22330205: direct sum 0.000000000000 (138318884 terms, K = 550353787); run -0.000000000005, B 9.094e-07, flag small; difference at most 5.405e-12: within B
+n = 23000005: direct sum 11.424254694047 (139426868 terms, K = 566861784); run 11.424254694045, B 9.227e-07, flag nonzero; difference at most 1.615e-12: within B
+n = 23500006: direct sum 12.021322922844 (154742912 terms, K = 407675491); run 12.021322922819, B 8.916e-07, flag nonzero; difference at most 2.493e-11: within B
+n = 24000006: direct sum 34.169050826426 (138327633 terms, K = 416349436); run 34.169050826411, B 8.984e-07, flag nonzero; difference at most 1.481e-11: within B
+n = 24851413: direct sum 0.018403333403 (240525044 terms, K = 612491881); run 0.018403333401, B 9.679e-07, flag nonzero; difference at most 1.472e-12: within B
+n = 24997749: direct sum 0.000000000000 (209659379 terms, K = 616098501); run 0.000000000001, B 9.652e-07, flag small; difference at most 9.333e-13: within B
+PASS

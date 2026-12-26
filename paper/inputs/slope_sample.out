@@ -1,0 +1,6 @@
+sample: 650 targets (50 flagged small in the run, 600 nonzero)
+computed here: 650
+outside |difference| <= B(here) + B(run): 0
+flags that differ: 0
+largest |difference| / (B(here) + B(run)): 9.29e-07
+PASS

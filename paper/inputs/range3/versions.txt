@@ -1,0 +1,11 @@
+32
+gcc	4:12.2.0-3
+libc6-dev:amd64	2.36-9+deb12u14
+pari-gp	2.15.2-1
+python3	3.11.2-1+b1
+python3-numpy	1:1.24.2-1+deb12u1
+python3-pytest	7.2.1-2
+python3-scipy	1.10.1-2
+gp: /usr/bin/gp
+gcc --version: gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+python 3.11.2 pytest 7.2.1 numpy 1.24.2 scipy 1.10.1

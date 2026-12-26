@@ -1,0 +1,12 @@
+table (worst grid point 137)                   1.027e-15
+Taylor remainder                               1.516e-15
+Horner rounding (sum |t_j| D^j <= 4.4485)      3.952e-15
+logarithms (LOG_ULPS = 1)                      1.073e-14
+x = fl(c k)                                    6.662e-16
+dx = fl(x - g/128) at x = 1/256 - 2^-61        4.337e-19
+E_1 past XMAX                                  3.000e-23
+total (each line rounded up)                   1.789e-14
+largest table error per coefficient j = 0..4: 1.03e-15 4.57e-16 1.16e-16 2.41e-17 5.12e-18
+E1_ABS = 4e-14: HOLDS (44.8% of it, rounded up)
+log sample: c for n up to 25000000
+log on this machine, measured on 20000 values (a measurement, not a bound): largest error 0.499948 ulp (rounded up); LOG_ULPS = 1: HOLDS

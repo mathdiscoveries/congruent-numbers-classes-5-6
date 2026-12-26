@@ -1,0 +1,7 @@
+sse2-rosetta: 32 rows compared, 27 identical in all 8 columns, 5 differ
+  n=20002710 l1: deposited -3.0645445663891795e-12  replay -3.0645372512224568e-12
+  n=21629389 l1: deposited 8.2059446851569816e-13  replay 8.2057730568435768e-13
+  n=22259014 l1: deposited -3.2884416107057111e-11  replay -3.2884426575913822e-11
+  n=23359781 l1: deposited -4.5785040306300605e-12  replay -4.5785077471324257e-12
+  n=24851413 l1: deposited 0.018403333401053518  replay 0.018403333401053521
+fma-qemu: 32 rows compared, 32 identical in all 8 columns, 0 differ

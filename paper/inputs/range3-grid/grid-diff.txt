@@ -1,0 +1,18 @@
+# diff of the two distinct cn_l1 -g tables: < grid-sse2.tsv (__ieee754_exp_sse2/_avx, __ieee754_log_sse2/_avx)  > grid-fma.tsv (__ieee754_exp_fma, __ieee754_log_fma)
+# columns: g, then Ein's Taylor coefficients t_0..t_4 at x = g/128 in C %a
+1506c1506
+< 1505	0x1.85578bcd7d298p+1	0x1.5c5c843a3d657p-4	-0x1.da0170af8f6ebp-9	0x1.adc8cbf848917p-13	-0x1.b5b4cd4f7c58bp-17
+---
+> 1505	0x1.85578bcd7d298p+1	0x1.5c5c843a3d658p-4	-0x1.da0170af8f6ecp-9	0x1.adc8cbf848919p-13	-0x1.b5b4cd4f7c58cp-17
+4061c4061
+< 4060	0x1.022f14fa08b8p+2	0x1.02451b7ddb282p-5	-0x1.048f5e1181f56p-11	0x1.5e7e6f3c3d8f3p-17	-0x1.0933875d5b7aep-22
+---
+> 4060	0x1.022f14fa08b8p+2	0x1.02451b7ddb283p-5	-0x1.048f5e1181f57p-11	0x1.5e7e6f3c3d8f4p-17	-0x1.0933875d5b7afp-22
+4475c4475
+< 4474	0x1.0865f76e7268dp+2	0x1.d4bdf7fd40e2p-6	-0x1.ad238fd708a9dp-12	0x1.05ebd1f961a4fp-17	-0x1.67b01a83a479cp-23
+---
+> 4474	0x1.0865f76e7268dp+2	0x1.d4bdf7fd40e1ep-6	-0x1.ad238fd708a9cp-12	0x1.05ebd1f961a4ep-17	-0x1.67b01a83a479cp-23
+5891c5891
+< 5890	0x1.19ff205989dep+2	0x1.640d8f8437494p-6	-0x1.ef35b7df9da5dp-13	0x1.cb2b4a080bf55p-19	-0x1.def8642c35283p-25
+---
+> 5890	0x1.19ff205989dep+2	0x1.640d8f8437495p-6	-0x1.ef35b7df9da5ep-13	0x1.cb2b4a080bf57p-19	-0x1.def8642c35284p-25

@@ -1,0 +1,10 @@
+past3-pass2.json: 1342 triangles, SHA-256 50e5f986ed0ba9ab63ea215b81b41383eda4ea8e1f7b59596ebd39ec3ce5d343
+past3-pass3.json: 59 triangles, SHA-256 3a666833df3f525696af31996a2fb566da9be8129d4d289db58e64947ebf2895
+left3-pass2.json: 5 triangles, SHA-256 c679587037f549aa3dc9da1bd93583b466b9b4bdf8af0e81b015fb669cd01752
+triangles: 1406; refused: 0
+small numbers: 1406; without a triangle: 0; named twice: 0; not small: 0; outside the targets: 0
+triangles with integer sides: 3: 20863254, 21605430, 24405990
+longest side as printed: 187 characters, at n = 22330205
+n = 20002710: a = 11424/13, b = 364195/8, c = 4735417/104
+n = 20863254: a = 437, b = 95484, c = 95485
+PASS
