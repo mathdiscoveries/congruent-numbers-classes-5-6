@@ -47,9 +47,9 @@ sources:
     id: "doi:10.1090/S0894-0347-01-00370-8"
     type: paper
     location: "J. Amer. Math. Soc. 14 (2001), 843-939"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Modularity of elliptic curves over Q (Theorem A), supplying the analytic modularity step outside Lean for the 758,517-curve analytic track of the companion paper."
+    note: "Modularity of elliptic curves over Q (Theorem A), read in the authors' revised preprint. It supplies the modularity step of Proposition 11 outside Lean for the 758,517-curve analytic track of the companion paper."
   - title: "Heegner points and derivatives of L-series"
     authors:
       - "Benedict H. Gross"
@@ -57,18 +57,18 @@ sources:
     id: "doi:10.1007/BF01388809"
     type: paper
     location: "Invent. Math. 84 (1986), 225-320"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Chapter I, Section 7, Theorem (7.3), clause 1, supplying the external Gross-Zagier interface parameterized as GZKHypothesis in t9a_finset_congruent_of_partition and t9a_congruent_of_inT9aClass_slope."
+    note: "Chapter I, Section 7, Theorem (7.3), clause 1, read in the journal scan. It supplies the last step of Proposition 11 outside Lean and is the external Gross-Zagier interface parameterized as GZKHypothesis in t9a_finset_congruent_of_partition and t9a_congruent_of_inT9aClass_slope."
   - title: "Curves Dy^2 = x^3 - x of odd analytic rank"
     authors:
       - "Noam D. Elkies"
     id: "doi:10.1007/3-540-45455-1_20"
     type: paper
     location: "Algorithmic Number Theory (ANTS-V), LNCS 2369 (2002), 244-251; arXiv:math/0208056"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Prior computational verification for |D| < 10^6 in classes 5, 6, 7 (mod 8) and global root-number sign -1 for squarefree n = 5, 6, 7 (mod 8)."
+    note: "Prior computational verification for |D| < 10^6 in classes 5, 6, 7 (mod 8) (Theorem 1). Section 1.1 states the sign of the functional equation, -1 for |D| = 5, 6, 7 (mod 8); Proposition 11 uses that formula outside Lean. Read in full (arXiv:math/0208056v1)."
   - title: "On elliptic curves and random matrix theory"
     authors:
       - "Mark Watkins"
@@ -84,9 +84,9 @@ sources:
     id: "https://johncremona.github.io/book/"
     type: book
     location: "2nd ed., Cambridge University Press (1997); online edition with errata corrected"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Chapter 2 online edition read in full: eq. (2.8.6) and Proposition 2.13.1 eq. (2.13.2) supply the rapidly convergent L'(f, 1) series outside Lean for the 758,517-curve analytic track of the companion paper."
+    note: "Chapter 2 online edition read in full: eq. (2.8.6) and Proposition 2.13.1 eq. (2.13.2) supply the rapidly convergent L'(f, 1) series of Proposition 12 outside Lean for the 758,517-curve analytic track of the companion paper."
   - title: "Point counting on reductions of CM elliptic curves"
     authors:
       - "Karl Rubin"
@@ -94,9 +94,9 @@ sources:
     id: "doi:10.1016/j.jnt.2009.01.020"
     type: paper
     location: "J. Number Theory 129 (2009), 2903-2923; arXiv:0706.3711v4"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Read in full (arXiv:0706.3711v4): Definition 2.3 and Theorem 5.6 supply the CM point-counting formula a_p(E_1) = pi + conj(pi) outside Lean for the analytic track of the companion paper."
+    note: "Read in full (arXiv:0706.3711v4): Definition 2.3 and Theorem 5.6 supply the CM point-counting formula a_p(E_1) = pi + conj(pi) for the coefficients in Proposition 12 outside Lean for the analytic track of the companion paper."
   - title: "The parity of the rank of the Mordell-Weil group"
     authors:
       - "B. J. Birch"
@@ -106,7 +106,7 @@ sources:
     location: "Topology 5 (1966), 295-299 (Zbl 0146.42401)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Global root-number formula w(E_n) = -1 for squarefree n = 5, 6, 7 (mod 8), cited via Elkies (2002) for the external RootNumberVanishing interface (original 1966 text not directly accessed)."
+    note: "Named as the origin of the root-number formula for these curves. This article was not read and nothing is taken from it: the formula used in Proposition 11 and in the external RootNumberVanishing interface is the one stated in Elkies (2002), Section 1.1, which has its own entry."
   - title: "Fermat's Last Theorem"
     authors:
       - "Henri Darmon"
@@ -115,7 +115,7 @@ sources:
     id: "doi:10.4310/CDM.1995.v1995.n1.a1"
     type: paper
     location: "Current Developments in Mathematics 1995 (1995), 1-154 (authors' revised version, Sept. 2007)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
     note: "Authors' revised 2007 copy read in full: Atkin-Lehner Theorem 1.22, Theorem 3.1, and Propositions 1.53, 1.56, 3.20 supply the newform correspondence outside Lean for Proposition 11 of the companion paper."
   - title: "Diophantische Analysis und Modulfunktionen"
