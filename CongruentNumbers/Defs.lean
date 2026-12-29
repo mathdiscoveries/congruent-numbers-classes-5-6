@@ -15,7 +15,7 @@ import Mathlib.NumberTheory.PythagoreanTriples
 import Mathlib.Tactic
 
 /-!
-# Congruent Numbers: Core Theory, Elliptic Curve Bijection, and Fermat's Descent
+# Congruent Numbers: Core Theory, Elliptic Curve Existence Equivalence, and Fermat's Descent
 
 Faithful, 100% unconditional Lean 4 formalization of classical congruent-number theory over `ℚ`:
 
@@ -76,8 +76,9 @@ to a point on `E_n`: `(x, y) = (n * (a + c) / b, 2 * n^2 * (a + c) / b^2)`. -/
 def triangleToCurvePoint (n : ℕ) (a b c : ℚ) : ℚ × ℚ :=
   ((n : ℚ) * (a + c) / b, 2 * (n : ℚ) ^ 2 * (a + c) / b ^ 2)
 
-/-- Inverse rational map from any non-2-torsion point `(x, y)` on `E_n` (`y ≠ 0`) to a positive
-rational right triangle `(a, b, c)` of area `n`. -/
+/-- Converse rational map from any non-2-torsion point `(x, y)` on `E_n` (`y ≠ 0`) to a positive
+rational right triangle `(a, b, c)` of area `n` (identifying opposite points `(x, y)` and `(x, -y)`
+to the same triangle). -/
 def curvePointToTriangle (n : ℕ) (x y : ℚ) : ℚ × ℚ × ℚ :=
   (|x ^ 2 - (n : ℚ) ^ 2| / |y|, |2 * (n : ℚ) * x| / |y|, (x ^ 2 + (n : ℚ) ^ 2) / |y|)
 
@@ -174,7 +175,7 @@ theorem congruent_iff_three_squares_ap {n : ℕ} (hn : 1 ≤ n) :
         _ = ((n : ℚ) + (n : ℚ)) / 2 := by rw [hts, hsr]
         _ = (n : ℚ) := by ring
 
-/-! ### Exact Bijection with Elliptic Curve `E_n : y^2 = x^3 - n^2 x` -/
+/-! ### Equivalence of Existence with Elliptic Curve `E_n : y^2 = x^3 - n^2 x` -/
 
 /-- The standard doubling point `((c/2)^2, c(a^2 - b^2)/8)` from a rational right triangle
 of area `n` lies on `E_n` and has `y ≠ 0`. -/

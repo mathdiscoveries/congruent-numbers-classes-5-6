@@ -26,7 +26,7 @@ and Lemma 15 (`lem_round`, two-level block summation and rounding bound `R#`):
    `higham_prod_lower_bound`, `higham_seq_sum_error_bound`, `horner4_rounding_bound`):
    - `j` elementary relative roundings `|δ_i| ≤ u` satisfy `|∏ (1 + δ_i) - 1| ≤ γ_j(u)` and
      `1 - j u ≤ ∏ (1 + δ_i)`.
-   - Left-to-right sequential summation of `n + 1` terms satisfies
+   - Left-to-right sequential summation of `n + 1` terms with `0 ≤ u` and `n u < 1` satisfies
      `|s (n + 1) - ∑ x_i| ≤ γ_n(u) ∑ |x_i|`.
    - Degree-4 Horner evaluation (`8` roundings) differs from `∑_{j=0}^4 t_j d^j` by at most
      `γ_8(u) ∑_{j=0}^4 |t_j| |d|^j`.
@@ -241,9 +241,10 @@ theorem higham_prod_lower_bound {j : ℕ} {u : ℝ} {δ : ℕ → ℝ}
       linarith
     linarith
 
-/-- **Higham sequential summation bound**: if `s 1 = x 0` and each subsequent addition
-`i ∈ {1, …, n}` incurs relative error at most `u` (`|s (i + 1) - (s i + x i)| ≤ u |s i + x i|`),
-then `|s (n + 1) - ∑_{i=0}^n x_i| ≤ γ_n(u) ∑_{i=0}^n |x_i|`. -/
+/-- **Higham sequential summation bound**: for `0 ≤ u` with `n u < 1`, if `s 1 = x 0` and each
+subsequent addition `i ∈ {1, …, n}` incurs relative error at most `u`
+(`|s (i + 1) - (s i + x i)| ≤ u |s i + x i|`), then
+`|s (n + 1) - ∑_{i=0}^n x_i| ≤ γ_n(u) ∑_{i=0}^n |x_i|`. -/
 theorem higham_seq_sum_error_bound {n : ℕ} {u : ℝ} {x s : ℕ → ℝ}
     (hu : 0 ≤ u) (hnu : (n : ℝ) * u < 1)
     (hs1 : s 1 = x 0)

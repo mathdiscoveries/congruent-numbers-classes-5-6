@@ -2,8 +2,8 @@
   "schema_version": 2,
   "target": "CongruentNumbers",
   "spec_module": "Challenge",
-  "sources_sha256": "c37ea59b5daf6a36c1379f85613a30ecdcca99ebbc1d4924339796bc52214a66",
-  "scope": "26 compared pure-kernel Lean 4.35 + Mathlib theorems in Challenge.lean (170 audited public declarations in Verify.lean, 26.lean files, 64 Sanity theorems: 21 non-vacuity witnesses and 43 definition calibration tests; standard axioms propext, Classical.choice, Quot.sound only): the unconditional 1,406-a reported external computation (not included in this standalone package) for S, smallList facts, classical congruent-number equivalences and Fermat cases, checker soundness, the mod-8 residue sign on T, error-margin and partition/slope-bridge assembly under explicit GZKHypothesis / RootNumberVanishing interfaces, eight record witnesses, and the real-inequality propagation of Lemmas 14 and 15. Outside Lean: irreducible external barriers thm_main, prop_chain, prop_series and the machine/binary/grid/run-scale portions of lem_eone and lem_round; plus unformalized elementary real-analysis hardening debt (lem_tail, the weight bound W*, and inputs (a)-(f) on E_1/Ein in BARRIERS.md).",
+  "sources_sha256": "cea88b5593bf2ea0576038510294d68475f6d4e281c3a0cb48dffe6fb4e56c2d",
+  "scope": "26 compared pure-kernel Lean 4.35 + Mathlib theorems proved in Solution.lean and the audited library (170 public theorems and lemmas explicitly listed in Verify.lean in an audit covering 24.lean files, including 64 Sanity theorems: 21 non-vacuity witnesses and 43 definition calibration tests; zero sorry, zero native_decide, and standard axioms propext, Classical.choice, Quot.sound only in Solution.lean and the audited library, while Challenge.lean holds the 26 intentional Palomar Comparator sorry placeholders): the unconditional 1,406-a reported external computation (not included in this standalone package) for S, smallList facts, classical congruent-number equivalences and Fermat cases, checker soundness, the mod-8 residue sign on T, error-margin and partition/slope-bridge assembly under explicit GZKHypothesis / RootNumberVanishing interfaces, eight record witnesses, and the real-inequality propagation of Lemmas 14 and 15. Outside Lean: irreducible external barriers thm_main, prop_chain, prop_series and the machine/binary/grid/run-scale portions of lem_eone and lem_round; plus unformalized elementary real-analysis hardening debt (lem_tail, the weight bound W*, and inputs (a)-(f) on E_1/Ein in BARRIERS.md).",
   "external_hypotheses": [],
   "claims": [
     {
@@ -57,7 +57,7 @@
     {
       "id": "lem_bij",
       "claim_id": "lem_bij",
-      "informal_statement": "For every integer $n \\ge 1$, $n$ is congruent if and only if $E_n$ has a rational point $(x, y)$ with $y \\neq 0$.",
+      "informal_statement": "Lemma 1 (lem_bij): for every n >= 1, n is congruent if and only if E_n : y^2 = x^3 - n^2 x has a rational point (x, y) with y != 0.",
       "lean_theorem": "CongruentNumbers.congruent_iff_elliptic_point",
       "lean_statement_sha256": "ff6c26a27e8810f2840eef1b4b7bf92516afa5fe8e11b392a264886e43128204",
       "fidelity": "exact",
@@ -69,7 +69,7 @@
     {
       "id": "lem_ap",
       "claim_id": "lem_ap",
-      "informal_statement": "For every integer $n \\ge 1$, $n$ is congruent if and only if there exist positive rational numbers $r, s, t$ such that $s^2 - r^2 = n$ and $t^2 - s^2 = n$.",
+      "informal_statement": "Lemma 2 (lem_ap): for every n >= 1, n is congruent if and only if n is the common difference of three positive rational squares in arithmetic progression.",
       "lean_theorem": "CongruentNumbers.congruent_iff_three_squares_ap",
       "lean_statement_sha256": "6a99d7805f07656ce3ba12791c74beab2276e35a7d58b64ad3c9248934f7a282",
       "fidelity": "exact",
@@ -81,7 +81,7 @@
     {
       "id": "lem_torsion",
       "claim_id": "lem_torsion",
-      "informal_statement": "For every integer $n \\ge 1$ and every rational point $(x, y)$ on $E_n$, we have $y = 0$ if and only if $x \\in \\{0, n, -n\\}$.",
+      "informal_statement": "Lemma 3 (lem_torsion): for every n >= 1 and rational point (x, y) on E_n, y = 0 if and only if x in {0, n, -n}.",
       "lean_theorem": "CongruentNumbers.two_torsion_classification",
       "lean_statement_sha256": "14aad0b33017e165cf96f41eb670ac9fd88fd1ef3bce4d953c94e666903ca51a",
       "fidelity": "exact",
@@ -93,7 +93,7 @@
     {
       "id": "lem_scale",
       "claim_id": "lem_scale",
-      "informal_statement": "For every $n \\in \\mathbb{N}$ and every integer $k \\ge 1$, $n k^2$ is congruent if and only if $n$ is congruent.",
+      "informal_statement": "Lemma 4 (lem_scale): for every natural number n and k >= 1, n * k^2 is congruent if and only if n is congruent.",
       "lean_theorem": "CongruentNumbers.isCongruent_mul_sq_iff",
       "lean_statement_sha256": "73c60ae6be2bb9c0af76db7a2105ef7e25a84305fa987ba5c3c6e3de970cf751",
       "fidelity": "exact",
@@ -129,7 +129,7 @@
     {
       "id": "rootNumberSign_eq_neg_one_of_inT9aClass",
       "claim_id": "rootNumberSign_eq_neg_one_of_inT9aClass",
-      "informal_statement": "Every integer $n \\in T$ satisfies the mod-$8$ residue sign condition $\\varepsilon(n) = -1$ (that is, $n \\equiv 5$ or $6 \\pmod 8$).",
+      "informal_statement": "Every n in T satisfies the mod-8 residue sign condition rootNumberSign n = -1 (n = 5 or 6 mod 8).",
       "lean_theorem": "CongruentNumbers.rootNumberSign_eq_neg_one_of_inT9aClass",
       "lean_statement_sha256": "4613ac7371b4c0a37a917b61d1d5c4d6b6186c1088103241cd7e892da7bfd2ad",
       "fidelity": "exact",
@@ -141,7 +141,7 @@
     {
       "id": "lem_flag",
       "claim_id": "lem_flag",
-      "informal_statement": "Let $L, \\tilde{L}, B \\in \\mathbb{R}$ satisfy $B \\ge 0$, $|L - \\tilde{L}| \\le B$, and $4B < |\\tilde{L}|$. Then $L \\neq 0$ and $3B < |L|$.",
+      "informal_statement": "Lemma 5 (lem_flag): for real L, L~, B with B >= 0, |L - L~| <= B, and 4B < |L~|, we have L != 0 and 3B < |L|.",
       "lean_theorem": "CongruentNumbers.lprime_flag_threshold_sound",
       "lean_statement_sha256": "d53e4d16ed3f9815ea123f557cfdb3e3653aede31a362266cf00af5d55100b18",
       "fidelity": "exact",
@@ -165,7 +165,7 @@
     {
       "id": "t9a_congruent_of_inT9aClass_slope",
       "claim_id": "t9a_congruent_of_inT9aClass_slope",
-      "informal_statement": "For any $n \\in T$, given the residue-sign vanishing interface (for every squarefree integer $m$ with $\\varepsilon(m) = -1$, $L(m) = 0$; discharging this for the true $L$-function requires both the external Birch–Stephens root-number formula and the functional equation), the Gross–Zagier interface, and real numbers $\\tilde{L}, B$ with $B \\ge 0$, $|L'(n) - \\tilde{L}| \\le B$, and $4B < |\\tilde{L}|$, the integer $n$ is congruent and $E_n$ has a rational point $(x, y)$ with $y \\neq 0$.",
+      "informal_statement": "InT9aClass analytic-slope bridge: combining InT9aClass n, the residue-sign vanishing interface RootNumberVanishing L (rootNumberSign m = -1 => L m = 0 on squarefree m), GZKHypothesis L L', and |L'_approx| > 4B proves IsCongruent n and HasNonTwoTorsionPoint n.",
       "lean_theorem": "CongruentNumbers.t9a_congruent_of_inT9aClass_slope",
       "lean_statement_sha256": "bd4bb9761659611e7e66a8501dae8f14d6b3da049c8940e0811cc9c9cadc145b",
       "fidelity": "exact",
@@ -201,7 +201,7 @@
     {
       "id": "prop_witnesses",
       "claim_id": "prop_witnesses",
-      "informal_statement": "Each of the eight integers $20002710$, $20450390$, $20863254$, $20300694$, $20723701$, $21209893$, $22330205$, and $24424646$ lies in $T$, is congruent, and admits a rational point on $E_n$ with $y \\neq 0$.",
+      "informal_statement": "Proposition 3 (prop_witnesses): direct pure-kernel Pratt and triangle certification (independent of the external numerical slope computation) of eight record witnesses (20002710, 20450390, 20863254, 20300694, 20723701, 21209893, 22330205, 24424646) in T.",
       "lean_theorem": "CongruentNumbers.t9a_record_witnesses_certified",
       "lean_statement_sha256": "c142875b57c4d687222ee8b7e7b124907496c5970e3195b51f4a26e43d3fc45e",
       "fidelity": "exact",
@@ -213,7 +213,7 @@
     {
       "id": "higham_prod_error_bound",
       "claim_id": "higham_prod_error_bound",
-      "informal_statement": "For any $j \\in \\mathbb{N}$, real $u \\ge 0$ with $j u < 1$, and perturbations $\\delta \\colon \\mathbb{N} \\to \\mathbb{R}$ with $|\\delta_i| \\le u$ for all $i < j$, $|\\prod_{i < j} (1 + \\delta_i) - 1| \\le \\gamma_j(u)$.",
+      "informal_statement": "Higham product rounding bound: j elementary relative roundings |delta_i| <= u (0 <= u, j*u < 1) satisfy |prod (1 + delta_i) - 1| <= gamma_j(u).",
       "lean_theorem": "CongruentNumbers.higham_prod_error_bound",
       "lean_statement_sha256": "d8e28dfb539a76203a83a2df167efce199148f6ed9ac1ae2281644c387fe0c92",
       "fidelity": "exact",
@@ -225,7 +225,7 @@
     {
       "id": "higham_seq_sum_error_bound",
       "claim_id": "higham_seq_sum_error_bound",
-      "informal_statement": "For any $n \\in \\mathbb{N}$, real $u \\ge 0$ with $n u < 1$, and sequences $x, s \\colon \\mathbb{N} \\to \\mathbb{R}$ satisfying $s_1 = x_0$ and $|s_{i+1} - (s_i + x_i)| \\le u |s_i + x_i|$ for all $1 \\le i \\le n$, $|s_{n+1} - \\sum_{i=0}^n x_i| \\le \\gamma_n(u) \\sum_{i=0}^n |x_i|$.",
+      "informal_statement": "Higham sequential summation bound: for 0 <= u with n*u < 1, left-to-right summation of n + 1 terms with relative error <= u per addition incurs absolute error <= gamma_n(u) * sum |x_i|.",
       "lean_theorem": "CongruentNumbers.higham_seq_sum_error_bound",
       "lean_statement_sha256": "3f45986eac2e49c21bac7287c3209e3692d717d2cd481fec317d6a22c62d4d5b",
       "fidelity": "exact",
@@ -237,7 +237,7 @@
     {
       "id": "horner4_rounding_bound",
       "claim_id": "horner4_rounding_bound",
-      "informal_statement": "For any reals $u, d$ with $u \\ge 0$ and $8 u < 1$, coefficients $t \\colon \\mathrm{Fin}\\,5 \\to \\mathbb{R}$, and eight rounding perturbations $\\delta \\colon \\mathrm{Fin}\\,8 \\to \\mathbb{R}$ with $|\\delta_i| \\le u$, the rounded degree-4 Horner value satisfies $|\\text{\\texttt{horner4Rounded}}\\,t\\,d\\,\\delta - \\sum_{j=0}^4 t_j d^j| \\le \\gamma_8(u) \\sum_{j=0}^4 |t_j| |d|^j$.",
+      "informal_statement": "Degree-4 Horner rounding bound: 8 elementary roundings |delta_i| <= u (8*u < 1) incur error <= gamma_8(u) * sum_{j=0}^4 |t_j| |d|^j.",
       "lean_theorem": "CongruentNumbers.horner4_rounding_bound",
       "lean_statement_sha256": "1df40222c28bfd8c258eb9091f8f1ce7a4682da4b9bc2c25d6ceea67be38f436",
       "fidelity": "exact",
@@ -249,7 +249,7 @@
     {
       "id": "lem_eone_propagation_under_48",
       "claim_id": "lem_eone_propagation_under_48",
-      "informal_statement": "For real scalars $x_{\\mathrm{ex}}, \\hat{x}, x_g, \\widehat{dx}, b_{\\mathrm{table}}, S_{\\mathrm{horner}}, b_{\\mathrm{tail}}, \\mathrm{Ein}_{\\mathrm{eval}}, \\mathrm{Ein}_{\\hat{x}}, E_{1,\\hat{x}}, E_{1,\\mathrm{ex}}, \\gamma_{\\mathrm{ex}}, \\hat{\\gamma}, \\mathrm{log}_{c,\\hat{}}, \\mathrm{log}_k, \\mathrm{log}_{\\hat{x}}, \\mathrm{fl\\_log}_c, \\mathrm{fl\\_log}_k, g_0, \\widehat{L} \\in \\mathbb{R}$, $\\delta_x \\colon \\mathbb{N} \\to \\mathbb{R}$, $t, c_{\\mathrm{tay}} \\colon \\mathrm{Fin}\\,5 \\to \\mathbb{R}$, and $\\delta_h \\colon \\mathrm{Fin}\\,8 \\to \\mathbb{R}$ satisfying: $0 < x_{\\mathrm{ex}}$, $\\hat{x} = x_{\\mathrm{ex}} \\prod_{i < 5} (1 + \\delta_{x,i})$, $|\\delta_{x,i}| \\le u$ for all $i < 5$, $|\\widehat{dx}| \\le D$, $|\\widehat{dx} - (\\hat{x} - x_g)| \\le 1 / 2^{61}$, $|\\delta_{h,i}| \\le u$ for all $i \\in \\mathrm{Fin}\\,8$, $\\sum_{j=0}^4 |t_j - c_{\\mathrm{tay},j}| D^j \\le b_{\\mathrm{table}}$, $\\sum_{j=0}^4 |t_j| D^j \\le S_{\\mathrm{horner}}$, $0 \\le b_{\\mathrm{tail}}$, $E_{1,\\hat{x}} = \\mathrm{Ein}_{\\hat{x}} - (\\gamma_{\\mathrm{ex}} + \\mathrm{log}_{\\hat{x}})$, $|\\text{\\texttt{poly4}}\\,c_{\\mathrm{tay}}\\,\\widehat{dx} - \\mathrm{Ein}_{\\mathrm{eval}}| \\le |\\widehat{dx}|^5 / (5 \\cdot 120)$, $|\\mathrm{Ein}_{\\mathrm{eval}} - \\mathrm{Ein}_{\\hat{x}}| \\le |\\widehat{dx} - (\\hat{x} - x_g)|$, $|E_{1,\\hat{x}} - E_{1,\\mathrm{ex}}| \\le |\\hat{x} - x_{\\mathrm{ex}}| / \\min(x_{\\mathrm{ex}}, \\hat{x})$, $|\\mathrm{log}_{\\hat{x}} - (\\mathrm{log}_{c,\\hat{}} + \\mathrm{log}_k)| \\le u$, $|\\mathrm{fl\\_log}_c - \\mathrm{log}_{c,\\hat{}}| \\le 1 / 2^{48}$, $|\\hat{\\gamma} - \\gamma_{\\mathrm{ex}}| \\le (58 / 100) u$, $|g_0 - (\\hat{\\gamma} + \\mathrm{fl\\_log}_c)| \\le 1 / 2^{49}$, $|\\mathrm{fl\\_log}_k - \\mathrm{log}_k| \\le 1 / 2^{48}$, and $|\\widehat{L} - (g_0 + \\mathrm{fl\\_log}_k)| \\le 1 / 2^{49}$, we have $|(\\text{\\texttt{horner4Rounded}}\\,t\\,\\widehat{dx}\\,\\delta_h - \\widehat{L}) - E_{1,\\mathrm{ex}}| \\le \\text{\\texttt{e1SevenPartBudget}}\\,b_{\\mathrm{table}}\\,S_{\\mathrm{horner}}\\,b_{\\mathrm{tail}}$.",
+      "informal_statement": "Lemma 14 (lem_eone) evaluation-branch propagation: combines the 7 per-component real error bounds used on the x_hat < 48 branch (with no explicit x_hat < 48 guard required in Lean) into e1SevenPartBudget.",
       "lean_theorem": "CongruentNumbers.lem_eone_propagation_under_48",
       "lean_statement_sha256": "a63119c4c3bf678b79e671521574e800f032c0118b183403a1941fcc4fad71f4",
       "fidelity": "exact",
@@ -261,7 +261,7 @@
     {
       "id": "lem_eone_tail_arg_bound",
       "claim_id": "lem_eone_tail_arg_bound",
-      "informal_statement": "For reals $x_{\\mathrm{ex}}, \\hat{x} \\in \\mathbb{R}$ and $\\delta_x \\colon \\mathbb{N} \\to \\mathbb{R}$ with $0 < x_{\\mathrm{ex}}$, $\\hat{x} = x_{\\mathrm{ex}} \\prod_{i < 5} (1 + \\delta_{x,i})$, $|\\delta_{x,i}| \\le u$ for all $i < 5$, and $48 \\le \\hat{x}$, we have $48 (1 - 6 u) \\le x_{\\mathrm{ex}}$ and $4799 / 100 < x_{\\mathrm{ex}}$.",
+      "informal_statement": "Lemma 14 (lem_eone) truncation-branch argument bound: 5-rounding x_hat >= 48 implies exact argument x_ex >= 48 * (1 - 6*u) > 47.99.",
       "lean_theorem": "CongruentNumbers.lem_eone_tail_arg_bound",
       "lean_statement_sha256": "bccebaf9219ce733c4cd82bf7025d5b5632470e6911b513ec0132e48f76a6f59",
       "fidelity": "exact",
@@ -273,7 +273,7 @@
     {
       "id": "lem_eone_budget_le_eps",
       "claim_id": "lem_eone_budget_le_eps",
-      "informal_statement": "For reals $b_{\\mathrm{table}}, S_{\\mathrm{horner}}, b_{\\mathrm{tail}} \\in \\mathbb{R}$ with $b_{\\mathrm{table}} \\le 1076 / 10^{18}$, $S_{\\mathrm{horner}} \\le 44485 / 10000$, and $b_{\\mathrm{tail}} \\le 3 / 10^{23}$, the seven-component budget satisfies $\\text{\\texttt{e1SevenPartBudget}}\\,b_{\\mathrm{table}}\\,S_{\\mathrm{horner}}\\,b_{\\mathrm{tail}} \\le 1794 / 10^{17}$ and $\\text{\\texttt{e1SevenPartBudget}}\\,b_{\\mathrm{table}}\\,S_{\\mathrm{horner}}\\,b_{\\mathrm{tail}} \\le \\varepsilon_{E_1}$.",
+      "informal_statement": "Lemma 14 (lem_eone) grid-fma.tsv budget verification: b_table <= 1.076e-15, S_horner <= 4.4485, and b_tail <= 3e-23 imply e1SevenPartBudget <= 1.794e-14 <= 4e-14 = e1Eps.",
       "lean_theorem": "CongruentNumbers.lem_eone_budget_le_eps",
       "lean_statement_sha256": "8729dff0653e372ec85fbe3942a811635e3aa2e18127c5dbbd6bb3e0bf27ed5d",
       "fidelity": "exact",
@@ -285,7 +285,7 @@
     {
       "id": "two_level_block_sum_error_bound",
       "claim_id": "two_level_block_sum_error_bound",
-      "informal_statement": "For a finite index set $B \\subset \\mathbb{N}$, functions $E_{\\mathrm{blk}}, M_{\\mathrm{blk}}, S_{\\mathrm{blk}} \\colon \\mathbb{N} \\to \\mathbb{R}$, and reals $S, \\gamma_{\\mathrm{in}}, \\gamma_{\\mathrm{out}} \\in \\mathbb{R}$ with $0 \\le \\gamma_{\\mathrm{out}}$, $|E_{\\mathrm{blk}}(b)| \\le M_{\\mathrm{blk}}(b)$ and $|S_{\\mathrm{blk}}(b) - E_{\\mathrm{blk}}(b)| \\le \\gamma_{\\mathrm{in}} M_{\\mathrm{blk}}(b)$ for all $b \\in B$, and $|S - \\sum_{b \\in B} S_{\\mathrm{blk}}(b)| \\le \\gamma_{\\mathrm{out}} \\sum_{b \\in B} |S_{\\mathrm{blk}}(b)|$, we have $|S - \\sum_{b \\in B} E_{\\mathrm{blk}}(b)| \\le (\\gamma_{\\mathrm{out}} (1 + \\gamma_{\\mathrm{in}}) + \\gamma_{\\mathrm{in}}) \\sum_{b \\in B} M_{\\mathrm{blk}}(b)$.",
+      "informal_statement": "Lemma 15 (lem_round) two-level block summation absolute error bound: inner error gamma_in and outer error gamma_out yield |S - sum E_blk| <= (gamma_out * (1 + gamma_in) + gamma_in) * sum M_blk.",
       "lean_theorem": "CongruentNumbers.two_level_block_sum_error_bound",
       "lean_statement_sha256": "191d5e32c30a21667b6f34f711a00f7ec2f4c0e1cda66bdbb81c59d4ae354847",
       "fidelity": "exact",
@@ -297,7 +297,7 @@
     {
       "id": "lem_round_propagation",
       "claim_id": "lem_round_propagation",
-      "informal_statement": "For a finite index set $I \\subset \\mathbb{N}$, $\\beta \\in \\mathbb{N}$, reals $u, \\varepsilon, W^*, A^*, S, d, \\ell_1 \\in \\mathbb{R}$, and functions $\\chi, w, E, v, \\theta, t \\colon \\mathbb{N} \\to \\mathbb{R}$ satisfying $0 \\le u$, $1023 u < 1$, $(\\beta + 1) u < 1$, $0 \\le \\varepsilon$, $|\\chi_k| \\le 1$, $0 \\le E_k$, $|v_k - E_k| \\le \\varepsilon$, $|\\theta_k| \\le \\gamma_3(u)$, and $t_k = \\chi_k w_k v_k (1 + \\theta_k)$ for all $k \\in I$, together with $\\sum_{k \\in I} |w_k| \\le W^*$, $\\sum_{k \\in I} |w_k| E_k \\le A^*$, $|S - \\sum_{k \\in I} t_k| \\le \\rho(u, \\beta) \\sum_{k \\in I} |t_k|$, $|d - 2 S| \\le u |d|$, and $|\\ell_1 - d| \\le (1 / 10^{16}) |\\ell_1|$, we have $|\\ell_1 - 2 \\sum_{k \\in I} \\chi_k w_k E_k| \\le R^\\#(u, \\varepsilon, W^*, A^*, \\ell_1, \\beta)$.",
+      "informal_statement": "Lemma 15 (lem_round) rounding-error propagation: combines per-term E_1 error <= eps, 3-rounding perturbation <= gamma_3(u), weight/weighted sums <= W*, A*, two-level summation error <= rho * sum |t_k|, binary64 cast |d - 2S| <= u |d|, and 17-digit formatting |l1 - d| <= 10^-16 |l1| into |l1 - 2 sum chi_k w_k E_k| <= R#.",
       "lean_theorem": "CongruentNumbers.lem_round_propagation",
       "lean_statement_sha256": "a1edbf7c06a8db34dc749f068898ee166fe99c964b16afa46fbe464ab849fa34",
       "fidelity": "exact",
@@ -309,7 +309,7 @@
     {
       "id": "lem_round_of_e1_bound",
       "claim_id": "lem_round_of_e1_bound",
-      "informal_statement": "For a finite index set $I \\subset \\mathbb{N}$, $\\beta \\in \\mathbb{N}$, reals $u, \\varepsilon, W^*, E_{\\max}, S, d, \\ell_1 \\in \\mathbb{R}$, functions $\\chi, w, E, v, t \\colon \\mathbb{N} \\to \\mathbb{R}$, and $\\delta \\colon \\mathbb{N} \\to \\mathbb{N} \\to \\mathbb{R}$ satisfying $0 \\le u$, $1023 u < 1$, $(\\beta + 1) u < 1$, $0 \\le \\varepsilon$, $0 \\le E_{\\max}$, $|\\chi_k| \\le 1$, $0 \\le E_k \\le E_{\\max}$, $|v_k - E_k| \\le \\varepsilon$, $|\\delta_{k,i}| \\le u$ for all $i < 3$, and $t_k = \\chi_k w_k v_k \\prod_{i < 3} (1 + \\delta_{k,i})$ for all $k \\in I$, together with $\\sum_{k \\in I} |w_k| \\le W^*$, $|S - \\sum_{k \\in I} t_k| \\le \\rho(u, \\beta) \\sum_{k \\in I} |t_k|$, $|d - 2 S| \\le u |d|$, and $|\\ell_1 - d| \\le (1 / 10^{16}) |\\ell_1|$, we have $|\\ell_1 - 2 \\sum_{k \\in I} \\chi_k w_k E_k| \\le R^\\#(u, \\varepsilon, W^*, E_{\\max} W^*, \\ell_1, \\beta)$.",
+      "informal_statement": "Lemma 15 (lem_round) end-to-end specialization from 0 <= E_k <= E_max (giving A* = E_max * W*) and 3 elementary per-term roundings |delta_{k,i}| <= u.",
       "lean_theorem": "CongruentNumbers.lem_round_of_e1_bound",
       "lean_statement_sha256": "0f091c204b621650c3aa2251a4044d259dc243917bbfc7f41df897cd78702adb",
       "fidelity": "exact",
@@ -325,7 +325,7 @@
       "lean_theorem": "",
       "lean_statement_sha256": "",
       "fidelity": "unformalized",
-      "is_main": false,
+      "is_main": true,
       "nonvacuous_witness": "",
       "outside_lean_class": "external_literature_not_in_mathlib",
       "outside_lean_barrier": "Irreducible external barriers: modularity (Breuil-Conrad-Diamond-Taylor 2001), the Birch-Stephens root-number formula, the functional equation, Gross-Zagier (1986) and the Cremona / Rubin-Silverberg series are not in Mathlib; the 758,517-curve run (9,825.7 s on 32 cores, at most 87.34 core-hours, C binary64/x87 under Hypothesis (H)) is run-scale computation outside the kernel. The Lean side supplies the 1,406-integer certificate, the partition and slope-bridge assembly, and the Lemma 14/15 real-inequality propagation."
@@ -549,5 +549,6 @@
       "status": "benign",
       "justification": "1 / 2^53; constant nonzero denominator."
     }
-  ]
+  ],
+  "shipped_source_files": 24
 }

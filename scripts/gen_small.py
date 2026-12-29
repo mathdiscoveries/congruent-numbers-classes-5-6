@@ -30,7 +30,6 @@ HERE = Path(__file__).resolve().parent
 LEAN = HERE.parent
 REPO = LEAN.parents[2]
 CERT = REPO / 'papers' / 'congruent-numbers-classes-5-6' / 'draft1' / 'cert'
-FILES = ('past3-round2.json', 'past3-round3.json', 'left3-round2.json')
 ENTRY = re.compile(r'\((\d+), ⟨(\d+), (\d+), (\d+), (\d+), (\d+), (\d+)⟩\)')
 CHUNK_DEF = re.compile(r'^def smallChunk(\d+) : List', re.M)
 JOIN = re.compile(r'def smallCerts : List \(ℕ × TriangleCert\) :=\n((?:.|\n)*?)\n\n')
@@ -51,8 +50,8 @@ def read_triangles(folder):
     """The certificate of each number, as six integers, and the files'
     SHA-256 digests."""
     out, digests = {}, {}
-    for name in FILES:
-        path = folder / name
+    for path in sorted(folder.glob('*.json')):
+        name = path.name
         digests[name] = hashlib.sha256(path.read_bytes()).hexdigest()
         for t in json.loads(path.read_text())['triangles']:
             n = int(t['n'])

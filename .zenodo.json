@@ -6,7 +6,7 @@
     }
   ],
   "title": "Congruent Numbers in Classes 5 (mod 8) and 6 (mod 16) on (20,000,000, 25,000,000): Kernel Triangle Certification and Algebraic Foundations",
-  "description": "Lean 4 + Mathlib formalization (congruent-numbers-classes-5-6; 1 of 2 main results and 8 of 14 companion-paper claims fully verified in the pure Lean 4 kernel, plus the real-arithmetic error-propagation algebra of Lemmas 14 and 15; 26 compared theorems: 24 unconditional including the 1,406-curve certificate and 2 conditional on explicit analytic interfaces; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (congruent-numbers-classes-5-6; 1 of 2 main results and 8 of 14 companion-paper claims fully verified in the pure Lean 4 kernel, plus the real-arithmetic error-propagation algebra of Lemmas 14 and 15; 26 compared theorems: 24 unconditional including the 1,406-curve certificate and 2 conditional on explicit analytic interfaces; Solution.lean and the audited proof library have zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 26 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -47,6 +47,51 @@
     },
     {
       "identifier": "10.5802/jtnb.653",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jnt.2009.01.020",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4310/CDM.1995.v1995.n1.a1",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF01174749",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF02570859",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4310/CJM.2014.v2.n1.a4",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4310/AJM.2017.v21.n4.a5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/10586458.2000.10504662",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-030-79876-5_37",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1145/3372885.3373824",
       "relation": "references",
       "resource_type": "publication-article"
     }

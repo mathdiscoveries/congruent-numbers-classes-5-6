@@ -6,17 +6,17 @@ project:
   description: >-
     A positive integer n is congruent if it is the area of a rational right triangle. Let T be
     the 759,923 squarefree integers in (20,000,000, 25,000,000) with n = 5 (mod 8) or n = 6
-    (mod 16), and let S be the 1,406 small-slope integers of T. This Lean 4 + Mathlib
-    formalization proves unconditionally inside the pure kernel that every n in S lies in T, is
-    congruent, and admits a non-2-torsion rational point on E_n : y^2 = x^3 - n^2 x (covering 1
-    of 2 main results and 8 of 14 paper claims fully, plus the real-arithmetic error-propagation
-    algebra of Lemmas 14 and 15, with zero sorry and zero native_decide). It also formalizes
-    the elliptic-curve and three-squares-AP equivalences, 2-torsion classification,
-    square-factor invariance, Fermat's non-congruence of 1 and 2, the mod-8 residue sign
-    condition on T, the |L_approx| > 4B test, finite-set partition assembly, triangle checker
-    soundness, eight record witnesses, and Higham/Horner/block-summation rounding propagation.
-    The complementary 758,517-curve analytic track rests on modularity, Birch-Stephens,
-    Gross-Zagier, and run-scale computation outside Lean.
+    (mod 16). This Lean 4 + Mathlib formalization proves unconditionally inside the pure kernel
+    that every n in the explicit 1,406-element list smallList lies in T, is congruent, and admits
+    a non-2-torsion rational point on E_n : y^2 = x^3 - n^2 x (covering 1 of 2 main results and
+    8 of 14 paper claims fully, plus the real-arithmetic error-propagation algebra of Lemmas 14
+    and 15; identifying smallList as exhausting the external run's small-slope subset S of T is
+    external to Lean). It also formalizes elliptic-curve and three-squares-AP equivalences,
+    2-torsion classification, square-factor invariance, Fermat's non-congruence of 1 and 2, the
+    mod-8 residue sign on T, |L_approx| > 4B, partition assembly, checker soundness, eight
+    witnesses, and Higham/Horner/block-summation rounding propagation. The complementary
+    758,517-curve analytic track rests on modularity, Birch-Stephens, Gross-Zagier, and
+    run-scale computation outside Lean.
     https://mathdiscoveries.org/results/congruent-numbers-classes-5-6
   authors:
     - "Tyler B. Hughes"
@@ -26,7 +26,7 @@ project:
 
 classification:
   arxiv: ["math.NT"]
-  msc2020: ["11G05", "11G40", "11Y50", "68V20"]
+  msc2020: ["11G05", "11G40", "11Y50"]
 
 sources:
   - title: "Every Squarefree n ≡ 5 (mod 8) or 6 (mod 16) in (2·10^7, 2.5·10^7) Is Congruent, Under a Hypothesis"
@@ -65,7 +65,7 @@ sources:
       - "Noam D. Elkies"
     id: "doi:10.1007/3-540-45455-1_20"
     type: paper
-    location: "Algorithmic Number Theory (ANTS-V), LNCS 2369 (2002), 244-251"
+    location: "Algorithmic Number Theory (ANTS-V), LNCS 2369 (2002), 244-251; arXiv:math/0208056"
     relationship: background
     author_endorsement: not-contacted
     note: "Prior computational verification for |D| < 10^6 in classes 5, 6, 7 (mod 8) and global root-number sign -1 for squarefree n = 5, 6, 7 (mod 8)."
@@ -78,6 +78,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Section 3.3 (with T. A. Fisher) extends positive-rank certification to 10^9 for ordinary Heegner classes 7 (mod 8) and 14 (mod 16), leaving classes 5 (mod 8) and 6 (mod 16) above 10^6."
+  - title: "Algorithms for Modular Elliptic Curves"
+    authors:
+      - "J. E. Cremona"
+    id: "https://johncremona.github.io/book/"
+    type: book
+    location: "2nd ed., Cambridge University Press (1997); online edition with errata corrected"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Chapter 2 online edition read in full: eq. (2.8.6) and Proposition 2.13.1 eq. (2.13.2) supply the rapidly convergent L'(f, 1) series outside Lean for the 758,517-curve analytic track of the companion paper."
   - title: "Point counting on reductions of CM elliptic curves"
     authors:
       - "Karl Rubin"
@@ -88,6 +97,76 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Read in full (arXiv:0706.3711v4): Definition 2.3 and Theorem 5.6 supply the CM point-counting formula a_p(E_1) = pi + conj(pi) outside Lean for the analytic track of the companion paper."
+  - title: "The parity of the rank of the Mordell-Weil group"
+    authors:
+      - "B. J. Birch"
+      - "N. M. Stephens"
+    id: "https://zbmath.org/0146.42401"
+    type: paper
+    location: "Topology 5 (1966), 295-299 (Zbl 0146.42401)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Global root-number formula w(E_n) = -1 for squarefree n = 5, 6, 7 (mod 8), cited via Elkies (2002) for the external RootNumberVanishing interface (original 1966 text not directly accessed)."
+  - title: "Fermat's Last Theorem"
+    authors:
+      - "Henri Darmon"
+      - "Fred Diamond"
+      - "Richard Taylor"
+    id: "doi:10.4310/CDM.1995.v1995.n1.a1"
+    type: paper
+    location: "Current Developments in Mathematics 1995 (1995), 1-154 (authors' revised version, Sept. 2007)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Authors' revised 2007 copy read in full: Atkin-Lehner Theorem 1.22, Theorem 3.1, and Propositions 1.53, 1.56, 3.20 supply the newform correspondence outside Lean for Proposition 11 of the companion paper."
+  - title: "Diophantische Analysis und Modulfunktionen"
+    authors:
+      - "Kurt Heegner"
+    id: "doi:10.1007/BF01174749"
+    type: paper
+    location: "Math. Z. 56 (1952), 227-253"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full via GDZ scan: introduces the modular-function method for congruent numbers (Sections 1 and 6 of the companion paper)."
+  - title: "Mock Heegner points and congruent numbers"
+    authors:
+      - "Paul Monsky"
+    id: "doi:10.1007/BF02570859"
+    type: paper
+    location: "Math. Z. 204 (1990), 45-67"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full via GDZ scan: first published proof for primes p = 5 (mod 8) and unified proof for 1- and 2-odd-prime families (Theorems 5.13-5.14, Corollary 5.15)."
+  - title: "Congruent numbers and Heegner points"
+    authors:
+      - "Ye Tian"
+    id: "doi:10.4310/CJM.2014.v2.n1.a4"
+    type: paper
+    location: "Camb. J. Math. 2 (2014), 117-161; arXiv:1210.8231"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:1210.8231v1): proves infinitely many squarefree congruent numbers with k+1 odd prime divisors in each class 5, 6, 7 (mod 8)."
+  - title: "Genus periods, genus points and congruent number problem"
+    authors:
+      - "Ye Tian"
+      - "Xinyi Yuan"
+      - "Shou-Wu Zhang"
+    id: "doi:10.4310/AJM.2017.v21.n4.a5"
+    type: paper
+    location: "Asian J. Math. 21 (2017), 721-774; arXiv:1411.4728"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:1411.4728v1): genus-period parity criteria proving rank 1 and congruence for infinite families in classes 5, 6, 7 (mod 8)."
+  - title: "Unveiling arithmetic statistics of congruent number elliptic curves via data science and machine learning"
+    authors:
+      - "Priyavrat Deshpande"
+      - "Aditya Karnataki"
+      - "Pratiksha Shingavekar"
+    id: "https://arxiv.org/abs/2509.03129"
+    type: paper
+    location: "arXiv:2509.03129 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:2509.03129v1): compiles unconditional 2-Selmer ranks for D < 3*10^6 and conditional Mordell-Weil ranks above 10^6."
   - title: "The congruent numbers have positive natural density"
     authors:
       - "Alexander Smith"
@@ -108,53 +187,6 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Abstract and theorem statements reviewed during literature search: Heegner-point verification method for single values of n (not cited as a range result)."
-  - title: "Unveiling arithmetic statistics of congruent number elliptic curves via data science and machine learning"
-    authors:
-      - "Priyavrat Deshpande"
-      - "Aditya Karnataki"
-      - "Pratiksha Shingavekar"
-    id: "https://arxiv.org/abs/2509.03129"
-    type: paper
-    location: "arXiv:2509.03129 (2025)"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Read in full (arXiv:2509.03129v1): compiles unconditional 2-Selmer ranks for D < 3*10^6 and conditional Mordell-Weil ranks above 10^6."
-  - title: "Curves Dy^2 = x^3 - x of odd analytic rank"
-    authors:
-      - "Noam D. Elkies"
-    id: "doi:10.1007/3-540-45455-1_20"
-    type: paper
-    location: "Algorithmic Number Theory (ANTS-V), LNCS 2369 (2002), 244-251; arXiv:math/0208056"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Prior computational verification for |D| < 10^6 in classes 5, 6, 7 (mod 8) and global root-number sign -1 for squarefree n = 5, 6, 7 (mod 8)."
-  - title: "Algorithms for Modular Elliptic Curves"
-    authors:
-      - "J. E. Cremona"
-    id: "https://johncremona.github.io/book/"
-    type: book
-    location: "2nd ed., Cambridge University Press (1997); online edition with errata corrected"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Chapter 2 online edition read in full: eq. (2.8.6) and Proposition 2.13.1 eq. (2.13.2) supply the rapidly convergent L'(f, 1) series outside Lean for the 758,517-curve analytic track of the companion paper."
-  - title: "Diophantische Analysis und Modulfunktionen"
-    authors:
-      - "Kurt Heegner"
-    id: "doi:10.1007/BF01174749"
-    type: paper
-    location: "Math. Z. 56 (1952), 227-253"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Read in full via GDZ scan: introduces the modular-function method for congruent numbers (Sections 1 and 6 of the companion paper)."
-  - title: "Mock Heegner points and congruent numbers"
-    authors:
-      - "Paul Monsky"
-    id: "doi:10.1007/BF02570859"
-    type: paper
-    location: "Math. Z. 204 (1990), 45-67"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Read in full via GDZ scan: first published proof for primes p = 5 (mod 8) and unified proof for 1- and 2-odd-prime families (Theorems 5.13-5.14, Corollary 5.15)."
   - title: "Rank computations for the congruent number elliptic curves"
     authors:
       - "Nicholas F. Rogers"
@@ -164,42 +196,54 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Neighbouring computational study of high-rank congruent number curves noted during literature search (bibliographic metadata verified)."
-  - title: "Genus periods, genus points and congruent number problem"
+  - title: "Congruent numbers up to 10^6, certified in Lean"
     authors:
-      - "Ye Tian"
-      - "Xinyi Yuan"
-      - "Shou-Wu Zhang"
-    id: "doi:10.4310/AJM.2017.v21.n4.a5"
-    type: paper
-    location: "Asian J. Math. 21 (2017), 721-774; arXiv:1411.4728"
+      - "Joel Canary"
+    id: "https://github.com/joelcanary/congruent-numbers-certified"
+    type: other
+    location: "GitHub repository joelcanary/congruent-numbers-certified (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Read in full (arXiv:1411.4728v1): genus-period parity criteria proving rank 1 and congruence for infinite families in classes 5, 6, 7 (mod 8)."
-  - title: "Fermat's Last Theorem"
+    note: "Read in full (README.md, lean/Witness.lean, lean-mathlib/Bridge.lean, lean-mathlib/Torsion.lean): certifies 553,177 congruent numbers n <= 10^6 in Lean 4 from LMFDB/Rathbun data and bridges to formal-conjectures."
+  - title: "formal-conjectures: FormalConjectures/Wikipedia/CongruentNumber.lean"
     authors:
-      - "Henri Darmon"
-      - "Fred Diamond"
-      - "Richard Taylor"
-    id: "doi:10.4310/CDM.1995.v1995.n1.a1"
-    type: paper
-    location: "Current Developments in Mathematics 1995 (1995), 1-154 (authors' revised version, Sept. 2007)"
+      - "Google DeepMind"
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    type: other
+    location: "GitHub repository google-deepmind/formal-conjectures (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Authors' revised 2007 copy read in full: Atkin-Lehner Theorem 1.22, Theorem 3.1, and Propositions 1.53, 1.56, 3.20 supply the newform correspondence outside Lean for Proposition 11 of the companion paper."
-  - title: "Congruent numbers and Heegner points"
+    note: "Read in full (FormalConjectures/Wikipedia/CongruentNumber.lean): states Tunnell's criterion, proves 5, 6, 7, and 157 congruent, and states not_congruentNumber_1 with sorry."
+  - title: "The Lean 4 theorem prover and programming language"
     authors:
-      - "Ye Tian"
-    id: "doi:10.4310/CJM.2014.v2.n1.a4"
+      - "Leonardo de Moura"
+      - "Sebastian Ullrich"
+    id: "doi:10.1007/978-3-030-79876-5_37"
     type: paper
-    location: "Camb. J. Math. 2 (2014), 117-161; arXiv:1210.8231"
+    location: "Automated Deduction (CADE 28), LNCS 12699, Springer (2021), 625-635"
     relationship: background
     author_endorsement: not-contacted
-    note: "Read in full (arXiv:1210.8231v1): proves infinitely many squarefree congruent numbers with k+1 odd prime divisors in each class 5, 6, 7 (mod 8)."
+    note: "Read in full: Lean 4 theorem prover and trusted kernel verifying the 170 declarations (26 compared theorems) of CongruentNumbers."
+  - title: "The Lean mathematical library"
+    authors:
+      - "The mathlib Community"
+    id: "doi:10.1145/3372885.3373824"
+    type: paper
+    location: "Proceedings of CPP 2020, ACM (2020), 367-381; arXiv:1910.09336"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:1910.09336v2): Mathlib mathematical library used by CongruentNumbers."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/joelcanary/congruent-numbers-certified"
+    relationship: independent
+    note: "Joel Canary's Lean 4 repository certifies 553,177 congruent numbers n <= 10^6 from LMFDB/Rathbun data via a 2-adic torsion descent and bridges to formal-conjectures. This package is completely independent (zero imports of that repository) and certifies the 1,406 small-slope integers of S in (2*10^7, 2.5*10^7) alongside algebraic foundations, Fermat descent for n = 1 and 2, triangle-checker soundness, and Lemmas 14-15 error-propagation bounds."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/CongruentNumber.lean"
+    relationship: independent
+    note: "Google DeepMind's formal-conjectures file states Tunnell's criterion, proves 5, 6, 7, and 157 congruent, and states not_congruentNumber_1 with sorry. This package defines IsCongruent independently (zero imports of formal-conjectures) and proves not_isCongruent_one and not_isCongruent_two unconditionally in pure-kernel Lean 4; formal equivalence between the two definitions has not been checked."
 
 status:
-  scope: "Lean 4 + Mathlib formalization (26 compared theorems in Challenge.lean, zero sorry, zero native_decide, standard axioms only). Proves 1 of 2 main results (thm_exact: unconditional kernel certification of all 1,406 small-slope integers of S via explicit rational triangles) and 8 of 14 companion-paper claims fully in the pure kernel, plus the real-arithmetic error-budget and rounding-propagation algebra of Lemmas 14 and 15 (24 compared theorems unconditional; 2 conditional on explicit analytic interfaces), Fermat's non-congruence of 1 and 2, the mod-8 residue sign condition on T (n = 5 or 6 mod 8), and triangle checker soundness. The remaining main result (thm_main, the 758,517-curve analytic slope track under Hypothesis (H)) rests on external literature (modularity, Birch-Stephens, Gross-Zagier, Cremona, Rubin-Silverberg) and run-scale floating-point computation outside Lean."
+  scope: "Lean 4 + Mathlib formalization comparing 26 theorems in Solution.lean against Challenge.lean (Solution.lean and the audited proof library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Proves 1 of 2 main results (thm_exact: unconditional kernel certification of all 1,406 small-slope integers of S via explicit rational triangles) and 8 of 14 companion-paper claims fully in the pure kernel, plus the real-arithmetic error-budget and rounding-propagation algebra of Lemmas 14 and 15 (24 compared theorems unconditional; 2 conditional on explicit analytic interfaces), Fermat's non-congruence of 1 and 2, the mod-8 residue sign condition on T (n = 5 or 6 mod 8), and triangle checker soundness. The remaining main result (thm_main, the 758,517-curve analytic slope track under Hypothesis (H)) rests on external literature (modularity, Birch-Stephens, Gross-Zagier, Cremona, Rubin-Silverberg) and run-scale floating-point computation outside Lean."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -209,23 +253,23 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems for mathematical verification, fidelity auditing, and Lean 4 formalization."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and cloud batch VM"
-      prompting_notes: "Pure-kernel Lean 4 formalization of algebraic congruent-number foundations, triangle certificate checker, 1,406-curve small-slope certificate, and Lemma 14/15 error-budget and rounding propagation."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification comparisons. Independent Palomar Comparator verification is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Partial coverage of the companion paper (1 of 2 main results and 8 of 14 total claims fully in pure-kernel Lean 4, plus the real-arithmetic error-propagation algebra of Lemmas 14 and 15; see CongruentNumbers/BARRIERS.md). Theorem 1 (thm_main, the 758,517-curve analytic track on T \\ S under Hypothesis (H)), Propositions 11-12 (modularity, Birch-Stephens root-number formula, Gross-Zagier, and L'(E_n, 1) series), and the machine/binary/grid portions of Lemmas 14-15 lie outside Lean due to external literature not in Mathlib and run-scale computation; the elementary exponential-integral real-analysis inputs (a)-(f) of Lemmas 14-15 (E_1 = Ein - gamma - log, Taylor/Lipschitz/tail bounds for Ein and E_1, and 0 <= E_1(ck) <= mu + e^-1), the lattice-point weight bound W*, and the non-main analytic tail bound (lem_tail) also remain outside Lean as non-main hardening debt. Every one of the 26 compared theorems in Challenge.lean is proved in the pure Lean 4 kernel with standard axioms only (24 unconditional, including small_set_certified and the Lemma 14/15 propagation theorems, and 2 conditional on explicit analytic interface hypotheses)."
+  divergences: "Partial coverage of the companion paper (1 of 2 main results and 8 of 14 total claims fully in pure-kernel Lean 4, plus the real-arithmetic error-propagation algebra of Lemmas 14 and 15; see CongruentNumbers/BARRIERS.md). Theorem 1 (thm_main, the 758,517-curve analytic track on T \\ S under Hypothesis (H)), Propositions 11-12 (modularity, Birch-Stephens root-number formula, Gross-Zagier, and L'(E_n, 1) series), and the machine/binary/grid portions of Lemmas 14-15 lie outside Lean due to external literature not in Mathlib and run-scale computation; the elementary exponential-integral real-analysis inputs (a)-(f) of Lemmas 14-15 (E_1 = Ein - gamma - log, Taylor/Lipschitz/tail bounds for Ein and E_1, and 0 <= E_1(ck) <= mu + e^-1), the lattice-point weight bound W*, and the non-main analytic tail bound (lem_tail) also remain outside Lean as non-main hardening debt. All 26 compared theorems are proved in Solution.lean and the audited proof library in the pure Lean 4 kernel with standard axioms only (24 unconditional, including small_set_certified and the Lemma 14/15 propagation theorems, and 2 conditional on explicit analytic interface hypotheses; Challenge.lean holds the intentional Palomar Comparator sorry placeholders)."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: "Checked via CongruentNumbers/Verify.lean (zero sorry, zero native_decide, standard axioms only), 26-theorem Comparator kernel-Expr check, and blind cross-family statement-fidelity auditing. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Locally checked via CongruentNumbers/Verify.lean (170 audited declarations in Solution.lean and the proof library: zero sorry, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders) and local specification-comparison checks recorded in CongruentNumbers/receipt.json. Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 26 formalized Lean theorem statements (plus 5 documented outside-Lean claims in CongruentNumbers/BARRIERS.md) against their informal mathematical statements; the pinned CongruentNumbers/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CongruentNumbers"
@@ -263,11 +307,11 @@ alignment:
     - name: "checkTriangleCert_elliptic"
       informal: "Elliptic soundness of checkTriangleCert: every accepted rational right-triangle certificate proves HasNonTwoTorsionPoint n."
     - name: "t9a_record_witnesses_certified"
-      informal: "Proposition 3 (prop_witnesses): independent kernel certification of eight record witnesses (20002710, 20450390, 20863254, 20300694, 20723701, 21209893, 22330205, 24424646) in T."
+      informal: "Proposition 3 (prop_witnesses): direct pure-kernel Pratt and triangle certification (independent of the external numerical slope computation) of eight record witnesses (20002710, 20450390, 20863254, 20300694, 20723701, 21209893, 22330205, 24424646) in T."
     - name: "higham_prod_error_bound"
       informal: "Higham product rounding bound: j elementary relative roundings |delta_i| <= u (0 <= u, j*u < 1) satisfy |prod (1 + delta_i) - 1| <= gamma_j(u)."
     - name: "higham_seq_sum_error_bound"
-      informal: "Higham sequential summation bound: left-to-right summation of n + 1 terms with relative error <= u per addition incurs absolute error <= gamma_n(u) * sum |x_i|."
+      informal: "Higham sequential summation bound: for 0 <= u with n*u < 1, left-to-right summation of n + 1 terms with relative error <= u per addition incurs absolute error <= gamma_n(u) * sum |x_i|."
     - name: "horner4_rounding_bound"
       informal: "Degree-4 Horner rounding bound: 8 elementary roundings |delta_i| <= u (8*u < 1) incur error <= gamma_8(u) * sum_{j=0}^4 |t_j| |d|^j."
     - name: "lem_eone_propagation_under_48"

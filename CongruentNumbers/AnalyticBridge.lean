@@ -16,10 +16,11 @@ import Mathlib.Tactic
 # Root-Number / Conductor Rules, `|L'_approx| > 4 B` Soundness, and T9a Hybrid Coverage Bridge
 
 Provides:
-1. Exact Birch–Stephens conductor (`conductor n`) and root-number sign (`rootNumberSign n`)
-   formulas for squarefree `n`, proving unconditionally that every `n ∈ InT9aClass` has
-   `rootNumberSign n = -1`, `n % 8 ∈ {5, 6}`, and disjoint class-5 / class-6 conductors
-   `32 n^2` vs `16 n^2`.
+1. Defined numerical conductor formula (`conductor n`) and mod-8 residue-sign formula
+   (`rootNumberSign n`), proving unconditionally that every `n ∈ InT9aClass` has
+   `rootNumberSign n = -1`, `n % 8 ∈ {5, 6}`, and disjoint class-5 / class-6 formula values
+   `32 n^2` vs `16 n^2` (identification of these formulas with the elliptic-curve conductor
+   `N(E_n)` and Birch–Stephens root number `w(E_n)` applies externally to squarefree `n`).
 2. Soundness of the numerical `L'(E_n, 1) ≠ 0` gap test over `ℝ`:
    - `lprime_ne_zero_of_gap`: `|L'_true - L'_approx| ≤ B_trunc + B_e1 + B_log` and
      `|L'_approx| > 4 * B_total` implies `L'_true ≠ 0 ∧ |L'_true| > 3 * B_total`.
@@ -42,23 +43,30 @@ namespace CongruentNumbers
 
 /-! ### Conductor and Birch–Stephens Root-Number Sign Rules -/
 
-/-- Exact conductor `N(E_n)` of the congruent-number curve `E_n : y^2 = x^3 - n^2 x` for
-squarefree `n`: `32 n^2` when `n` is odd, and `16 n^2` when `n` is even. -/
+/-- Defined numerical conductor formula: `32 n^2` when `n` is odd, and `16 n^2` when `n` is even
+(matches the elliptic-curve conductor `N(E_n)` of `E_n : y^2 = x^3 - n^2 x` externally for
+squarefree `n`; the elliptic-curve conductor itself is not formalized in Lean). -/
 def conductor (n : ℕ) : ℕ :=
   if n % 2 = 1 then 32 * n ^ 2 else 16 * n ^ 2
 
-/-- Birch–Stephens global root number `w(E_n) ∈ {-1, 1}` for squarefree `n`:
-`w(E_n) = -1` precisely when `n ≡ 5, 6, 7 (mod 8)`, and `+1` otherwise. -/
+/-- Explicit mod-8 residue-sign function `rootNumberSign n ∈ {-1, 1}` matching the formula
+of Birch–Stephens on squarefree `n` (`-1` precisely when `n ≡ 5, 6, 7 (mod 8)`, and `+1`
+otherwise; identifying this residue-sign function with the analytic root number `w(E_n)` of
+the elliptic curve `E_n` is external literature outside Lean, documented in `BARRIERS.md`). -/
 def rootNumberSign (n : ℕ) : ℤ :=
   if n % 8 = 5 ∨ n % 8 = 6 ∨ n % 8 = 7 then -1 else 1
 
-/-- Every `n ≡ 5 (mod 8)` has odd conductor `32 n^2`. -/
+/-- Every `n ≡ 5 (mod 8)` is odd and therefore satisfies the odd-`n` conductor formula
+`conductor n = 32 n^2` (without requiring squarefreeness in Lean; identification with the
+elliptic-curve conductor `N(E_n)` is external and restricted to squarefree `n`). -/
 theorem conductor_t9a_class5 {n : ℕ} (h : n % 8 = 5) : conductor n = 32 * n ^ 2 := by
   unfold conductor
   have hodd : n % 2 = 1 := by omega
   simp [hodd]
 
-/-- Every `n ≡ 6 (mod 16)` has even conductor `16 n^2`. -/
+/-- Every `n ≡ 6 (mod 16)` is even and therefore satisfies the even-`n` conductor formula
+`conductor n = 16 n^2` (without requiring squarefreeness in Lean; identification with the
+elliptic-curve conductor `N(E_n)` is external and restricted to squarefree `n`). -/
 theorem conductor_t9a_class6 {n : ℕ} (h : n % 16 = 6) : conductor n = 16 * n ^ 2 := by
   unfold conductor
   have heven : n % 2 ≠ 1 := by omega
@@ -74,7 +82,9 @@ theorem mod_eight_of_inT9aClass {n : ℕ} (h : InT9aClass n) : n % 8 = 5 ∨ n %
   · exact Or.inl h5
   · exact Or.inr (by omega)
 
-/-- Every `n ∈ InT9aClass` has Birch–Stephens root number `w(E_n) = -1`. -/
+/-- Every `n ∈ InT9aClass` satisfies `rootNumberSign n = -1` for the explicitly defined mod-8
+residue-sign function (its identification with the Birch–Stephens analytic root number `w(E_n)`
+is external literature outside Lean, documented in `BARRIERS.md`). -/
 theorem rootNumberSign_eq_neg_one_of_inT9aClass {n : ℕ} (h : InT9aClass n) :
     rootNumberSign n = -1 := by
   unfold rootNumberSign

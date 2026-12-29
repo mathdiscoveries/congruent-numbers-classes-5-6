@@ -11,13 +11,15 @@ public import CongruentNumbers
 /-!
 # Axiom Verification Audit for `CongruentNumbers`
 
-Prints the Lean 4 kernel axioms used by every public theorem, lemma, proposition,
-and corollary in `CongruentNumbers` (including `CongruentNumbers.Sanity`). A clean audit
+Prints the Lean 4 kernel axioms used by each explicitly listed public theorem, lemma, proposition,
+and corollary in `CongruentNumbers` (including `CongruentNumbers.Sanity`).
+Compiler-generated auxiliary theorems (such as `*.eq_1`, `*.eq_def`, `*.congr_simp`)
+are not separately queried. A clean audit
 must show ONLY Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
 
--- Core theory, elliptic curve bijection, and Fermat's descent (Defs.lean)
+-- Core theory, elliptic curve existence equivalence, and Fermat's descent (Defs.lean)
 #print axioms CongruentNumbers.not_isCongruent_zero
 #print axioms CongruentNumbers.rat_sq_ne_two
 #print axioms CongruentNumbers.rat_pythagorean_legs_ne

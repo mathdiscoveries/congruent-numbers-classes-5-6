@@ -17,10 +17,10 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Sanity Checks, Non-Vacuity Witnesses, and Planted-Mutant Calibration for `CongruentNumbers`
+# Sanity Checks, Hypothesis-Satisfiability / Binder-Inhabitation Witnesses, and Planted-Mutant Calibration for `CongruentNumbers`
 
 Kernel-checked tests (zero `sorry`, zero `native_decide`, standard axioms only):
-1. Canonical non-vacuity witnesses (`∃ b₁ … bₙ, True`) for every binder-bearing theorem in
+1. Canonical hypothesis-satisfiability / binder-inhabitation witnesses (`∃ b₁ … bₙ, True`) for every binder-bearing theorem in
    `Challenge.lean` (21 of 26 compared theorems; the other 5 are closed ground statements).
 2. Both affirmative and negative (planted-mutant) tests for every definition on the trusted
    definition surface (`IsCongruent`, `OnCurve`, `HasNonTwoTorsionPoint`, `IsThreeSquaresAP`,
@@ -36,7 +36,7 @@ namespace CongruentNumbers.Sanity
 
 open CongruentNumbers
 
-/-! ### Canonical Non-Vacuity Witnesses (all 21 binder-bearing compared theorems) -/
+/-! ### Canonical Hypothesis-Satisfiability / Binder-Inhabitation Witnesses (all 21 binder-bearing compared theorems) -/
 
 theorem small_set_certified_nonvacuous :
     ∃ n : ℕ, ∃ _ : n ∈ smallList, True :=

@@ -36,10 +36,12 @@ Provides:
      `InT9aClass 20000006`, `¬ Squarefree 20000004`, and `¬ InT9aClass 20000004`.
    - All 8 concrete T9a `(20M, 25M)` record witnesses — including `20,002,710`, `20,450,390`
      (with exact `verify.out` elliptic points `(20392554, 17920348992)` and
-     `(25888810, 80773087200)`), `20,863,254` (shortest side in all 1,406, integer triangle
+     `(25888810, 80773087200)`), `20,863,254` (integer right triangle
      `(437, 95484, 95485)`), AND ALL FIVE `left3` hard numbers (`20,300,694`, `20,723,701`,
-     `21,209,893`, `22,330,205` — the 187-character maximum-height triangle of T9a — and
-     `24,424,646`), proving `InT9aClass n ∧ IsCongruent n ∧ HasNonTwoTorsionPoint n` for each.
+     `21,209,893`, `22,330,205` (the largest-height certificate among the 1,406 supplied entries:
+     187-character certificate; the Lean theorem proves congruence and rational-point existence,
+     not extremality), and `24,424,646`), proving
+     `InT9aClass n ∧ IsCongruent n ∧ HasNonTwoTorsionPoint n` for each.
 -/
 
 @[expose] public section
@@ -582,16 +584,16 @@ theorem not_inT9aClass_20000004 : ¬ InT9aClass 20000004 :=
 
 /-! ### Exact T9a `(20M, 25M)` Record Witnesses (`past3` & ALL 5 `left3` Certificates) -/
 
-/-- `past3` round 2 certificate for `n = 20,002,710` (first small-slope number of T9a). -/
+/-- `past3` batch-2 certificate for `n = 20,002,710` (first small-slope number of T9a). -/
 def cert20002710 : TriangleCert := ⟨11424, 13, 364195, 8, 4735417, 104⟩
 
-/-- `past3` round 3 certificate for `n = 20,450,390` (README worked example). -/
+/-- `past3` batch-3 certificate for `n = 20,450,390` (README worked example). -/
 def cert20450390 : TriangleCert := ⟨3120, 1, 2045039, 156, 2102161, 156⟩
 
-/-- `past3` round 2 certificate for `n = 20,863,254` (shortest side in all 1,406; integer triangle). -/
+/-- `past3` batch-2 certificate for `n = 20,863,254` (integer right triangle `(437, 95484, 95485)`; theorem proves congruence and curve-point existence, not side-length extremality). -/
 def cert20863254 : TriangleCert := ⟨437, 1, 95484, 1, 95485, 1⟩
 
-/-- `left3` round 2 certificate #1 (`n = 20,300,694`). -/
+/-- `left3` follow-up certificate #1 (`n = 20,300,694`). -/
 def cert20300694 : TriangleCert :=
   ⟨162960937547013695416372801,
    17776634628786933912060,
@@ -600,7 +602,7 @@ def cert20300694 : TriangleCert :=
    29493292812419705209195448256589925446129435641705601,
    2896897045537828524025774439918356566866309880060⟩
 
-/-- `left3` round 2 certificate #2 (`n = 20,723,701`). -/
+/-- `left3` follow-up certificate #2 (`n = 20,723,701`). -/
 def cert20723701 : TriangleCert :=
   ⟨9595663141328887383352753,
    2459095495383763661700,
@@ -609,7 +611,7 @@ def cert20723701 : TriangleCert :=
    267016625136778991014108746979060550482814268102241,
    23596652006061882101321191324370119114055660100⟩
 
-/-- `left3` round 2 certificate #3 (`n = 21,209,893`). -/
+/-- `left3` follow-up certificate #3 (`n = 21,209,893`). -/
 def cert21209893 : TriangleCert :=
   ⟨1193413724593701266110551321917,
    177131195417955500801692470,
@@ -618,7 +620,8 @@ def cert21209893 : TriangleCert :=
    1949320705480511849178591082029412002771544202606729626056361,
    211390799665477025665348463889280548312775875829404864990⟩
 
-/-- `left3` round 2 certificate #4 (`n = 22,330,205`; largest 187-char side in all of T9a). -/
+/-- `left3` follow-up certificate #4 (`n = 22,330,205`; largest-height 187-char certificate
+among the 1,406 supplied entries). -/
 def cert22330205 : TriangleCert :=
   ⟨292489389464630472124889629989123409581899040210899,
    99060154722796509280445566381281448614182871564,
@@ -627,7 +630,7 @@ def cert22330205 : TriangleCert :=
    99981341316384179882516178246270660014875550332724554625306652311012595464089710013127735704561,
    6487635060928142358833676335604874137942804878333490145213375398426063676854077527460552196⟩
 
-/-- `left3` round 2 certificate #5 (`n = 24,424,646`). -/
+/-- `left3` follow-up certificate #5 (`n = 24,424,646`). -/
 def cert24424646 : TriangleCert :=
   ⟨565962432708953,
    36202121670,
@@ -690,8 +693,9 @@ theorem witness_20450390 :
     rwa [hpt] at hcp
   exact ⟨hin, checkTriangleCert_sound hcheck, checkTriangleCert_elliptic hcheck, hpt, hon⟩
 
-/-- `20,863,254 = 2 * 3 * 19 * 23 * 73 * 109` (shortest side in all 1,406; integer right triangle
-`(437, 95484, 95485)`) satisfies `InT9aClass`, `IsCongruent`, and `HasNonTwoTorsionPoint`. -/
+/-- `20,863,254 = 2 * 3 * 19 * 23 * 73 * 109` (integer right triangle `(437, 95484, 95485)`;
+proves congruence and rational-point existence, not side-length extremality) satisfies
+`InT9aClass`, `IsCongruent`, and `HasNonTwoTorsionPoint`. -/
 theorem witness_20863254 :
     InT9aClass 20863254 ∧ IsCongruent 20863254 ∧ HasNonTwoTorsionPoint 20863254 := by
   have hcheck : checkTriangleCert 20863254 cert20863254 = true := by decide
@@ -755,8 +759,9 @@ theorem witness_21209893 :
     · exact prime_24749
   exact ⟨hin, checkTriangleCert_sound hcheck, checkTriangleCert_elliptic hcheck⟩
 
-/-- `left3` #4: `22,330,205 = 5 * 4466041` (the single highest-digit triangle in all 1,406)
-satisfies `InT9aClass`, `IsCongruent`, and `HasNonTwoTorsionPoint`. -/
+/-- `left3` #4: `22,330,205 = 5 * 4466041` (the largest-height 187-character certificate among
+the 1,406 supplied entries; this theorem proves `InT9aClass`, `IsCongruent`, and
+`HasNonTwoTorsionPoint`, not extremality). -/
 theorem witness_22330205 :
     InT9aClass 22330205 ∧ IsCongruent 22330205 ∧ HasNonTwoTorsionPoint 22330205 := by
   have hcheck : checkTriangleCert 22330205 cert22330205 = true := by decide
@@ -786,7 +791,7 @@ theorem witness_24424646 :
     · exact prime_5003
   exact ⟨hin, checkTriangleCert_sound hcheck, checkTriangleCert_elliptic hcheck⟩
 
-/-- The complete `left3` round-2 certificate list (all 5 numbers that `past3` left unresolved). -/
+/-- The complete `left3` follow-up certificate list (all 5 numbers that `past3` left unresolved). -/
 def left3Certs : List (ℕ × TriangleCert) :=
   [ (20300694, cert20300694),
     (20723701, cert20723701),
@@ -794,7 +799,7 @@ def left3Certs : List (ℕ × TriangleCert) :=
     (22330205, cert22330205),
     (24424646, cert24424646) ]
 
-/-- **Batch Kernel Verification of `left3`**: all 5 `left3` round-2 certificates pass
+/-- **Batch Kernel Verification of `left3`**: all 5 `left3` follow-up certificates pass
 `checkTriangleCertList` in the Lean kernel (zero `native_decide`), proving `IsCongruent n`
 and `HasNonTwoTorsionPoint n` for every `n ∈ {20300694, 20723701, 21209893, 22330205, 24424646}`. -/
 theorem left3_all_five_certified :

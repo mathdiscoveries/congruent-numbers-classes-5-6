@@ -1,10 +1,6 @@
 # Claims Outside the Lean 4 Kernel, with Their Barriers
 
-Every one of the 26 compared theorems in `Challenge.lean` (and all 170 declarations in
-`CongruentNumbers/Verify.lean`) is proved in pure-kernel Lean 4 (`0 sorry`, `0 native_decide`,
-standard axioms `{propext, Classical.choice, Quot.sound}` only; 24 compared theorems are
-unconditional, including `small_set_certified` and the real-arithmetic error-propagation
-theorems for Lemmas 14 and 15, and 2 are conditional on explicit analytic interface hypotheses).
+Every one of the 26 compared theorems is proved in `Solution.lean` and the audited library (with all 170 declarations audited in `CongruentNumbers/Verify.lean`) in pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only; `Challenge.lean` holds the intentional Palomar Comparator `sorry` placeholders against which Palomar Comparator checks `Solution.lean`; 24 compared theorems are unconditional, including `small_set_certified` and the real-arithmetic error-propagation theorems for Lemmas 14 and 15, and 2 are conditional on explicit analytic interface hypotheses).
 
 In the companion paper, **1 of 2 main results** (`thm_exact`, `CongruentNumbers.small_set_certified`
 for all 1,406 small-slope integers of `S`) and **8 of 14 total paper claims** are fully verified
@@ -68,8 +64,8 @@ reasons documented below.
   and Proposition 2.13.1 (rapidly convergent `L'(f, 1)` series from the modular functional
   equation), and Rubin–Silverberg (2009) Theorem 5.6 (CM point counting for `E_1`), none of which
   are formalized in Mathlib v4.35.0. Spot-checked against PARI `ellan` across 1,180,000
-  coefficients (`coeffs.py`) and PARI `lfun` across all 126 squarefree `n ≤ 400` in classes
-  `5, 6, 7 (mod 8)` (`slope_indep.py`).
+  coefficients and PARI `lfun` across all 126 squarefree `n ≤ 400` in classes
+  `5, 6, 7 (mod 8)` (companion verification scripts archived at `https://mathdiscoveries.org/results/congruent-numbers-classes-5-6`).
 
 ## 4. Lemma 14 (`lem_eone`, Exponential-Integral Evaluation Bound — Partial Lean Propagation + External Machine/Grid Barrier + Real-Analysis Inputs)
 
@@ -91,10 +87,10 @@ reasons documented below.
 - **Remaining outside-Lean class:** `external_compute_scale`.
 - **Irreducible external machine/binary/grid barrier:** Connecting the compiled C binary `cn_l1`
   and its actual runtime operations to the local floating-point hypotheses requires ELF disassembly
-  (`binary.py`), the empirical/machine assumption Hypothesis (H)(a) that C `libm` `log` returns
+  (companion verification archive at `https://mathdiscoveries.org/results/congruent-numbers-classes-5-6`), the empirical/machine assumption Hypothesis (H)(a) that C `libm` `log` returns
   within 1 ulp on the run host, Hypothesis (H)(b) that the startup `Ein` table matches the
   6,145-node file `grid-fma.tsv`, and 80-digit reference table auditing across all `6,145 × 5`
-  entries (`cn_e1_bound.py`).
+  entries (companion verification archive).
 - **Unformalized elementary real-analysis inputs (non-main hardening debt, alongside `lem_tail` in §6):**
   `lem_eone_propagation_under_48` takes abstract real scalars satisfying 19 explicit inequalities;
   discharging those analytic hypotheses for the true exponential integral `E_1` and entire
@@ -131,7 +127,7 @@ reasons documented below.
 - **Remaining outside-Lean class:** `external_compute_scale`.
 - **Irreducible external binary/runtime barrier:** Confirming that the compiled x86-64 binary
   `cn_l1` executes SSE2 binary64 block summation (0 FMA) and x87 80-bit `long double` outer
-  accumulation (`binary.py`), discharging Hypothesis (H) and the `lem_eone` binary/libm/grid
+  accumulation (companion verification archive), discharging Hypothesis (H) and the `lem_eone` binary/libm/grid
   bounds, and executing the C summation across all `759,923` curves (`9,825.7` s on 32 cores, at
   most `87.34` core-hours).
 - **Unformalized elementary real-analysis inputs (non-main hardening debt, alongside `lem_tail` in §6):**
@@ -143,7 +139,7 @@ reasons documented below.
 ## 6. Non-Main Hardening Debt: Analytic Tail Bound (`lem_tail`) and Exponential-Integral Analysis Inputs
 
 - **Status:** Non-main helper lemmas (`in_main: false`, `in_abstract: false`), currently proved in
-  writing in the companion manuscript and recomputed per row by `cert/table.py` / `cert/sharp.py`.
+  writing in the companion manuscript and recomputed per row by the companion certificate scripts archived at `https://mathdiscoveries.org/results/congruent-numbers-classes-5-6`.
 - **Honest assessment (NOT an irreducible external barrier):** `lem_tail` bounds
   `2 ∑_{k > K} (|a_k(E_1)| / k) E_1(ck) ≤ T(K)` by elementary primary Gaussian integer
   lattice-point counting (`M(t) ≤ π (√t + 2)^2 / 8`), `E_1(x) < e^{-x} / x`, and summation by

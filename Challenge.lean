@@ -320,7 +320,7 @@ theorem smallList_sorted : smallList.Pairwise (· < ·) := by sorry
 /-- `smallList` has no duplicates. -/
 theorem smallList_nodup : smallList.Nodup := by sorry
 
-/-- **Elliptic-curve bijection**: for `n ≥ 1`, `n` is congruent if and only if
+/-- **Elliptic-curve existence equivalence**: for `n ≥ 1`, `n` is congruent if and only if
 `E_n : y^2 = x^3 - n^2 x` has a rational point `(x, y)` with `y ≠ 0`. -/
 theorem congruent_iff_elliptic_point {n : ℕ} (hn : 1 ≤ n) :
     IsCongruent n ↔ HasNonTwoTorsionPoint n := by sorry
@@ -346,7 +346,9 @@ theorem not_isCongruent_one : ¬ IsCongruent 1 := by sorry
 /-- **`2` is not a congruent number**. -/
 theorem not_isCongruent_two : ¬ IsCongruent 2 := by sorry
 
-/-- Every `n ∈ InT9aClass` has Birch–Stephens root number `w(E_n) = -1`. -/
+/-- Every `n ∈ InT9aClass` has mod-8 residue sign `rootNumberSign n = -1` (identifying this
+explicitly defined residue-sign function with the Birch–Stephens elliptic-curve global root
+number `w(E_n)` is external literature outside Lean, as documented in `BARRIERS.md`). -/
 theorem rootNumberSign_eq_neg_one_of_inT9aClass {n : ℕ} (h : InT9aClass n) :
     rootNumberSign n = -1 := by sorry
 
@@ -392,7 +394,8 @@ theorem checkTriangleCert_sound {n : ℕ} {cert : TriangleCert}
 theorem checkTriangleCert_elliptic {n : ℕ} {cert : TriangleCert}
     (h : checkTriangleCert n cert = true) : HasNonTwoTorsionPoint n := by sorry
 
-/-- **Independent kernel certification of all 8 record witnesses** (`20,002,710`, `20,450,390`,
+/-- **Direct pure-kernel Pratt and triangle certification of all 8 record witnesses** (independent
+of the external numerical slope computation; `20,002,710`, `20,450,390`,
 `20,863,254`, `20,300,694`, `20,723,701`, `21,209,893`, `22,330,205`, `24,424,646`). -/
 theorem t9a_record_witnesses_certified :
     ∀ n ∈ [20002710, 20450390, 20863254, 20300694, 20723701, 21209893, 22330205, 24424646],
@@ -405,9 +408,10 @@ theorem higham_prod_error_bound {j : ℕ} {u : ℝ} {δ : ℕ → ℝ}
     (hδ : ∀ i ∈ Finset.range j, |δ i| ≤ u) :
     |∏ i ∈ Finset.range j, (1 + δ i) - 1| ≤ highamGamma u j := by sorry
 
-/-- **Higham sequential summation bound**: if `s 1 = x 0` and each subsequent addition
-`i ∈ {1, …, n}` incurs relative error at most `u` (`|s (i + 1) - (s i + x i)| ≤ u |s i + x i|`),
-then `|s (n + 1) - ∑_{i=0}^n x_i| ≤ γ_n(u) ∑_{i=0}^n |x_i|`. -/
+/-- **Higham sequential summation bound**: for `0 ≤ u` with `n u < 1`, if `s 1 = x 0` and each
+subsequent addition `i ∈ {1, …, n}` incurs relative error at most `u`
+(`|s (i + 1) - (s i + x i)| ≤ u |s i + x i|`), then
+`|s (n + 1) - ∑_{i=0}^n x_i| ≤ γ_n(u) ∑_{i=0}^n |x_i|`. -/
 theorem higham_seq_sum_error_bound {n : ℕ} {u : ℝ} {x s : ℕ → ℝ}
     (hu : 0 ≤ u) (hnu : (n : ℝ) * u < 1)
     (hs1 : s 1 = x 0)
