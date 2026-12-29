@@ -1823,7 +1823,7 @@
       "path": "CongruentNumbers/fidelity.json",
       "source_sha256": "7b4d9331e450e1911b14f51d18cb6cb80e0d519c5c3626645c58462ef627493d",
       "source_lines": 616,
-      "reader_sha256": "10b8d66d6089d0b65dd191f6ab9dce3011047d38aeba78fe8b8f29122a9e90dc",
+      "reader_sha256": "6706a69304dd43ccf9709fb516301ea75a1662f1d04aabd9909e18d08aed3f16",
       "reader_lines": 554,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },

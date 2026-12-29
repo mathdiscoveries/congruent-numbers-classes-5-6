@@ -16,7 +16,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 | `paper/compute.py` | Hermetic exact verification and number emitter for congruent-numbers-classes-5-6 (Draft 3). | Sections 4, 7 | 14 s |
 | `paper/inputs/sharp.py` | Outward bounds for the main proof: B# = T+ + R# for one row of the run. | Section 3 | used by `compute.py` |
 | `paper/inputs/sieve.py` | Pure-Python exact segmented sieve for T(lo, hi) and classical families A, B. | not named in the text | used by `compute.py` |
-| `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
+| `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 | `paper/src/cn_e1_bound.py` | A bound on the error of one E_1 value in cn_l1.c (the constant E1_ABS). | Sections 3, 4, 7 | not run for this page |
 | `paper/src/cn_l1.c` | cn_l1.c: the derivative at 1 of the L-function of the congruent number curve E_n: y^2 = x^3 - n^2 x, with a bound on its own error. | Sections 4, 7 | not run for this page; used by `cert/slope_sample.py` |
 
@@ -34,7 +34,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
 These records are from earlier runs that were not repeated for this page: `cert/table.out`, `inputs/slope_sample.out`.
-They need Python 3 and cypari, numpy, scipy.
+The Python import scan found cypari, numpy, scipy.
 The programs in C need a C compiler.
 
 A folder that the paper names is here inside `paper/`: `cert/` is `paper/cert/`.
@@ -56,9 +56,9 @@ These files belong to the edition 2026-12-13-v7 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
 - `inputs/lean/receipt.json`: the record as the Lean package here holds it, without notes on our own work. SHA-256 of the original: `5183570edca34447394a84b27bd28ba676bd637cdec08afadf07325e7c3b72c5`; of this copy: `d8b5d694a498c8ff80081dba4a70ed5674fa95079bab4d6225540513ba442e00`.
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `1ccd78a277cdaf1890ceaeced4b74b65eaa95936433ca738c6459b89472d4632`; of this copy: `a3954a664735dca2c0f578ecb4cc45bd092275058dd940a4c500708258617824`.
-- `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `941c61859267edf4387ad4a1dba83687dce4241a965b7f071ce4a191ed51f254`.
+- `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
 - `receipt.json`: the record as the Lean package here holds it, without notes on our own work. SHA-256 of the original: `e074ed1e4d16ed633c13a84c44faa65c654156241773c6a3221115a64541ebaa`; of this copy: `d8b5d694a498c8ff80081dba4a70ed5674fa95079bab4d6225540513ba442e00`.
